@@ -1060,7 +1060,8 @@ function Story({ item, others, onPick, onClose, onDone }) {
       <div className={`wrap st-photos n${Math.min(photos.length, 3)}`}>
         {photos.map((ph, i) => (
           <button className="st-ph st-in" key={ph.src + i} onClick={() => setZoom(ph)} data-tilt style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
-            <img src={encodeURI(ph.src)} alt={ph.alt || item.name} loading="lazy" />
+            <img className="st-bg" src={encodeURI(ph.src)} alt="" aria-hidden="true" loading="lazy" />
+            <img className="st-fg" src={encodeURI(ph.src)} alt={ph.alt || item.name} loading="lazy" />
             <span className="glare" aria-hidden="true" />
           </button>
         ))}

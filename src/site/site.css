@@ -792,3 +792,8 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 /* the big first photo fills its 2x2 slot instead of stretching the rows */
 .st-ph img { position: absolute; inset: 0; }
 .st-photos.n3 .st-ph:first-child { min-height: 0; }
+/* show every story photo whole: the photo sits uncropped over a soft blurred copy of itself */
+.st-ph img.st-bg { object-fit: cover; filter: blur(22px) brightness(0.55) saturate(1.2); transform: scale(1.15); }
+.st-ph img.st-fg { object-fit: contain; object-position: 50% 50%; }
+.st-ph:hover img.st-bg { transform: scale(1.15); }
+.st-ph:hover img.st-fg { transform: scale(1.03); }
