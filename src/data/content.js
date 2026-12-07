@@ -52,7 +52,7 @@ export const NAV_MORE = [
 export const ABOUT_PARAGRAPHS = [
   "I studied Textile Engineering at BGMEA University of Fashion & Technology (BUFT), and today I work as a Business Development Executive at NidusLab. The combination is deliberate. Knowing how yarn becomes fabric, and fabric becomes a shipment, makes me a sharper partner whenever the conversation turns to cost, capacity or lead time.",
   'My internship at Rising Knit Textiles Ltd, a composite mill, took me through spinning, knitting, dyeing and the garment floor, in that order. Alongside production, I sat with the merchandising team on order costing, buyer correspondence and marketing. At university I held leadership roles in four clubs, running media, events and volunteer teams.',
-  "Outside work, I build software. I have designed and shipped three apps and built this site myself. My conviction is simple: the next decade of business belongs to people who understand both the product and the technology wrapped around it.",
+  "Outside work, I build software. I have designed and shipped four apps and built this site myself. My conviction is simple: the next decade of business belongs to people who understand both the product and the technology wrapped around it.",
   'Where I am heading is just as clear: bring engineering knowledge, commercial judgement and well-built software together to solve real problems for real customers.',
 ];
 
@@ -363,6 +363,33 @@ export const FEATURED_PROJECTS = [
     ],
     install:
       'Android: open the download page, install the APK, and allow notifications when asked. iPhone: open the website in Safari and choose Add to Home Screen.',
+  },
+  {
+    id: 'nidusflow-crm',
+    repoName: 'nidusflow-crm',
+    name: 'NidusFlow CRM',
+    tagline: 'One place for every lead, follow-up and deal.',
+    logo: 'assets/NidusFlow.png',
+    tags: ['Web', 'Android', 'Team CRM', 'Sales pipeline'],
+    about: [
+      'NidusFlow is the CRM I built for the NidusLab business development team. Every lead, company, contact, follow-up and deal lives in one place, so nobody loses track of a conversation.',
+      'It runs in the browser and as a light Android app (about 2 MB). The whole team works in one shared workspace, and updating the app keeps your login and data.',
+    ],
+    features: [
+      { t: 'Leads and opportunities', d: 'Add every new lead and move it through the pipeline until the deal closes.' },
+      { t: 'Companies and contacts', d: 'Keep each company with its people, phone numbers and notes together.' },
+      { t: 'Follow-ups', d: 'Set the next follow-up so no call or meeting slips through.' },
+      { t: 'Deals', d: 'See which deals are open, won or lost at a glance.' },
+      { t: 'Team workspace', d: 'Teammates join the same group and see the same up-to-date data.' },
+      { t: 'Web and Android', d: 'Use it on a computer or install the small Android app on your phone.' },
+    ],
+    links: [
+      { label: 'Open web app', url: 'https://nidusflow-crm.vercel.app', kind: 'web' },
+      { label: 'Android download page', url: 'https://nidusflow-crm.vercel.app/download', kind: 'android' },
+      { label: 'Direct APK', url: 'https://nidusflow-crm.vercel.app/nidusflow.apk', kind: 'apk' },
+    ],
+    install:
+      'Android: open the download page on your phone in Chrome, tap "Download NidusFlow", then tap "Download anyway" when Chrome warns. Open NidusFlow.apk, allow "Install unknown apps" the first time, and tap Install.',
   },
 ];
 
@@ -1284,4 +1311,70 @@ export const DENIM_PROJECT = {
   ],
   conclusion:
     'Regular-2,2 gave the strongest fabric; every move away from it cost strength, most of all with skip denting, which also showed white weft through its empty dents as vertical stripes. Denting order shapes both the quality and the look of cotton denim.',
+};
+
+/* ---------- B.Sc. final project: lappet-woven conductive fabric ---------- */
+export const CONDUCTIVE_PROJECT = {
+  kind: 'B.Sc. final project',
+  short: 'Woven Circuits',
+  title: 'Design, Development and Characterization of Stainless Steel–PET Conductive Yarn Based Plain-Woven Fabric Using Lappet Movement',
+  supervisor: 'Aiead Ibne Fahim, Lecturer, Dept. of Textile Engineering, BUFT',
+  team: ['Sifatul Islam', 'Mridul Hassan', 'Nazzas Ibn Shams Unib', 'Israt Jahan', 'Md. Sajjadul Islam'],
+  pdf: 'assets/projects/conductive-lappet-fabric-project.pdf',
+  cover: 'assets/projects/conductive/led-fabric.jpg',
+  story: [
+    [
+      'I — The question',
+      'Can the loom draw a circuit?',
+      'In most conductive woven fabrics the conductive yarn sits in one fixed warp or weft line, so a bent circuit has to be embroidered, printed or coated on afterwards. We asked whether lappet movement could move the yarn while the cloth is being woven.',
+    ],
+    [
+      'II — The loom',
+      'Two needle bars, four heald frames',
+      'On a custom-built hand loom, needle bars A and B carried a stainless steel–PET yarn and lifted with frames 1 and 3. After every cycle the yarn moved four dents sideways, drawing a two-lobe circuit inside a 1/1 cotton plain weave.',
+    ],
+    [
+      'III — The tests',
+      'Current, wear, wash and sweat',
+      'EPI, PPI and GSM; electrical resistance of the yarn and the woven path; 1000 Martindale abrasion cycles; 20 wash cycles; acidic and alkaline perspiration; and crease recovery with and without the conductive yarn.',
+    ],
+    [
+      'IV — The finding',
+      'The fabric lights up',
+      'The woven path lit a 3 V LED and stayed conductive after abrasion, washing and perspiration, with consistent resistance between samples (CV 5.7%). Washing raised resistance the most, so that is the next problem to solve.',
+    ],
+  ],
+  photos: [
+    { src: 'assets/projects/conductive/led-fabric.jpg', cap: 'The finished fabric lighting LEDs from a 3 V battery' },
+    { src: 'assets/projects/conductive/lappet-loom.jpg', cap: 'Lappet needle-bar mechanism on our hand loom' },
+    { src: 'assets/projects/conductive/fabric-template.jpg', cap: 'Woven fabric beside its paper circuit template' },
+    { src: 'assets/projects/conductive/conductive-yarn.jpg', cap: 'Stainless steel–PET conductive yarn' },
+  ],
+  findings: [
+    { value: '82 × 70', label: 'EPI × PPI, 170 GSM plain 1/1' },
+    { value: '17 Ω/m', label: 'Measured yarn resistance' },
+    { value: '3.63 Ω', label: 'Mean resistance of a 7.5 cm woven path' },
+    { value: '5.7%', label: 'CV between samples: the yarn lands where planned' },
+    { value: '1000', label: 'Martindale cycles, path still conductive' },
+    { value: '−8.3%', label: 'Specimen mass after 1000 cycles' },
+    { value: '+186%', label: 'Resistance after 20 washes, still conducting' },
+    { value: '91.7%', label: 'Crease recovery kept (120° to 110°)' },
+  ],
+  /* % change in resistance of the conductive path */
+  change: [
+    { name: 'Washing, 20 cycles', v: 186.4, note: '2.2 → 6.3 Ω' },
+    { name: 'Acidic perspiration', v: 18.2, note: '2.2 → 2.6 Ω' },
+    { name: 'Alkaline perspiration (wet)', v: 4.2, note: '2.4 → 2.5 Ω' },
+    { name: 'Abrasion, 1000 cycles', v: -42.9, note: '2.1 → 1.2 Ω' },
+  ],
+  /* resistance (Ω) during Martindale abrasion */
+  abrasion: [
+    { c: 0, r: 2.1 },
+    { c: 50, r: 2.4 },
+    { c: 150, r: 2.7 },
+    { c: 400, r: 1.9 },
+    { c: 650, r: 1.5 },
+    { c: 750, r: 1.5 },
+    { c: 1000, r: 1.2 },
+  ],
 };

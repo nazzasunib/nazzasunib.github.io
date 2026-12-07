@@ -803,3 +803,55 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .work-grid .wcard:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 32 / 11; }
 @media (max-width: 760px) { .work-grid .wcard:last-child:nth-child(odd) { aspect-ratio: 16 / 11; } }
 .wcard.is-site::after { background: linear-gradient(180deg, rgba(0,0,0,0.05) 20%, rgba(8,6,16,0.82) 62%, rgba(8,6,16,0.95)); }
+
+.band-nidusflow-crm {
+  --band: radial-gradient(ellipse at 80% 70%, #2a3fa8 0, transparent 55%), linear-gradient(135deg, #070d38, #0a1148 55%, #050a2c);
+  --gold: #9fd0ff; --gold-2: #5aa8ff; --ink: #f1f5ff; --ink-2: rgba(241, 245, 255, 0.8); --ink-3: rgba(241, 245, 255, 0.58); --panel-br: rgba(159, 208, 255, 0.28);
+  --logo-bg: #0a1148;
+}
+
+/* ---------- story cards: real padding so text never sits on the card's edge ---------- */
+.story-grid { gap: 26px; }
+.story { padding: 30px 32px 34px; border: 1px solid var(--panel-br); background: var(--panel); border-radius: 4px; }
+.story h4 { margin: 12px 0 12px; }
+.story p { line-height: 1.7; }
+@media (max-width: 760px) { .story { padding: 24px 22px 26px; } }
+
+/* ---------- final project: steel + LED palette, same in both themes ---------- */
+.steel-fixed {
+  --bg: #11161f;
+  --bg-2: #0c1018;
+  --bg-3: #1d2532;
+  --bg-deep: #080b11;
+  --panel: rgba(210, 225, 240, 0.045);
+  --panel-br: rgba(190, 208, 226, 0.2);
+  --ink: #eef2f6;
+  --ink-2: rgba(238, 242, 246, 0.8);
+  --ink-3: rgba(238, 242, 246, 0.56);
+  --gold: #ffc768;
+  --gold-2: #d99a3a;
+  background:
+    radial-gradient(rgba(200, 215, 235, 0.07) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
+    radial-gradient(ellipse at 85% 10%, rgba(255, 199, 104, 0.08), transparent 45%),
+    #11161f;
+}
+.steel-fixed .steel-bg { background-size: cover; background-position: center 40%; filter: saturate(0.55) brightness(0.55); }
+.steel-fixed .steel-bg::after { background: linear-gradient(180deg, rgba(10, 14, 22, 0.35), rgba(10, 14, 22, 0.9)); }
+.steel-fixed .feature-hero h2 em, .steel-fixed .feature-hero .star { text-shadow: 0 0 28px rgba(255, 199, 104, 0.55); }
+.proj-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 70px; }
+.proj-photos figure { margin: 0; border: 1px solid var(--panel-br); background: var(--panel); overflow: hidden; }
+.proj-photos img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.proj-photos figure:hover img { transform: scale(1.05); }
+.proj-photos figcaption { padding: 14px 16px 16px; font-size: 0.8rem; line-height: 1.5; color: var(--ink-2); }
+.cbar.pos { background: var(--gold); box-shadow: 0 0 12px rgba(255, 199, 104, 0.5); }
+.cbar.neg { background: #9fb4cc; }
+.chart em.dim { font-style: normal; color: var(--ink-3); }
+.barrow.ab { grid-template-columns: 92px 1fr 56px; margin-top: 0; }
+.finds.eight .find:nth-child(5) { border-left: 0; }
+.finds.eight .find:nth-child(n + 5) { border-top: 1px solid var(--panel-br); }
+@media (max-width: 860px) {
+  .proj-photos { grid-template-columns: 1fr 1fr; }
+  .finds.eight .find:nth-child(odd) { border-left: 0; }
+  .finds.eight .find:nth-child(5) { border-left: 0; }
+  .finds.eight .find:nth-child(6) { border-left: 1px solid var(--panel-br); }
+}

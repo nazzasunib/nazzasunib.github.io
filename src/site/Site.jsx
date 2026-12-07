@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import {
   ACHIEVEMENTS,
   ABOUT_PARAGRAPHS,
+  CONDUCTIVE_PROJECT as CP,
   DENIM_PROJECT as T,
   EDUCATION,
   EVENTS,
@@ -547,7 +548,7 @@ function Journey() {
 const CRAFT = [
   ['Textile Engineering', 'B.Sc. at BUFT, plus mill-floor time in spinning, knitting, dyeing and garments.'],
   ['Business Development', 'Partnerships, pipeline and campus outreach for NidusLab products.'],
-  ['Web & AI', 'Three apps designed and shipped, and this site built by hand.'],
+  ['Web & AI', 'Four apps designed and shipped, and this site built by hand.'],
   ['Leadership', 'Four club leadership roles across media, events and volunteer teams.'],
 ];
 function Craft() {
@@ -596,7 +597,7 @@ function Engineer() {
             {PROFILE.intro}
           </p>
           <p data-reveal="3">
-            A B.Sc. thesis on denim, three apps in everyday use, and a business development role that takes me from
+            A B.Sc. thesis on denim, a woven circuit, four apps in everyday use, and a business development role that takes me from
             university halls to partner meetings.
           </p>
           <a className="btn" href="#work" onClick={go('work')} data-reveal="4">
@@ -611,16 +612,15 @@ function Engineer() {
 /* ---------- work grid ---------- */
 const WORK = [
   { id: 'thesis', k: 'Work 01 · B.Sc. thesis', t: 'Denting Order & Denim', denim: true },
-  { id: 'app-task-management', k: 'Work 02 · App', t: 'Task Management', logo: 'assets/Task Management.png', bg: '#ffffff' },
-  { id: 'app-money-keeper', k: 'Work 03 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp', bg: '#0a1433' },
-  { id: 'app-mealmate', k: 'Work 04 · App', t: 'MealMate', logo: 'assets/MealMate.png', bg: '#ffffff' },
-  { k: 'Work 05 · Live site', t: 'KASH Coffee', url: 'https://noire-coffee-website.vercel.app/', img: 'assets/work/kash-coffee.jpg' },
-  { k: 'Work 06 · Live site', t: 'Pizza & Burger', url: 'https://slice-stack-showcase.vercel.app/', img: 'assets/work/pizza-burger.jpg' },
-  { k: 'Work 07 · Web app', t: 'NidusFlow CRM', url: 'https://nidusflow-crm.vercel.app/', img: 'assets/work/nidusflow-crm.jpg' },
-  { k: 'Work 08 · Web app', t: 'Daily Work', url: 'https://daily-work-sandy.vercel.app/', img: 'assets/work/daily-work.jpg' },
-  { k: 'Work 09 · Web app', t: 'NidusLab Finance', url: 'https://niduslab-finance.vercel.app/', img: 'assets/work/niduslab-finance.jpg' },
-  { id: 'moments', k: 'Work 10 · Campus outreach', t: 'AI & Career Seminar', img: 'assets/events/gub/4-1024.webp' },
-  { id: 'moments', k: 'Work 11 · Off the desk', t: 'Moments & Events', img: 'assets/events/nidus-team-day-out-2026/3-1024.webp' },
+  { id: 'project', k: 'Work 02 · B.Sc. final project', t: 'Woven Circuits', img: 'assets/projects/conductive/led-fabric.jpg' },
+  { id: 'app-task-management', k: 'Work 03 · App', t: 'Task Management', logo: 'assets/Task Management.png', bg: '#ffffff' },
+  { id: 'app-money-keeper', k: 'Work 04 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp', bg: '#0a1433' },
+  { id: 'app-mealmate', k: 'Work 05 · App', t: 'MealMate', logo: 'assets/MealMate.png', bg: '#ffffff' },
+  { k: 'Work 06 · Live site', t: 'KASH Coffee', url: 'https://noire-coffee-website.vercel.app/', img: 'assets/work/kash-coffee.jpg' },
+  { k: 'Work 07 · Live site', t: 'Pizza & Burger', url: 'https://slice-stack-showcase.vercel.app/', img: 'assets/work/pizza-burger.jpg' },
+  { k: 'Work 08 · Web & Android app', t: 'NidusFlow CRM', url: 'https://nidusflow-crm.vercel.app/', img: 'assets/work/nidusflow-crm.jpg' },
+  { k: 'Work 09 · Web app', t: 'Daily Work', url: 'https://daily-work-sandy.vercel.app/', img: 'assets/work/daily-work.jpg' },
+  { k: 'Work 10 · Web app', t: 'NidusLab Finance', url: 'https://niduslab-finance.vercel.app/', img: 'assets/work/niduslab-finance.jpg' },
 ];
 function Work() {
   return (
@@ -806,6 +806,147 @@ function Thesis() {
               Read the full report <span className="arr">→</span>
             </a>
             <a className="btn" href={T.pdf} download="Denting-Order-Denim-Thesis-BUFT.pdf">
+              Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- final project: lappet-woven conductive fabric ---------- */
+function Project() {
+  const maxAbs = Math.max(...CP.change.map((c) => Math.abs(c.v)));
+  const maxR = 3;
+  return (
+    <section id="project" className="thesis-fixed steel-fixed">
+      <div className="feature-hero">
+        <span className="bgx steel-bg" style={{ backgroundImage: `url("${CP.cover}")` }} />
+        <div className="wrap">
+          <span className="caps gold" data-reveal>
+            {CP.kind} · BUFT
+          </span>
+          <h2 data-reveal="2">
+            <span className="star">✦</span>Woven <em>Circuits</em>
+            <span className="star">✦</span>
+          </h2>
+          <p className="serif" data-reveal="3" style={{ fontSize: '1.3rem', fontStyle: 'italic', maxWidth: 760, margin: '-10px 0 30px' }}>
+            {CP.title}
+          </p>
+          <div className="meta-row" data-reveal="4">
+            <div>
+              <span className="caps">Team</span>
+              <b>Five students, BUFT</b>
+            </div>
+            <div>
+              <span className="caps">Supervised by</span>
+              <b>Aiead Ibne Fahim</b>
+            </div>
+            <div>
+              <span className="caps">Fabric</span>
+              <b>Cotton plain 1/1 + SS–PET yarn</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="sec wrap" style={{ paddingTop: 100 }}>
+        <span className="eyebrow caps" data-reveal>
+          The story
+        </span>
+        <h2 className="h-lg" data-reveal="2">
+          Where the yarn <em>becomes a wire</em>
+        </h2>
+        <div className="story-grid">
+          {CP.story.map(([k, h, p]) => (
+            <div className="story" key={k} data-reveal data-tilt>
+              <span className="caps">{k}</span>
+              <h4>{h}</h4>
+              <p>{p}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="proj-photos">
+          {CP.photos.map((ph, i) => (
+            <figure key={ph.src} data-reveal={(i % 4) + 1} data-tilt>
+              <img src={ph.src} alt={ph.cap} loading="lazy" />
+              <figcaption>{ph.cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div style={{ marginTop: 90 }}>
+          <span className="eyebrow caps" data-reveal>
+            What the tests showed
+          </span>
+          <div className="charts">
+            <div className="chart" data-reveal data-tilt>
+              <div className="chart-h">
+                <h4>Change in path resistance</h4>
+              </div>
+              <ul>
+                {CP.change.map((c) => (
+                  <li key={c.name}>
+                    <span className="n">
+                      {c.name} <em className="dim">· {c.note}</em>
+                    </span>
+                    <span className="barrow">
+                      <span className="bartrack">
+                        <span className={`cbar ${c.v < 0 ? 'neg' : 'pos'}`} style={{ '--v': Math.abs(c.v) / maxAbs }} />
+                      </span>
+                      <b>
+                        {c.v > 0 ? '+' : '−'}
+                        {Math.abs(c.v)}%
+                      </b>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="chart" data-reveal="2" data-tilt>
+              <div className="chart-h">
+                <h4>Resistance during Martindale abrasion</h4>
+              </div>
+              <ul>
+                {CP.abrasion.map((a) => (
+                  <li key={a.c}>
+                    <span className="barrow ab">
+                      <span className="n">{a.c} cycles</span>
+                      <span className="bartrack">
+                        <span className="cbar pos" style={{ '--v': a.r / maxR }} />
+                      </span>
+                      <b>{a.r} Ω</b>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="finds eight" data-reveal>
+            {CP.findings.map((f) => (
+              <div className="find" key={f.label} data-tilt>
+                <b>{f.value}</b>
+                <span>{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="closing" data-reveal>
+          <span className="star">✦</span>
+          <p className="serif">The loom drew the circuit. No needle, print or coating came after.</p>
+          <p className="team">
+            {CP.team.join(' · ')}
+            <br />
+            Supervised by {CP.supervisor}
+          </p>
+          <div className="btns">
+            <a className="btn solid" href={CP.pdf} target="_blank" rel="noopener noreferrer">
+              Read the full report <span className="arr">→</span>
+            </a>
+            <a className="btn" href={CP.pdf} download="Woven-Circuits-Lappet-Conductive-Fabric-BUFT.pdf">
               Download PDF
             </a>
           </div>
@@ -1270,6 +1411,7 @@ export default function Site() {
         <Engineer />
         <Work />
         <Thesis />
+        <Project />
         <Apps />
         <Moments />
         <Contact />
