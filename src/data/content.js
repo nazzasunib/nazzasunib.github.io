@@ -1321,7 +1321,7 @@ export const CONDUCTIVE_PROJECT = {
   supervisor: 'Aiead Ibne Fahim, Lecturer, Dept. of Textile Engineering, BUFT',
   team: ['Sifatul Islam', 'Mridul Hassan', 'Nazzas Ibn Shams Unib', 'Israt Jahan', 'Md. Sajjadul Islam'],
   pdf: 'assets/projects/conductive-lappet-fabric-project.pdf',
-  cover: 'assets/projects/conductive/led-fabric.jpg',
+  cover: 'assets/projects/conductive/cover.jpg',
   story: [
     [
       'I — The question',

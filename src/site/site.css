@@ -855,3 +855,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   .finds.eight .find:nth-child(5) { border-left: 0; }
   .finds.eight .find:nth-child(6) { border-left: 1px solid var(--panel-br); }
 }
+/* project cover: show the glowing fabric on the right, keep the left dark for the title */
+.steel-fixed .steel-bg { filter: none; background-position: right center; }
+.steel-fixed .steel-bg::after { background: linear-gradient(90deg, rgba(10, 14, 22, 0.97) 0%, rgba(10, 14, 22, 0.93) 42%, rgba(10, 14, 22, 0.4) 70%, rgba(10, 14, 22, 0.15) 100%), linear-gradient(180deg, transparent 60%, rgba(10, 14, 22, 0.85)); }
+@media (max-width: 760px) { .steel-fixed .steel-bg { background-position: 80% center; } .steel-fixed .steel-bg::after { background: linear-gradient(180deg, rgba(10, 14, 22, 0.55), rgba(10, 14, 22, 0.92)); } }

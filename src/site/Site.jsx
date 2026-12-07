@@ -612,7 +612,7 @@ function Engineer() {
 /* ---------- work grid ---------- */
 const WORK = [
   { id: 'thesis', k: 'Work 01 · B.Sc. thesis', t: 'Denting Order & Denim', denim: true },
-  { id: 'project', k: 'Work 02 · B.Sc. final project', t: 'Woven Circuits', img: 'assets/projects/conductive/led-fabric.jpg' },
+  { id: 'project', k: 'Work 02 · B.Sc. final project', t: 'Woven Circuits', img: 'assets/projects/conductive/cover-card.jpg' },
   { id: 'app-task-management', k: 'Work 03 · App', t: 'Task Management', logo: 'assets/Task Management.png', bg: '#ffffff' },
   { id: 'app-money-keeper', k: 'Work 04 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp', bg: '#0a1433' },
   { id: 'app-mealmate', k: 'Work 05 · App', t: 'MealMate', logo: 'assets/MealMate.png', bg: '#ffffff' },
@@ -641,7 +641,7 @@ function Work() {
                   <img src={encodeURI(w.logo)} alt={`${w.t} logo`} loading="lazy" />
                 </span>
               )}
-              {w.img && <img className="wimg" src={w.img} alt="" loading="lazy" />}
+              {w.img && <img className="wimg" src={w.img} alt="" loading="lazy" style={w.pos ? { objectPosition: w.pos } : undefined} />}
               <span className="wcard-txt">
                 <span className="caps">{w.k}</span>
                 <h3>{w.t}</h3>
