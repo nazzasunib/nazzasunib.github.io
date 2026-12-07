@@ -865,6 +865,10 @@ function Moments() {
     () =>
       [...EVENTS, ...ACHIEVEMENTS]
         .filter((x) => x.cover)
+        /* newest first, read from the date in each entry's meta line */
+        .map((x, i) => ({ x, i, k: dateKey(x.meta) }))
+        .sort((a, b) => b.k - a.k || a.i - b.i)
+        .map(({ x }) => x)
         .map((x) => ({
           id: x.id,
           name: x.name,
@@ -880,6 +884,13 @@ function Moments() {
   const track = useRef(null);
   const [dist, setDist] = useState(0);
   const [open, setOpen] = useState(-1);
+  /* stories already opened this visit; they drop out of "More moments" until a refresh */
+  const [seen, setSeen] = useState(() => new Set());
+  useEffect(() => {
+    if (open < 0) return;
+    const id = items[open]?.id;
+    if (id) setSeen((s) => (s.has(id) ? s : new Set(s).add(id)));
+  }, [open, items]);
 
   useEffect(() => {
     const on = () => setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
@@ -943,13 +954,34 @@ function Moments() {
         </div>
       </div>
 
-      {cur && <Story item={cur} others={items.filter((x) => x.id !== cur.id)} onPick={(id) => setOpen(items.findIndex((x) => x.id === id))} onClose={() => setOpen(-1)} />}
+      {cur && (
+        <Story
+          item={cur}
+          others={items.filter((x) => x.id !== cur.id && !seen.has(x.id))}
+          onPick={(id) => setOpen(items.findIndex((x) => x.id === id))}
+          onClose={() => setOpen(-1)}
+          onDone={() => {
+            setOpen(-1);
+            setTimeout(() => go('contact')(), 80);
+          }}
+        />
+      )}
     </section>
   );
 }
 
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+function dateKey(meta = '') {
+  const t = String(meta).toLowerCase();
+  const y = +(t.match(/\b(20\d\d)\b/) || [0, 0])[1];
+  const m = MONTHS.findIndex((n) => t.includes(n)) + 1;
+  const d = +(t.match(/\b(\d{1,2})\s+[a-z]+\s+20\d\d/) || [0, 0])[1];
+  return y * 10000 + m * 100 + d;
+}
+
 /* ---------- one event's full story: every photo, the write-up, then the rest ---------- */
-function Story({ item, others, onPick, onClose }) {
+function Story({ item, others, onPick, onClose, onDone }) {
+  const endRef = useRef(null);
   const box = useRef(null);
   const [zoom, setZoom] = useState(null);
 
@@ -985,6 +1017,33 @@ function Story({ item, others, onPick, onClose }) {
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [zoom, onClose]);
+
+  /* scrolling past the last card carries you on to Let's Connect */
+  useEffect(() => {
+    const root = box.current;
+    const end = endRef.current;
+    if (!root || !end) return undefined;
+    let fired = false;
+    let armed = false;
+    const t = setTimeout(() => {
+      armed = true;
+    }, 900);
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (armed && !fired && e.intersectionRatio > 0.85) {
+            fired = true;
+            onDone();
+          }
+        }),
+      { root, threshold: [0, 0.5, 0.85, 1] }
+    );
+    io.observe(end);
+    return () => {
+      clearTimeout(t);
+      io.disconnect();
+    };
+  }, [item.id, onDone]);
 
   const photos = item.photos.length ? item.photos : [{ src: item.cover, alt: item.name }];
   return createPortal(
@@ -1026,6 +1085,7 @@ function Story({ item, others, onPick, onClose }) {
         </article>
       )}
 
+      {others.length > 0 && (
       <section className="wrap st-more">
         <span className="eyebrow caps st-in">More moments</span>
         <div className="st-grid">
@@ -1040,6 +1100,15 @@ function Story({ item, others, onPick, onClose }) {
           ))}
         </div>
       </section>
+      )}
+
+      <div className="st-end" ref={endRef}>
+        <span className="caps gold">{others.length ? 'Keep scrolling' : "That's every moment"}</span>
+        <span className="st-end-t">
+          Let&rsquo;s <em>Connect</em>
+        </span>
+        <span className="st-end-arrow" aria-hidden="true">↓</span>
+      </div>
 
       {zoom && (
         <div className="st-zoom" onClick={() => setZoom(null)}>

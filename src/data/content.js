@@ -448,6 +448,117 @@ export const TEXTILE = {
 
 export const EVENTS = [
   {
+    id: 'aiub-job-fair-2026',
+    name: 'AIUB Job Fair 2026',
+    meta: '28 November 2026 · American International University-Bangladesh',
+    blurb:
+      'Represented NidusLab at Stall 45, meeting students and fresh graduates and helping run candidate interviews.',
+    cover: 'assets/events/aiub-job-fair-2026/1.jpg',
+    coverSrcSet: 'assets/events/aiub-job-fair-2026/1.jpg 1x',
+    photos: [
+      { src: 'assets/events/aiub-job-fair-2026/1.jpg', srcSet: 'assets/events/aiub-job-fair-2026/1.jpg 1x', alt: 'Nazzas in a navy suit at AIUB' },
+      { src: 'assets/events/aiub-job-fair-2026/2.jpg', srcSet: 'assets/events/aiub-job-fair-2026/2.jpg 1x', alt: 'With a colleague at the NidusLab booth' },
+      { src: 'assets/events/aiub-job-fair-2026/3.jpg', srcSet: 'assets/events/aiub-job-fair-2026/3.jpg 1x', alt: 'Talking with students at the NidusLab stall' },
+      { src: 'assets/events/aiub-job-fair-2026/4.jpg', srcSet: 'assets/events/aiub-job-fair-2026/4.jpg 1x', alt: 'Handing a NidusLab gift pack to a visitor' },
+      { src: 'assets/events/aiub-job-fair-2026/5.jpg', srcSet: 'assets/events/aiub-job-fair-2026/5.jpg 1x', alt: 'With a visitor and a NidusLab polo' },
+      { src: 'assets/events/aiub-job-fair-2026/6.jpg', srcSet: 'assets/events/aiub-job-fair-2026/6.jpg 1x', alt: 'Visitors at the NidusLab booth, Stall 45' },
+      { src: 'assets/events/aiub-job-fair-2026/7.jpg', srcSet: 'assets/events/aiub-job-fair-2026/7.jpg 1x', alt: 'Nazzas outside the AIUB campus building' },
+    ],
+    article: {
+      title: 'AIUB Job Fair 2026',
+      blocks: [
+        { t: 'h3', v: 'Connecting talent with career opportunities' },
+        {
+          t: 'p',
+          v: '<strong>Date:</strong> 28 November 2026<br /><strong>Time:</strong> 10:00 AM – 4:00 PM<br /><strong>Location:</strong> American International University-Bangladesh (AIUB), Kuratoli, Dhaka<br /><strong>Organization:</strong> NidusLab<br /><strong>Role:</strong> Business Development Executive<br /><strong>Stall:</strong> 45 &nbsp;·&nbsp; <strong>Interview room:</strong> 2105, Annex 2<br /><strong>Organized by:</strong> American International University-Bangladesh (AIUB)',
+        },
+        { t: 'h3', v: 'About the event' },
+        {
+          t: 'p',
+          v: 'I took part in the <strong>AIUB Job Fair 2026</strong>, representing <strong>NidusLab</strong> and meeting students, fresh graduates and aspiring professionals.',
+        },
+        {
+          t: 'p',
+          v: "The fair was a chance to introduce NidusLab's technology solutions, meet potential candidates and support recruitment through face-to-face conversations and interviews.",
+        },
+        { t: 'h3', v: 'My contributions' },
+        {
+          t: 'ul',
+          v: [
+            'Represented NidusLab at the AIUB Job Fair 2026.',
+            "Introduced NidusLab's products, services and technology ecosystem to visitors.",
+            'Talked with students and fresh graduates about career opportunities.',
+            'Supported candidate engagement and recruitment.',
+            'Helped conduct candidate interviews in the interview room.',
+            'Promoted <strong>NidusJob</strong> as an AI + Human Intelligence-powered job marketplace.',
+            'Contributed to employer branding and professional networking.',
+          ],
+        },
+        { t: 'h3', v: 'Key takeaways' },
+        {
+          t: 'p',
+          v: 'Stronger experience in business communication, recruitment coordination, candidate engagement, representing a company and professional networking.',
+        },
+      ],
+    },
+  },
+  {
+    id: 'uiu-career-fair-2026',
+    name: 'UIU National Career Fair 2026',
+    meta: '25 November 2026 · United International University',
+    blurb:
+      'Represented NidusLab at the UIU National Career Fair 2026, meeting students, fresh graduates and aspiring professionals.',
+    cover: 'assets/events/uiu-career-fair-2026/1.jpg',
+    coverSrcSet: 'assets/events/uiu-career-fair-2026/1.jpg 1x',
+    photos: [
+      { src: 'assets/events/uiu-career-fair-2026/1.jpg', srcSet: 'assets/events/uiu-career-fair-2026/1.jpg 1x', alt: 'Nazzas with the UIU National Career Fair 2026 award' },
+      { src: 'assets/events/uiu-career-fair-2026/2.jpg', srcSet: 'assets/events/uiu-career-fair-2026/2.jpg 1x', alt: 'Selfie at the NidusLab booth' },
+      { src: 'assets/events/uiu-career-fair-2026/3.jpg', srcSet: 'assets/events/uiu-career-fair-2026/3.jpg 1x', alt: 'Handing NidusLab merchandise to a visitor' },
+      { src: 'assets/events/uiu-career-fair-2026/4.jpg', srcSet: 'assets/events/uiu-career-fair-2026/4.jpg 1x', alt: 'Helping a student sign up at the NidusLab booth' },
+      { src: 'assets/events/uiu-career-fair-2026/5.jpg', srcSet: 'assets/events/uiu-career-fair-2026/5.jpg 1x', alt: 'At the fair ground beside the company stalls' },
+      { src: 'assets/events/uiu-career-fair-2026/6.jpg', srcSet: 'assets/events/uiu-career-fair-2026/6.jpg 1x', alt: 'With a visitor holding a NidusLab gift pack' },
+      { src: 'assets/events/uiu-career-fair-2026/7.jpg', srcSet: 'assets/events/uiu-career-fair-2026/7.jpg 1x', alt: 'Students crowding the NidusLab booth' },
+      { src: 'assets/events/uiu-career-fair-2026/8.jpg', srcSet: 'assets/events/uiu-career-fair-2026/8.jpg 1x', alt: 'The NidusLab team receiving recognition at the fair' },
+      { src: 'assets/events/uiu-career-fair-2026/9.jpg', srcSet: 'assets/events/uiu-career-fair-2026/9.jpg 1x', alt: 'The NidusLab booth team' },
+    ],
+    article: {
+      title: 'UIU National Career Fair 2026',
+      blocks: [
+        { t: 'h3', v: 'One step closer to your career' },
+        {
+          t: 'p',
+          v: '<strong>Date:</strong> 25 November 2026<br /><strong>Location:</strong> United International University (UIU), Dhaka, Bangladesh<br /><strong>Organization:</strong> NidusLab<br /><strong>Role:</strong> Business Development Executive<br /><strong>Organized by:</strong> United International University (UIU)',
+        },
+        { t: 'h3', v: 'About the event' },
+        {
+          t: 'p',
+          v: 'I took part in the <strong>UIU National Career Fair 2026</strong>, representing <strong>NidusLab</strong> and connecting with students, fresh graduates and aspiring professionals.',
+        },
+        {
+          t: 'p',
+          v: "The fair gave us the chance to introduce NidusLab's products and services, talk with potential candidates and build connections with emerging talent.",
+        },
+        { t: 'h3', v: 'My contributions' },
+        {
+          t: 'ul',
+          v: [
+            'Represented NidusLab at the career fair.',
+            "Introduced NidusLab's ecosystem, digital products and technology solutions to visitors.",
+            'Talked with students and fresh graduates about career opportunities.',
+            'Supported recruitment and candidate engagement.',
+            'Collected potential candidate information and set up professional introductions.',
+            'Promoted <strong>NidusJob</strong> and its AI + Human Intelligence-powered job platform.',
+          ],
+        },
+        { t: 'h3', v: 'Key takeaways' },
+        {
+          t: 'p',
+          v: 'Practical experience in corporate communication, talent engagement, employer branding, recruitment support and business networking.',
+        },
+      ],
+    },
+  },
+  {
     id: 'nidus-team-day-out-2026',
     name: 'Nidus Team Day-Out 2026',
     meta: '10 October 2026 · Suvarna Grama Amusement Park',

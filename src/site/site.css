@@ -781,3 +781,14 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   .st-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .st-in { opacity: 1; transform: none; } .story-ov { animation: none; } }
+.st-end { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; margin-top: 80px; border-top: 1px solid var(--panel-br); }
+.st-end-t { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
+.st-end-t em { color: var(--gold); }
+.st-end-arrow { color: var(--gold); font-size: 1.6rem; animation: drop2 1.6s ease-in-out infinite; }
+@keyframes drop2 { 50% { transform: translateY(10px); opacity: 0.5; } }
+.story-ov { padding-bottom: 0; }
+.st-photos { grid-auto-flow: dense; }
+.st-ph img { object-position: 50% 28%; }
+/* the big first photo fills its 2x2 slot instead of stretching the rows */
+.st-ph img { position: absolute; inset: 0; }
+.st-photos.n3 .st-ph:first-child { min-height: 0; }
