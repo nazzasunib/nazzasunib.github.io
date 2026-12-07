@@ -52,7 +52,7 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
-html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
@@ -134,7 +134,7 @@ em.gold, .it { font-style: italic; }
 .btn:hover .arr { transform: translateX(4px); }
 
 section { position: relative; }
-.sec { padding: clamp(90px, 12vw, 150px) 0; }
+.sec { padding: clamp(60px, 7vw, 104px) 0; }
 .sec-alt { background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.12) 20%, rgba(0, 0, 0, 0.12) 80%, transparent); }
 
 /* reveal on view */
@@ -213,7 +213,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 }
 
 /* ---------- curtain + hero ---------- */
-.home { height: 210vh; }
+.home { height: 175vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .curtain { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .drape {
@@ -620,9 +620,10 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .arch-wrap.tilting .eng-pic img { transform: scale(1.05); }
 
 /* ---------- work: logo cards filled by the logo ---------- */
-.wcard.is-logo .wimg.logo { background: var(--logo-bg, #fff); padding-bottom: 22%; }
-.wcard.is-logo .wimg.logo img { width: auto; height: 74%; max-height: none; max-width: 84%; object-fit: contain; }
-.wcard.is-logo::after { background: linear-gradient(180deg, transparent 55%, rgba(8, 8, 20, 0.86)); }
+.wcard.is-logo { background: var(--logo-bg, #fff); }
+.wcard.is-logo .wimg.logo { inset: 0 0 32% 0; padding: 0; background: var(--logo-bg, #fff); display: grid; place-items: center; }
+.wcard.is-logo .wimg.logo img { position: absolute; inset: 9% 10%; width: 80%; height: 82%; max-width: none; max-height: none; margin: 0; object-fit: contain; }
+.wcard.is-logo::after { background: linear-gradient(180deg, transparent 60%, rgba(10, 10, 24, 0.92) 70%, rgba(8, 8, 20, 0.96)); }
 #work.sec { padding-bottom: 40px; }
 
 /* ---------- thesis: one fixed denim palette in both themes ---------- */
@@ -698,3 +699,25 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .soc-doc { --brand: #b8894a; }
 @media (max-width: 980px) { .soc-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .soc-grid { grid-template-columns: 1fr; } }
+
+/* hero to About: keep the hand-off tight */
+#about.sec { padding-top: clamp(60px, 7vw, 90px); }
+.marquee { margin-top: 0; }
+@media (max-width: 760px) {
+  .wcard.is-logo .wimg.logo { inset: 0 0 40% 0; }
+  .wcard.is-logo .wimg.logo img { inset: 10% 12%; width: 76%; height: 80%; }
+}
+
+/* about photo: the gold frame now wraps the photo evenly instead of sitting offset */
+.about-pic { container-type: inline-size; }
+.about-pic .frame-off {
+  inset: auto;
+  left: -14px;
+  top: -14px;
+  width: calc(100cqw + 28px);
+  height: calc(125cqw + 28px);
+  aspect-ratio: auto;
+  border-radius: 999px 999px 26px 26px;
+  transform: scale(calc(0.94 + 0.06 * var(--p)));
+  opacity: var(--p);
+}
