@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Lenis from 'lenis';
 import {
   ACHIEVEMENTS,
@@ -864,7 +865,15 @@ function Moments() {
     () =>
       [...EVENTS, ...ACHIEVEMENTS]
         .filter((x) => x.cover)
-        .map((x) => ({ id: x.id, name: x.name, meta: x.meta, blurb: x.blurb, cover: x.cover })),
+        .map((x) => ({
+          id: x.id,
+          name: x.name,
+          meta: x.meta,
+          blurb: x.blurb,
+          cover: x.cover,
+          photos: (x.photos || []).map((ph) => ({ src: ph.src, alt: ph.alt })),
+          blocks: x.article?.blocks || [],
+        })),
     []
   );
   const sec = useRef(null);
@@ -904,8 +913,6 @@ function Moments() {
     const k = (e) => {
       if (open < 0) return;
       if (e.key === 'Escape') setOpen(-1);
-      if (e.key === 'ArrowRight') setOpen((v) => (v + 1) % items.length);
-      if (e.key === 'ArrowLeft') setOpen((v) => (v - 1 + items.length) % items.length);
     };
     window.addEventListener('keydown', k);
     if (open >= 0) lenis?.stop();
@@ -936,32 +943,111 @@ function Moments() {
         </div>
       </div>
 
-      <div className={`lightbox ${cur ? 'open' : ''}`} onClick={(e) => e.target === e.currentTarget && setOpen(-1)} data-lenis-prevent>
-        {cur && (
-          <>
-            <button className="lb-close" onClick={() => setOpen(-1)} aria-label="Close">
-              ×
-            </button>
-            <div className="lb-in" role="dialog" aria-label={cur.name}>
-              <img src={encodeURI(cur.cover)} alt={cur.name} />
-              <div className="lb-txt">
-                <span className="caps gold">{cur.meta}</span>
-                <h3>{cur.name}</h3>
-                <p>{cur.blurb}</p>
-                <div className="lb-nav">
-                  <button className="btn" onClick={() => setOpen((v) => (v - 1 + items.length) % items.length)}>
-                    ← Prev
-                  </button>
-                  <button className="btn" onClick={() => setOpen((v) => (v + 1) % items.length)}>
-                    Next →
-                  </button>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+      {cur && <Story item={cur} others={items.filter((x) => x.id !== cur.id)} onPick={(id) => setOpen(items.findIndex((x) => x.id === id))} onClose={() => setOpen(-1)} />}
     </section>
+  );
+}
+
+/* ---------- one event's full story: every photo, the write-up, then the rest ---------- */
+function Story({ item, others, onPick, onClose }) {
+  const box = useRef(null);
+  const [zoom, setZoom] = useState(null);
+
+  useEffect(() => {
+    box.current?.scrollTo({ top: 0 });
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [item.id]);
+
+  /* photos and blocks rise in as the story scrolls */
+  useEffect(() => {
+    const root = box.current;
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')),
+      { root, rootMargin: '0px 0px -8% 0px' }
+    );
+    root.querySelectorAll('.st-in').forEach((el) => {
+      el.classList.remove('in');
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [item.id]);
+
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key !== 'Escape') return;
+      if (zoom) setZoom(null);
+      else onClose();
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [zoom, onClose]);
+
+  const photos = item.photos.length ? item.photos : [{ src: item.cover, alt: item.name }];
+  return createPortal(
+    <div className="story-ov" ref={box} data-lenis-prevent role="dialog" aria-modal="true" aria-label={item.name}>
+      <button className="st-close" onClick={onClose} aria-label="Close story">
+        ×
+      </button>
+      <header className="st-head wrap">
+        <span className="caps gold st-in">{item.meta}</span>
+        <h2 className="h-lg st-in">{item.name}</h2>
+        {item.blurb && <p className="st-blurb st-in">{item.blurb}</p>}
+      </header>
+
+      <div className={`wrap st-photos n${Math.min(photos.length, 3)}`}>
+        {photos.map((ph, i) => (
+          <button className="st-ph st-in" key={ph.src + i} onClick={() => setZoom(ph)} data-tilt style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>
+            <img src={encodeURI(ph.src)} alt={ph.alt || item.name} loading="lazy" />
+            <span className="glare" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+
+      {item.blocks.length > 0 && (
+        <article className="wrap st-body">
+          <span className="eyebrow caps st-in">The day</span>
+          {item.blocks.map((b, i) =>
+            b.t === 'h3' ? (
+              <h3 key={i} className="st-in" dangerouslySetInnerHTML={{ __html: b.v }} />
+            ) : b.t === 'ul' ? (
+              <ul key={i} className="st-in">
+                {b.v.map((li, k) => (
+                  <li key={k} dangerouslySetInnerHTML={{ __html: li }} />
+                ))}
+              </ul>
+            ) : (
+              <p key={i} className="st-in" dangerouslySetInnerHTML={{ __html: b.v }} />
+            )
+          )}
+        </article>
+      )}
+
+      <section className="wrap st-more">
+        <span className="eyebrow caps st-in">More moments</span>
+        <div className="st-grid">
+          {others.map((o, i) => (
+            <button className="mcard st-card st-in" key={o.id} onClick={() => onPick(o.id)} data-tilt style={{ transitionDelay: `${(i % 3) * 0.07}s` }}>
+              <span className="ph">
+                <img src={encodeURI(o.cover)} alt={o.name} loading="lazy" />
+              </span>
+              <span className="caps">{o.meta}</span>
+              <h4>{o.name}</h4>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {zoom && (
+        <div className="st-zoom" onClick={() => setZoom(null)}>
+          <img src={encodeURI(zoom.src)} alt={zoom.alt || ''} />
+        </div>
+      )}
+    </div>,
+    document.body
   );
 }
 
