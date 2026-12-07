@@ -28,17 +28,20 @@
     </script>
     <!-- Apply the saved theme before first paint so there is no dark→light flash. -->
     <script>
+      /* plum is the light theme, navy the dark one: pick before first paint */
       try {
-        if (localStorage.getItem('nis-mode') === 'light') {
-          document.documentElement.setAttribute('data-mode', 'light');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F5F4F0');
-        }
-      } catch (e) {}
+        var t = localStorage.getItem('nis-theme');
+        if (t !== 'plum' && t !== 'navy') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'navy' : 'plum';
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'navy' ? '#0c1c42' : '#5f2655');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'plum';
+      }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
   </head>

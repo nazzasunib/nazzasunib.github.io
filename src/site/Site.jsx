@@ -1,0 +1,981 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import {
+  ACHIEVEMENTS,
+  ABOUT_PARAGRAPHS,
+  DENIM_PROJECT as T,
+  EDUCATION,
+  EVENTS,
+  EXPERIENCE,
+  FEATURED_PROJECTS,
+  PROFILE,
+  SOCIALS,
+} from '../data/content';
+import './site.css';
+
+/* =========================================================
+   Nazzas Ibn Shams Unib — portfolio.
+   Curtain opener → hero → about → journey → craft →
+   the engineer → work → thesis → apps → moments → contact.
+   ========================================================= */
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let lenis = null;
+const go = (id) => (e) => {
+  e?.preventDefault?.();
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? 0 : -70 });
+  else el.scrollIntoView({ behavior: 'smooth' });
+};
+
+const NAV_L = [
+  ['home', 'Home'],
+  ['about', 'About'],
+  ['journey', 'Journey'],
+  ['craft', 'Craft'],
+];
+const NAV_R = [
+  ['work', 'Work'],
+  ['thesis', 'Thesis'],
+  ['apps', 'Apps'],
+  ['moments', 'Moments'],
+  ['contact', 'Contact'],
+];
+
+/* ---------- theme ---------- */
+function useThemeState() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'plum');
+  const toggle = () => {
+    const next = theme === 'plum' ? 'navy' : 'plum';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('nis-theme', next);
+    } catch {
+      /* private mode */
+    }
+    setTheme(next);
+  };
+  return [theme, toggle];
+}
+
+/* ---------- reveal on scroll ---------- */
+function useReveal() {
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: '0px 0px -10% 0px' }
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+/* ---------- gold dust, progress bar, cursor ring ---------- */
+function Effects() {
+  const canvas = useRef(null);
+  const bar = useRef(null);
+  const ring = useRef(null);
+
+  useEffect(() => {
+    const cv = canvas.current;
+    const ctx = cv.getContext('2d');
+    let w = 0;
+    let h = 0;
+    const size = () => {
+      const d = Math.min(2, window.devicePixelRatio || 1);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      cv.width = w * d;
+      cv.height = h * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    size();
+    window.addEventListener('resize', size);
+    const N = Math.min(70, Math.round(window.innerWidth / 22));
+    const dots = Array.from({ length: N }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.4 + Math.random() * 1.3,
+      s: 0.02 + Math.random() * 0.05,
+      p: Math.random() * Math.PI * 2,
+    }));
+    let raf = 0;
+    const still = reduced();
+    const loop = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      const gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#ecc98f';
+      ctx.fillStyle = gold;
+      dots.forEach((d) => {
+        if (!still) d.y -= d.s / 1000;
+        if (d.y < -0.02) d.y = 1.02;
+        ctx.globalAlpha = 0.25 + 0.35 * Math.sin(t / 1400 + d.p) ** 2;
+        ctx.beginPath();
+        ctx.arc(d.x * w + Math.sin(t / 3000 + d.p) * 8, d.y * h, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    let mx = -100;
+    let my = -100;
+    let cx = -100;
+    let cy = -100;
+    let craf = 0;
+    const move = (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      const hot = e.target.closest && e.target.closest('a,button');
+      ring.current?.classList.toggle('big', Boolean(hot));
+    };
+    const follow = () => {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      if (ring.current) ring.current.style.transform = `translate(${cx}px, ${cy}px)`;
+      craf = requestAnimationFrame(follow);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    craf = requestAnimationFrame(follow);
+    return () => {
+      cancelAnimationFrame(raf);
+      cancelAnimationFrame(craf);
+      window.removeEventListener('resize', size);
+      window.removeEventListener('pointermove', move);
+    };
+  }, []);
+
+  return (
+    <>
+      <span className="progress" ref={bar} />
+      <canvas className="dust" ref={canvas} aria-hidden="true" />
+      <span className="cursor" ref={ring} aria-hidden="true" />
+    </>
+  );
+}
+
+/* ---------- navigation ---------- */
+function Nav({ theme, toggle, opened }) {
+  const [solid, setSolid] = useState(false);
+  const [active, setActive] = useState('home');
+  const [menu, setMenu] = useState(false);
+
+  useEffect(() => {
+    const on = () => setSolid(window.scrollY > window.innerHeight * 1.05);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    const ids = [...NAV_L, ...NAV_R].map(([id]) => id);
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => {
+      window.removeEventListener('scroll', on);
+      io.disconnect();
+    };
+  }, []);
+
+  const link = ([id, label]) => (
+    <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} onClick={go(id)}>
+      {label}
+    </a>
+  );
+  const pick = (id) => (e) => {
+    setMenu(false);
+    go(id)(e);
+  };
+
+  return (
+    <>
+      <header className={`nav ${solid ? 'solid' : ''} ${opened ? '' : 'hide'}`}>
+        <div className="wrap nav-in">
+          <nav className="nav-links l" aria-label="Sections">
+            {NAV_L.map(link)}
+          </nav>
+          <a className="mono" href="#home" onClick={go('home')} aria-label="Back to top">
+            <span className="mono-ring">NU</span>
+            <small>NAZZAS UNIB</small>
+          </a>
+          <nav className="nav-links r" aria-label="More sections">
+            {NAV_R.map(link)}
+            <button className="theme-btn" onClick={toggle} aria-label={`Switch to ${theme === 'plum' ? 'navy' : 'plum'} theme`}>
+              {theme === 'plum' ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <circle cx="12" cy="12" r="4.2" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+                </svg>
+              )}
+            </button>
+            <button className="burger" onClick={() => setMenu(true)} aria-label="Open menu">
+              <i />
+              <i />
+            </button>
+          </nav>
+        </div>
+      </header>
+      <div className={`mmenu ${menu ? 'open' : ''}`} aria-hidden={!menu}>
+        <button className="close" onClick={() => setMenu(false)} aria-label="Close menu">
+          ×
+        </button>
+        {[...NAV_L, ...NAV_R].map(([id, label]) => (
+          <a key={id} href={`#${id}`} onClick={pick(id)}>
+            {label}
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/* ---------- curtain opener + hero ---------- */
+function Home({ onOpen }) {
+  const sec = useRef(null);
+  const l = useRef(null);
+  const r = useRef(null);
+  const val = useRef(null);
+  const intro = useRef(null);
+  const hero = useRef(null);
+
+  useEffect(() => {
+    let raf = 0;
+    let cur = 0;
+    let wasOpen = false;
+    const still = reduced();
+    const loop = () => {
+      const el = sec.current;
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        const goal = still ? 1 : clamp(-rect.top / Math.max(1, rect.height - window.innerHeight) / 0.75);
+        cur += (goal - cur) * 0.12;
+        const o = ease(cur);
+        l.current.style.transform = `translateX(${-o * 102}%) scaleX(${1 - o * 0.35})`;
+        r.current.style.transform = `translateX(${o * 102}%) scaleX(${1 - o * 0.35})`;
+        val.current.style.transform = `translateY(${-o * 70}px)`;
+        intro.current.style.opacity = clamp(1 - o * 2.4);
+        intro.current.style.transform = `scale(${1 + o * 0.12})`;
+        hero.current.style.opacity = clamp((o - 0.25) / 0.6);
+        hero.current.style.transform = `scale(${1.04 - 0.04 * clamp((o - 0.2) / 0.8)})`;
+        const open = o > 0.55;
+        if (open !== wasOpen) {
+          wasOpen = open;
+          onOpen(open);
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [onOpen]);
+
+  return (
+    <section className="home" id="home" ref={sec}>
+      <div className="stage">
+        <div className="hero" ref={hero}>
+          <div className="wrap hero-in">
+            <div>
+              <span className="eyebrow caps">Textile · Business · Technology</span>
+              <h2>
+                Nazzas Ibn Shams
+                <em>Unib</em>
+              </h2>
+              <p className="lead">Textile engineer, bridging the mill floor and the market.</p>
+              <a className="btn" href="#about" onClick={go('about')}>
+                Meet Nazzas <span className="arr">→</span>
+              </a>
+              <div className="hero-stats">
+                <div>
+                  <span className="caps">Studied at</span>
+                  <b>BUFT, Dhaka</b>
+                </div>
+                <div>
+                  <span className="caps">Working at</span>
+                  <b>NidusLab</b>
+                </div>
+                <div>
+                  <span className="caps">Role</span>
+                  <b>Business Development</b>
+                </div>
+              </div>
+            </div>
+            <div className="arch-wrap">
+              <div className="arch">
+                <img src={PROFILE.portrait} alt={`Portrait of ${PROFILE.name}`} />
+              </div>
+              <span className="arch-line" aria-hidden="true" />
+              <svg className="ring" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <path id="ringp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+                </defs>
+                <text>
+                  <textPath href="#ringp">TEXTILE ENGINEER ✦ BUFT ✦ DHAKA ✦</textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+          <button className="scroll-cue caps" onClick={go('about')} style={{ background: 'none', border: 0, cursor: 'pointer' }}>
+            Scroll
+            <i />
+          </button>
+        </div>
+
+        <div className="curtain" aria-hidden="true">
+          <span className="drape l" ref={l} />
+          <span className="drape r" ref={r} />
+          <span className="valance" ref={val} />
+        </div>
+        <div className="intro" ref={intro}>
+          <span className="mono-ring">NU</span>
+          <h1>{PROFILE.name}</h1>
+          <span className="caps">Textile Engineer</span>
+          <span className="bar" />
+          <span className="hint caps">Scroll to open</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Marquee({ words }) {
+  const row = words.map(([a, b], i) => (
+    <span key={i}>
+      {a} <em>{b}</em>
+    </span>
+  ));
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        {row}
+        {row}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- about ---------- */
+function About() {
+  return (
+    <section className="sec" id="about">
+      <div className="wrap">
+        <span className="eyebrow caps" data-reveal>
+          About the engineer
+        </span>
+        <h2 className="h-xl" data-reveal="2">
+          About <em>Nazzas</em>
+        </h2>
+        <div className="about-grid">
+          <div className="about-pic" data-reveal>
+            <div className="arch">
+              <img src="assets/events/Dhaka North/1.jpeg" alt="Nazzas at the Dhaka North Marathon" loading="lazy" />
+            </div>
+            <div className="cap-row caps">
+              <span>Nazzas Ibn Shams Unib</span>
+              <span>Dhaka, BD</span>
+            </div>
+          </div>
+          <div className="about-copy">
+            <span className="eyebrow caps" data-reveal>
+              My story
+            </span>
+            <p className="lead" data-reveal="2">
+              {ABOUT_PARAGRAPHS[0]}
+            </p>
+            {ABOUT_PARAGRAPHS.slice(1, 3).map((p, i) => (
+              <p key={i} data-reveal="3">
+                {p}
+              </p>
+            ))}
+            <blockquote className="quote" data-reveal="4">
+              “Knowing how yarn becomes fabric, and fabric becomes a shipment, makes me a sharper partner at the table.”
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- journey ---------- */
+function Journey() {
+  const edu = EDUCATION.map((e) => {
+    const [place, when] = e.org.split(' · ');
+    return { when: when || '', title: e.title, sub: place };
+  });
+  return (
+    <section className="sec sec-alt" id="journey">
+      <div className="wrap">
+        <span className="eyebrow caps" data-reveal>
+          Education · Work · Leadership
+        </span>
+        <h2 className="h-xl" data-reveal="2">
+          Journey &amp; <em>Roles</em>
+        </h2>
+        <div className="journey-grid">
+          <div className="jcol" data-reveal>
+            <span className="caps">Education</span>
+            {edu.map((e) => (
+              <div className="jitem" key={e.title}>
+                <span className="caps">{e.when}</span>
+                <h4>{e.title}</h4>
+                <p>{e.sub}</p>
+              </div>
+            ))}
+          </div>
+          <div className="jcol" data-reveal="2">
+            <span className="caps">Work &amp; Leadership</span>
+            {EXPERIENCE.map((x) => (
+              <div className="jitem" key={x.title}>
+                <span className="caps">{x.tag}</span>
+                <h4>{x.org}</h4>
+                <p>{x.title}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- craft ---------- */
+const CRAFT = [
+  ['Textile Engineering', 'B.Sc. at BUFT, plus mill-floor time in spinning, knitting, dyeing and garments.'],
+  ['Business Development', 'Partnerships, pipeline and campus outreach for NidusLab products.'],
+  ['Web & AI', 'Three apps designed and shipped, and this site built by hand.'],
+  ['Leadership', 'Four club leadership roles across media, events and volunteer teams.'],
+];
+function Craft() {
+  return (
+    <section className="sec" id="craft">
+      <div className="wrap">
+        <span className="eyebrow caps" data-reveal>
+          Craft &amp; Expertise
+        </span>
+        <h2 className="h-xl" data-reveal="2">
+          What I bring <em>to the table</em>
+        </h2>
+        <div className="craft-grid" data-reveal="3">
+          {CRAFT.map(([t, d], i) => (
+            <div className="craft" key={t}>
+              <span className="caps">{String(i + 1).padStart(2, '0')}</span>
+              <h4>{t}</h4>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- the engineer ---------- */
+function Engineer() {
+  return (
+    <section className="sec sec-alt" id="engineer">
+      <div className="wrap eng-grid">
+        <div className="arch-wrap" data-reveal>
+          <div className="arch">
+            <img src="assets/events/gub/1-1024.webp" alt="Nazzas speaking at the AI & Career Guidance Seminar" loading="lazy" />
+          </div>
+          <span className="arch-line" aria-hidden="true" />
+        </div>
+        <div className="eng-copy">
+          <span className="eyebrow caps" data-reveal>
+            The engineer
+          </span>
+          <h2 className="h-lg" data-reveal="2" style={{ marginTop: 18 }}>
+            Engineering with a <em>sense of business.</em>
+          </h2>
+          <p className="lead" data-reveal="3">
+            {PROFILE.intro}
+          </p>
+          <p data-reveal="3">
+            A B.Sc. thesis on denim, three apps in everyday use, and a business development role that takes me from
+            university halls to partner meetings.
+          </p>
+          <a className="btn" href="#work" onClick={go('work')} data-reveal="4">
+            View the work <span className="arr">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- work grid ---------- */
+const WORK = [
+  { id: 'thesis', k: 'Work 01 · B.Sc. thesis', t: 'Denting Order & Denim', denim: true },
+  { id: 'apps', k: 'Work 02 · App', t: 'Task Management', logo: 'assets/Task Management.png' },
+  { id: 'apps', k: 'Work 03 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp' },
+  { id: 'apps', k: 'Work 04 · App', t: 'MealMate', logo: 'assets/MealMate.png' },
+  { id: 'moments', k: 'Work 05 · Campus outreach', t: 'AI & Career Seminar', img: 'assets/events/gub/4-1024.webp' },
+  { id: 'moments', k: 'Work 06 · Off the desk', t: 'Moments & Events', img: 'assets/events/nidus-team-day-out-2026/3-1024.webp' },
+];
+function Work() {
+  return (
+    <section className="sec" id="work">
+      <div className="wrap">
+        <span className="eyebrow caps" data-reveal>
+          Selected work
+        </span>
+        <h2 className="h-xl" data-reveal="2">
+          The <em>work</em>
+        </h2>
+        <div className="work-grid">
+          {WORK.map((w, i) => (
+            <a key={w.t} className="wcard" href={`#${w.id}`} onClick={go(w.id)} data-reveal={(i % 2) + 1}>
+              {w.denim && <span className="wimg denim" />}
+              {w.logo && (
+                <span className="wimg logo">
+                  <img src={encodeURI(w.logo)} alt="" loading="lazy" />
+                </span>
+              )}
+              {w.img && <img className="wimg" src={w.img} alt="" loading="lazy" />}
+              <span className="wcard-txt">
+                <span className="caps">{w.k}</span>
+                <h3>{w.t}</h3>
+                <span className="more">Explore →</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- thesis feature ---------- */
+function Bars({ title, rows, max }) {
+  return (
+    <div className="chart" data-reveal>
+      <div className="chart-h">
+        <h4>{title}</h4>
+        <span className="legend">
+          <span>
+            <i className="w" />
+            Warp
+          </span>
+          <span>
+            <i className="f" />
+            Weft
+          </span>
+        </span>
+      </div>
+      <ul>
+        {rows.map((r) => (
+          <li key={r.name}>
+            <span className="n">{r.name}</span>
+            {['warp', 'weft'].map((k) => (
+              <span className="barrow" key={k}>
+                <span className="bartrack">
+                  <span className={`cbar ${k === 'warp' ? 'w' : 'f'}`} style={{ '--v': r[k] / max }} />
+                </span>
+                <b>{r[k]} N</b>
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Thesis() {
+  const story = [
+    ['I — The question', 'What does the reed do to denim?', T.summary],
+    [
+      'II — The samples',
+      'Four fabrics, one variable',
+      'Regular-2,2, Regular-4,4, irregular (2,4) and skip (2,0,4,0), all woven on a bulk loom with indigo warp and white weft at 60 EPI and 3,800 ends.',
+    ],
+    [
+      'III — The tests',
+      'Strength, wear and weight',
+      'Tear, tensile, seam slippage, pilling, abrasion and GSM, tested to ISO methods at the Square Denims Ltd. physical lab.',
+    ],
+    ['IV — The finding', 'The reed leaves its mark', T.conclusion],
+  ];
+  return (
+    <section id="thesis">
+      <div className="feature-hero">
+        <span className="bgx denim" />
+        <div className="wrap">
+          <span className="caps gold" data-reveal>
+            {T.kind} · {T.date}
+          </span>
+          <h2 data-reveal="2">
+            <span className="star">✦</span>Denting <em>Order</em>
+            <span className="star">✦</span>
+          </h2>
+          <p className="serif" data-reveal="3" style={{ fontSize: '1.3rem', fontStyle: 'italic', maxWidth: 680, margin: '-10px 0 30px' }}>
+            {T.title}
+          </p>
+          <div className="meta-row" data-reveal="4">
+            <div>
+              <span className="caps">Team</span>
+              <b>Five students, BUFT</b>
+            </div>
+            <div>
+              <span className="caps">Supervised by</span>
+              <b>Mohammad Hossain</b>
+            </div>
+            <div>
+              <span className="caps">Fabric</span>
+              <b>100% cotton denim</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="sec wrap" style={{ paddingTop: 100 }}>
+        <span className="eyebrow caps" data-reveal>
+          The story
+        </span>
+        <h2 className="h-lg" data-reveal="2">
+          Where the reed <em>meets the cloth</em>
+        </h2>
+        <div className="story-grid">
+          {story.map(([k, h, p]) => (
+            <div className="story" key={k} data-reveal>
+              <span className="caps">{k}</span>
+              <h4>{h}</h4>
+              <p>{p}</p>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop: 100 }}>
+          <span className="eyebrow caps" data-reveal>
+            Four denting orders
+          </span>
+          <div className="swatches">
+            {T.orders.map((o, i) => (
+              <div className="swatch" key={o.name} data-reveal={(i % 4) + 1}>
+                <div className="reed" aria-hidden="true">
+                  {o.pattern.map((n, k) => (
+                    <span className={`dent ${n === 0 ? 'empty' : ''}`} key={k}>
+                      {Array.from({ length: n }, (_, j) => (
+                        <i key={j} />
+                      ))}
+                    </span>
+                  ))}
+                </div>
+                <div className="sw-t">
+                  <b>{o.name}</b>
+                  <span className="caps">{o.note}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="charts">
+            <Bars title="Tear strength" rows={T.tear} max={80} />
+            <Bars title="Tensile strength" rows={T.tensile} max={820} />
+          </div>
+          <div className="finds" data-reveal>
+            {T.findings.map((f) => (
+              <div className="find" key={f.label}>
+                <b>{f.value}</b>
+                <span>{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="closing" data-reveal>
+          <span className="star">✦</span>
+          <p className="serif">Every move away from an even reed cost the fabric strength.</p>
+          <p className="team">
+            {T.team.join(' · ')}
+            <br />
+            Supervised by {T.supervisor}
+          </p>
+          <div className="btns">
+            <a className="btn solid" href={T.pdf} target="_blank" rel="noopener noreferrer">
+              Read the full report <span className="arr">→</span>
+            </a>
+            <a className="btn" href={T.pdf} download="Denting-Order-Denim-Thesis-BUFT.pdf">
+              Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- apps ---------- */
+function Apps() {
+  return (
+    <section className="sec sec-alt" id="apps">
+      <div className="wrap">
+        <span className="eyebrow caps" data-reveal>
+          Built &amp; shipped
+        </span>
+        <h2 className="h-xl" data-reveal="2">
+          Apps I <em>made</em>
+        </h2>
+        {FEATURED_PROJECTS.map((p, i) => (
+          <article className={`app ${i % 2 ? 'flip' : ''}`} key={p.id}>
+            <div className="app-pic arch-wrap" data-reveal>
+              <div className="arch">
+                <img src={encodeURI(p.logo)} alt={`${p.name} logo`} loading="lazy" />
+              </div>
+              <span className="arch-line" aria-hidden="true" />
+            </div>
+            <div data-reveal="2">
+              <span className="caps gold">App {String(i + 1).padStart(2, '0')} · {p.tags.slice(0, 2).join(' · ')}</span>
+              <h3>{p.name}</h3>
+              <p className="tag">{p.tagline}</p>
+              <p>{p.about[0]}</p>
+              <ul className="feats">
+                {p.features.slice(0, 6).map((f) => (
+                  <li key={f.t}>
+                    <b>{f.t}.</b> {f.d.replace(/:$/, '.')}
+                  </li>
+                ))}
+              </ul>
+              <div className="btns">
+                {p.links.slice(0, 3).map((l, k) => (
+                  <a key={l.url} className={`btn ${k === 0 ? 'solid' : ''}`} href={l.url} target="_blank" rel="noopener noreferrer">
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- moments: pinned sideways drift ---------- */
+function Moments() {
+  const items = useMemo(
+    () =>
+      [...EVENTS, ...ACHIEVEMENTS]
+        .filter((x) => x.cover)
+        .map((x) => ({ id: x.id, name: x.name, meta: x.meta, blurb: x.blurb, cover: x.cover })),
+    []
+  );
+  const sec = useRef(null);
+  const track = useRef(null);
+  const [dist, setDist] = useState(0);
+  const [open, setOpen] = useState(-1);
+
+  useEffect(() => {
+    const on = () => setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    on();
+    const ro = new ResizeObserver(on);
+    ro.observe(track.current);
+    window.addEventListener('resize', on);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', on);
+    };
+  }, []);
+
+  useEffect(() => {
+    let raf = 0;
+    let cur = 0;
+    const loop = () => {
+      const r = sec.current.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        const goal = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+        cur += (goal - cur) * 0.12;
+        track.current.style.transform = `translate3d(${-cur * dist}px,0,0)`;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [dist]);
+
+  useEffect(() => {
+    const k = (e) => {
+      if (open < 0) return;
+      if (e.key === 'Escape') setOpen(-1);
+      if (e.key === 'ArrowRight') setOpen((v) => (v + 1) % items.length);
+      if (e.key === 'ArrowLeft') setOpen((v) => (v - 1 + items.length) % items.length);
+    };
+    window.addEventListener('keydown', k);
+    if (open >= 0) lenis?.stop();
+    else lenis?.start();
+    return () => window.removeEventListener('keydown', k);
+  }, [open, items.length]);
+
+  const cur = open >= 0 ? items[open] : null;
+  return (
+    <section className="drift" id="moments" ref={sec} style={{ height: `calc(100vh + ${dist}px)` }}>
+      <div className="drift-stage">
+        <div className="wrap drift-head">
+          <span className="eyebrow caps">Moments · scroll to drift</span>
+          <h2 className="h-lg">
+            Off the <em>desk</em>
+          </h2>
+        </div>
+        <div className="drift-track" ref={track}>
+          {items.map((m, i) => (
+            <button className="mcard" key={m.id} onClick={() => setOpen(i)}>
+              <span className="ph">
+                <img src={encodeURI(m.cover)} alt={m.name} loading="lazy" />
+              </span>
+              <span className="caps">{m.meta}</span>
+              <h4>{m.name}</h4>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={`lightbox ${cur ? 'open' : ''}`} onClick={(e) => e.target === e.currentTarget && setOpen(-1)} data-lenis-prevent>
+        {cur && (
+          <>
+            <button className="lb-close" onClick={() => setOpen(-1)} aria-label="Close">
+              ×
+            </button>
+            <div className="lb-in" role="dialog" aria-label={cur.name}>
+              <img src={encodeURI(cur.cover)} alt={cur.name} />
+              <div className="lb-txt">
+                <span className="caps gold">{cur.meta}</span>
+                <h3>{cur.name}</h3>
+                <p>{cur.blurb}</p>
+                <div className="lb-nav">
+                  <button className="btn" onClick={() => setOpen((v) => (v - 1 + items.length) % items.length)}>
+                    ← Prev
+                  </button>
+                  <button className="btn" onClick={() => setOpen((v) => (v + 1) % items.length)}>
+                    Next →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- contact + footer ---------- */
+function Contact() {
+  const li = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Facebook', 'Instagram'].includes(s.name));
+  return (
+    <section className="sec contact" id="contact">
+      <div className="wrap">
+        <span className="eyebrow center caps" data-reveal>
+          Roles · Partnerships · Collaborations
+        </span>
+        <h2 className="h-xl" data-reveal="2">
+          Let&rsquo;s <em>Connect</em>
+        </h2>
+        <p className="lead" data-reveal="3">
+          For roles, partnerships or a project in textiles, business development or tech, get in touch with Nazzas.
+        </p>
+        <div className="ccards" data-reveal="4">
+          <a className="ccard" href={`mailto:${PROFILE.email}`}>
+            <span className="caps">Email</span>
+            <b>{PROFILE.email}</b>
+            <span className="s">I read every message</span>
+          </a>
+          <a className="ccard" href={`https://wa.me/${PROFILE.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <span className="caps">Phone / WhatsApp</span>
+            <b>{PROFILE.phone}</b>
+            <span className="s">Call or message</span>
+          </a>
+          <div className="ccard">
+            <span className="caps">Based in</span>
+            <b>Gulshan 2, Dhaka</b>
+            <span className="s">Bangladesh</span>
+          </div>
+        </div>
+        <div className="socials" data-reveal>
+          {li.map((s) => (
+            <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.name}
+            </a>
+          ))}
+          <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer">
+            Resume
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Site() {
+  const [theme, toggle] = useThemeState();
+  const [opened, setOpened] = useState(false);
+  useReveal();
+
+  useEffect(() => {
+    if (reduced()) return undefined;
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    let raf = 0;
+    const loop = (t) => {
+      lenis.raf(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    const h = window.location.hash.slice(1);
+    if (h) setTimeout(() => go(h)(), 300);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+      lenis = null;
+    };
+  }, []);
+
+  return (
+    <>
+      <Effects />
+      <Nav theme={theme} toggle={toggle} opened={opened} />
+      <main>
+        <Home onOpen={setOpened} />
+        <Marquee
+          words={[
+            ['Spinning', 'yarn'],
+            ['Knitted', 'fabric'],
+            ['Indigo', 'denim'],
+            ['Business', 'partnerships'],
+            ['Apps', 'shipped'],
+            ['Campus', 'outreach'],
+          ]}
+        />
+        <About />
+        <Journey />
+        <Craft />
+        <Engineer />
+        <Work />
+        <Thesis />
+        <Apps />
+        <Moments />
+        <Contact />
+      </main>
+      <footer className="footer">
+        <div className="wrap">
+          <span>© {new Date().getFullYear()} {PROFILE.name}</span>
+          <span className="caps">Textile · Business · Technology</span>
+        </div>
+      </footer>
+    </>
+  );
+}
