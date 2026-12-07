@@ -581,7 +581,7 @@ function Engineer() {
       <div className="wrap eng-grid">
         <div className="arch-wrap" data-reveal data-tilt>
           <div className="arch eng-pic">
-            <img src="assets/photos/engineer.svg" alt="Indigo denim, yarn and a notebook: textile engineering meets business" loading="lazy" />
+            <img src="assets/photos/engineer.jpg" alt="Golden thread from a yarn cone turning into a growth chart beside denim, a laptop and a loom: textile engineering meets business" loading="lazy" />
           </div>
           <span className="arch-line" aria-hidden="true" />
         </div>
@@ -614,8 +614,13 @@ const WORK = [
   { id: 'app-task-management', k: 'Work 02 · App', t: 'Task Management', logo: 'assets/Task Management.png', bg: '#ffffff' },
   { id: 'app-money-keeper', k: 'Work 03 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp', bg: '#0a1433' },
   { id: 'app-mealmate', k: 'Work 04 · App', t: 'MealMate', logo: 'assets/MealMate.png', bg: '#ffffff' },
-  { id: 'moments', k: 'Work 05 · Campus outreach', t: 'AI & Career Seminar', img: 'assets/events/gub/4-1024.webp' },
-  { id: 'moments', k: 'Work 06 · Off the desk', t: 'Moments & Events', img: 'assets/events/nidus-team-day-out-2026/3-1024.webp' },
+  { k: 'Work 05 · Live site', t: 'KASH Coffee', url: 'https://noire-coffee-website.vercel.app/', img: 'assets/work/kash-coffee.jpg' },
+  { k: 'Work 06 · Live site', t: 'Pizza & Burger', url: 'https://slice-stack-showcase.vercel.app/', img: 'assets/work/pizza-burger.jpg' },
+  { k: 'Work 07 · Web app', t: 'NidusFlow CRM', url: 'https://nidusflow-crm.vercel.app/', img: 'assets/work/nidusflow-crm.jpg' },
+  { k: 'Work 08 · Web app', t: 'Daily Work', url: 'https://daily-work-sandy.vercel.app/', img: 'assets/work/daily-work.jpg' },
+  { k: 'Work 09 · Web app', t: 'NidusLab Finance', url: 'https://niduslab-finance.vercel.app/', img: 'assets/work/niduslab-finance.jpg' },
+  { id: 'moments', k: 'Work 10 · Campus outreach', t: 'AI & Career Seminar', img: 'assets/events/gub/4-1024.webp' },
+  { id: 'moments', k: 'Work 11 · Off the desk', t: 'Moments & Events', img: 'assets/events/nidus-team-day-out-2026/3-1024.webp' },
 ];
 function Work() {
   return (
@@ -629,7 +634,7 @@ function Work() {
         </h2>
         <div className="work-grid">
           {WORK.map((w, i) => (
-            <a key={w.t} className={`wcard ${w.logo ? 'is-logo' : ''}`} href={`#${w.id}`} onClick={go(w.id)} data-reveal={(i % 2) + 1} data-tilt style={w.bg ? { '--logo-bg': w.bg } : undefined}>
+            <a key={w.t} className={`wcard ${w.logo ? 'is-logo' : ''} ${w.url ? 'is-site' : ''}`} href={w.url || `#${w.id}`} {...(w.url ? { target: '_blank', rel: 'noopener noreferrer' } : { onClick: go(w.id) })} data-reveal={(i % 2) + 1} data-tilt style={w.bg ? { '--logo-bg': w.bg } : undefined}>
               {w.denim && <span className="wimg denim" />}
               {w.logo && (
                 <span className="wimg logo">
@@ -640,7 +645,7 @@ function Work() {
               <span className="wcard-txt">
                 <span className="caps">{w.k}</span>
                 <h3>{w.t}</h3>
-                <span className="more">Explore →</span>
+                <span className="more">{w.url ? 'Visit live ↗' : 'Explore →'}</span>
               </span>
               <span className="glare" aria-hidden="true" />
             </a>

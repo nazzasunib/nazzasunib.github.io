@@ -797,3 +797,9 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .st-ph img.st-fg { object-fit: contain; object-position: 50% 50%; }
 .st-ph:hover img.st-bg { transform: scale(1.15); }
 .st-ph:hover img.st-fg { transform: scale(1.03); }
+
+/* live-site cards */
+.wcard.is-site img.wimg { object-position: top center; }
+.work-grid .wcard:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 32 / 11; }
+@media (max-width: 760px) { .work-grid .wcard:last-child:nth-child(odd) { aspect-ratio: 16 / 11; } }
+.wcard.is-site::after { background: linear-gradient(180deg, rgba(0,0,0,0.05) 20%, rgba(8,6,16,0.82) 62%, rgba(8,6,16,0.95)); }
