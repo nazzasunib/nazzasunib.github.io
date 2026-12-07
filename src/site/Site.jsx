@@ -246,6 +246,71 @@ function Nav({ theme, toggle, opened }) {
   );
 }
 
+/* ---------- notebook pad: the role flips over like a page ---------- */
+const ROLES = ['Textile Engineer', 'Business Development Executive'];
+function Notebook() {
+  const [i, setI] = useState(0);
+  const [prev, setPrev] = useState(null);
+  useEffect(() => {
+    if (reduced()) return undefined;
+    const id = setInterval(() => {
+      setI((v) => {
+        setPrev(v);
+        return (v + 1) % ROLES.length;
+      });
+    }, 1500);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="pad" aria-live="polite">
+      <span className="pad-rings" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, k) => (
+          <i key={k} />
+        ))}
+      </span>
+      <div className="pad-stack">
+        <div className="pad-page under" aria-hidden="true" />
+        <div className="pad-page cur" key={`c${i}`}>
+          <span>{ROLES[i]}</span>
+        </div>
+        {prev !== null && (
+          <div className="pad-page flip" key={`f${i}`} aria-hidden="true" onAnimationEnd={() => setPrev(null)}>
+            <span>{ROLES[prev]}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 3D tilt + glare for every card, driven by one listener ---------- */
+function useTilt() {
+  useEffect(() => {
+    if (reduced() || window.matchMedia('(hover: none)').matches) return undefined;
+    let cur = null;
+    const move = (e) => {
+      const el = e.target.closest && e.target.closest('[data-tilt]');
+      if (cur && cur !== el) {
+        cur.style.removeProperty('--rx');
+        cur.style.removeProperty('--ry');
+        cur.classList.remove('tilting');
+      }
+      cur = el;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      el.classList.add('tilting');
+      el.style.setProperty('--rx', `${((0.5 - y) * 10).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${((x - 0.5) * 12).toFixed(2)}deg`);
+      el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+}
+
 /* ---------- curtain opener + hero ---------- */
 function Home({ onOpen }) {
   const sec = useRef(null);
@@ -254,6 +319,7 @@ function Home({ onOpen }) {
   const val = useRef(null);
   const intro = useRef(null);
   const hero = useRef(null);
+  const pic = useRef(null);
 
   useEffect(() => {
     let raf = 0;
@@ -274,6 +340,8 @@ function Home({ onOpen }) {
         intro.current.style.transform = `scale(${1 + o * 0.12})`;
         hero.current.style.opacity = clamp((o - 0.25) / 0.6);
         hero.current.style.transform = `scale(${1.04 - 0.04 * clamp((o - 0.2) / 0.8)})`;
+        /* the photo's doors swing open with the scroll, just after the curtain */
+        pic.current?.style.setProperty('--door', clamp((o - 0.45) / 0.5).toFixed(3));
         const open = o > 0.55;
         if (open !== wasOpen) {
           wasOpen = open;
@@ -297,7 +365,7 @@ function Home({ onOpen }) {
                 Nazzas Ibn Shams
                 <em>Unib</em>
               </h2>
-              <p className="lead">Textile engineer, bridging the mill floor and the market.</p>
+              <Notebook />
               <a className="btn" href="#about" onClick={go('about')}>
                 Meet Nazzas <span className="arr">→</span>
               </a>
@@ -310,25 +378,22 @@ function Home({ onOpen }) {
                   <span className="caps">Working at</span>
                   <b>NidusLab</b>
                 </div>
-                <div>
-                  <span className="caps">Role</span>
-                  <b>Business Development</b>
-                </div>
               </div>
             </div>
-            <div className="arch-wrap">
-              <div className="arch">
+            <div className="arch-wrap hero-pic" data-tilt ref={pic}>
+              <div className="arch door-arch">
                 <img src={PROFILE.portrait} alt={`Portrait of ${PROFILE.name}`} />
+                <span className="glare" aria-hidden="true" />
+                <span className="leaf l" aria-hidden="true">
+                  <i />
+                  <b />
+                </span>
+                <span className="leaf r" aria-hidden="true">
+                  <i />
+                  <b />
+                </span>
               </div>
               <span className="arch-line" aria-hidden="true" />
-              <svg className="ring" viewBox="0 0 120 120" aria-hidden="true">
-                <defs>
-                  <path id="ringp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
-                </defs>
-                <text>
-                  <textPath href="#ringp">TEXTILE ENGINEER ✦ BUFT ✦ DHAKA ✦</textPath>
-                </text>
-              </svg>
             </div>
           </div>
           <button className="scroll-cue caps" onClick={go('about')} style={{ background: 'none', border: 0, cursor: 'pointer' }}>
@@ -345,7 +410,6 @@ function Home({ onOpen }) {
         <div className="intro" ref={intro}>
           <span className="mono-ring">NU</span>
           <h1>{PROFILE.name}</h1>
-          <span className="caps">Textile Engineer</span>
           <span className="bar" />
           <span className="hint caps">Scroll to open</span>
         </div>
@@ -372,6 +436,22 @@ function Marquee({ words }) {
 
 /* ---------- about ---------- */
 function About() {
+  const aboutPic = useRef(null);
+  /* the photo is unveiled bottom-up and settles from a zoom as you scroll past */
+  useEffect(() => {
+    let raf = 0;
+    const loop = () => {
+      const el = aboutPic.current;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        const p = clamp((window.innerHeight - r.top) / (window.innerHeight * 0.9));
+        el.style.setProperty('--p', reduced() ? 1 : ease(p).toFixed(3));
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
   return (
     <section className="sec" id="about">
       <div className="wrap">
@@ -382,9 +462,11 @@ function About() {
           About <em>Nazzas</em>
         </h2>
         <div className="about-grid">
-          <div className="about-pic" data-reveal>
-            <div className="arch">
-              <img src="assets/events/Dhaka North/1.jpeg" alt="Nazzas at the Dhaka North Marathon" loading="lazy" />
+          <div className="about-pic" data-reveal ref={aboutPic}>
+            <span className="frame-off" aria-hidden="true" />
+            <div className="arch wipe" data-tilt>
+              <img src="assets/photos/nazzas-suit.jpg" alt="Nazzas Ibn Shams Unib in a navy suit" loading="lazy" />
+              <span className="glare" aria-hidden="true" />
             </div>
             <div className="cap-row caps">
               <span>Nazzas Ibn Shams Unib</span>
@@ -432,7 +514,7 @@ function Journey() {
           <div className="jcol" data-reveal>
             <span className="caps">Education</span>
             {edu.map((e) => (
-              <div className="jitem" key={e.title}>
+              <div className="jitem" key={e.title} data-tilt>
                 <span className="caps">{e.when}</span>
                 <h4>{e.title}</h4>
                 <p>{e.sub}</p>
@@ -442,7 +524,7 @@ function Journey() {
           <div className="jcol" data-reveal="2">
             <span className="caps">Work &amp; Leadership</span>
             {EXPERIENCE.map((x) => (
-              <div className="jitem" key={x.title}>
+              <div className="jitem" key={x.title} data-tilt>
                 <span className="caps">{x.tag}</span>
                 <h4>{x.org}</h4>
                 <p>{x.title}</p>
@@ -474,7 +556,7 @@ function Craft() {
         </h2>
         <div className="craft-grid" data-reveal="3">
           {CRAFT.map(([t, d], i) => (
-            <div className="craft" key={t}>
+            <div className="craft" key={t} data-tilt>
               <span className="caps">{String(i + 1).padStart(2, '0')}</span>
               <h4>{t}</h4>
               <p>{d}</p>
@@ -491,9 +573,9 @@ function Engineer() {
   return (
     <section className="sec sec-alt" id="engineer">
       <div className="wrap eng-grid">
-        <div className="arch-wrap" data-reveal>
-          <div className="arch">
-            <img src="assets/events/gub/1-1024.webp" alt="Nazzas speaking at the AI & Career Guidance Seminar" loading="lazy" />
+        <div className="arch-wrap" data-reveal data-tilt>
+          <div className="arch eng-pic">
+            <img src="assets/photos/engineer.svg" alt="Indigo denim, yarn and a notebook: textile engineering meets business" loading="lazy" />
           </div>
           <span className="arch-line" aria-hidden="true" />
         </div>
@@ -523,9 +605,9 @@ function Engineer() {
 /* ---------- work grid ---------- */
 const WORK = [
   { id: 'thesis', k: 'Work 01 · B.Sc. thesis', t: 'Denting Order & Denim', denim: true },
-  { id: 'apps', k: 'Work 02 · App', t: 'Task Management', logo: 'assets/Task Management.png' },
-  { id: 'apps', k: 'Work 03 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp' },
-  { id: 'apps', k: 'Work 04 · App', t: 'MealMate', logo: 'assets/MealMate.png' },
+  { id: 'app-task-management', k: 'Work 02 · App', t: 'Task Management', logo: 'assets/Task Management.png', bg: '#ffffff' },
+  { id: 'app-money-keeper', k: 'Work 03 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp', bg: '#0a1433' },
+  { id: 'app-mealmate', k: 'Work 04 · App', t: 'MealMate', logo: 'assets/MealMate.png', bg: '#ffffff' },
   { id: 'moments', k: 'Work 05 · Campus outreach', t: 'AI & Career Seminar', img: 'assets/events/gub/4-1024.webp' },
   { id: 'moments', k: 'Work 06 · Off the desk', t: 'Moments & Events', img: 'assets/events/nidus-team-day-out-2026/3-1024.webp' },
 ];
@@ -541,11 +623,11 @@ function Work() {
         </h2>
         <div className="work-grid">
           {WORK.map((w, i) => (
-            <a key={w.t} className="wcard" href={`#${w.id}`} onClick={go(w.id)} data-reveal={(i % 2) + 1}>
+            <a key={w.t} className={`wcard ${w.logo ? 'is-logo' : ''}`} href={`#${w.id}`} onClick={go(w.id)} data-reveal={(i % 2) + 1} data-tilt style={w.bg ? { '--logo-bg': w.bg } : undefined}>
               {w.denim && <span className="wimg denim" />}
               {w.logo && (
                 <span className="wimg logo">
-                  <img src={encodeURI(w.logo)} alt="" loading="lazy" />
+                  <img src={encodeURI(w.logo)} alt={`${w.t} logo`} loading="lazy" />
                 </span>
               )}
               {w.img && <img className="wimg" src={w.img} alt="" loading="lazy" />}
@@ -554,6 +636,7 @@ function Work() {
                 <h3>{w.t}</h3>
                 <span className="more">Explore →</span>
               </span>
+              <span className="glare" aria-hidden="true" />
             </a>
           ))}
         </div>
@@ -565,7 +648,7 @@ function Work() {
 /* ---------- thesis feature ---------- */
 function Bars({ title, rows, max }) {
   return (
-    <div className="chart" data-reveal>
+    <div className="chart" data-reveal data-tilt>
       <div className="chart-h">
         <h4>{title}</h4>
         <span className="legend">
@@ -614,7 +697,7 @@ function Thesis() {
     ['IV — The finding', 'The reed leaves its mark', T.conclusion],
   ];
   return (
-    <section id="thesis">
+    <section id="thesis" className="thesis-fixed">
       <div className="feature-hero">
         <span className="bgx denim" />
         <div className="wrap">
@@ -654,7 +737,7 @@ function Thesis() {
         </h2>
         <div className="story-grid">
           {story.map(([k, h, p]) => (
-            <div className="story" key={k} data-reveal>
+            <div className="story" key={k} data-reveal data-tilt>
               <span className="caps">{k}</span>
               <h4>{h}</h4>
               <p>{p}</p>
@@ -668,7 +751,7 @@ function Thesis() {
           </span>
           <div className="swatches">
             {T.orders.map((o, i) => (
-              <div className="swatch" key={o.name} data-reveal={(i % 4) + 1}>
+              <div className="swatch" key={o.name} data-reveal={(i % 4) + 1} data-tilt>
                 <div className="reed" aria-hidden="true">
                   {o.pattern.map((n, k) => (
                     <span className={`dent ${n === 0 ? 'empty' : ''}`} key={k}>
@@ -691,7 +774,7 @@ function Thesis() {
           </div>
           <div className="finds" data-reveal>
             {T.findings.map((f) => (
-              <div className="find" key={f.label}>
+              <div className="find" key={f.label} data-tilt>
                 <b>{f.value}</b>
                 <span>{f.label}</span>
               </div>
@@ -724,19 +807,22 @@ function Thesis() {
 /* ---------- apps ---------- */
 function Apps() {
   return (
-    <section className="sec sec-alt" id="apps">
-      <div className="wrap">
+    <section id="apps">
+      <div className="wrap sec" style={{ paddingBottom: 50 }}>
         <span className="eyebrow caps" data-reveal>
           Built &amp; shipped
         </span>
         <h2 className="h-xl" data-reveal="2">
           Apps I <em>made</em>
         </h2>
-        {FEATURED_PROJECTS.map((p, i) => (
-          <article className={`app ${i % 2 ? 'flip' : ''}`} key={p.id}>
-            <div className="app-pic arch-wrap" data-reveal>
+      </div>
+      {FEATURED_PROJECTS.map((p, i) => (
+        <div className={`app-band band-${p.id}`} id={`app-${p.id}`} key={p.id}>
+        <article className={`wrap app ${i % 2 ? 'flip' : ''}`}>
+            <div className="app-pic arch-wrap" data-reveal data-tilt>
               <div className="arch">
                 <img src={encodeURI(p.logo)} alt={`${p.name} logo`} loading="lazy" />
+                <span className="glare" aria-hidden="true" />
               </div>
               <span className="arch-line" aria-hidden="true" />
             </div>
@@ -761,8 +847,8 @@ function Apps() {
               </div>
             </div>
           </article>
-        ))}
-      </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -834,7 +920,7 @@ function Moments() {
         </div>
         <div className="drift-track" ref={track}>
           {items.map((m, i) => (
-            <button className="mcard" key={m.id} onClick={() => setOpen(i)}>
+            <button className="mcard" key={m.id} onClick={() => setOpen(i)} data-tilt>
               <span className="ph">
                 <img src={encodeURI(m.cover)} alt={m.name} loading="lazy" />
               </span>
@@ -874,9 +960,47 @@ function Moments() {
   );
 }
 
+/* ---------- brand icons ---------- */
+const ICONS = {
+  github:
+    'M12 .5a11.5 11.5 0 00-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0012 .5z',
+  linkedin:
+    'M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9.5 9H13v1.7h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.4 2.5 4.4 5.7V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z',
+  facebook:
+    'M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z',
+  instagram:
+    'M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 100 9.8 4.9 4.9 0 000-9.8zm0 8.1a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.1-9.4a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3z',
+  youtube:
+    'M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4L15.8 12z',
+  cart: 'M3 3h2l2.6 12.1a2 2 0 002 1.6h8.6a2 2 0 001.9-1.4L22 7H6.2M10 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm8 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',
+  doc: 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5',
+};
+const STROKED = new Set(['cart', 'doc']);
+function Ico({ name }) {
+  const d = ICONS[name] || ICONS.doc;
+  return STROKED.has(name) ? (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d={d} />
+    </svg>
+  );
+}
+
 /* ---------- contact + footer ---------- */
 function Contact() {
-  const li = SOCIALS.filter((s) => ['GitHub', 'LinkedIn', 'Facebook', 'Instagram'].includes(s.name));
+  /* every profile except the old portfolio links, plus the resume */
+  const li = [
+    ...SOCIALS.filter((s) => !/portfolio/i.test(s.name)).map((s) => ({
+      ...s,
+      icon: s.name === 'Shop at UNA Mart' ? 'cart' : s.icon,
+      name: s.name === 'Facebook' ? 'Facebook' : s.name,
+      handle: s.name === 'Facebook Page' ? 'Business page' : s.handle,
+    })),
+    { name: 'Resume', handle: 'View or download (PDF)', url: PROFILE.resume, icon: 'doc' },
+  ];
   return (
     <section className="sec contact" id="contact">
       <div className="wrap">
@@ -890,31 +1014,44 @@ function Contact() {
           For roles, partnerships or a project in textiles, business development or tech, get in touch with Nazzas.
         </p>
         <div className="ccards" data-reveal="4">
-          <a className="ccard" href={`mailto:${PROFILE.email}`}>
+          <a className="ccard" href={`mailto:${PROFILE.email}`} data-tilt>
             <span className="caps">Email</span>
             <b>{PROFILE.email}</b>
             <span className="s">I read every message</span>
           </a>
-          <a className="ccard" href={`https://wa.me/${PROFILE.whatsapp}`} target="_blank" rel="noopener noreferrer">
+          <a className="ccard" href={`https://wa.me/${PROFILE.whatsapp}`} target="_blank" rel="noopener noreferrer" data-tilt>
             <span className="caps">Phone / WhatsApp</span>
             <b>{PROFILE.phone}</b>
             <span className="s">Call or message</span>
           </a>
-          <div className="ccard">
+          <div className="ccard" data-tilt>
             <span className="caps">Based in</span>
             <b>Gulshan 2, Dhaka</b>
             <span className="s">Bangladesh</span>
           </div>
         </div>
-        <div className="socials" data-reveal>
-          {li.map((s) => (
-            <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">
-              {s.name}
+        <div className="soc-grid">
+          {li.map((s, i) => (
+            <a
+              key={s.name}
+              className={`soc soc-${s.icon}`}
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-tilt
+              data-reveal={(i % 4) + 1}
+            >
+              <span className="soc-ic">
+                <Ico name={s.icon} />
+              </span>
+              <span className="soc-t">
+                <b>{s.name}</b>
+                <span>{s.handle}</span>
+              </span>
+              <span className="soc-arr" aria-hidden="true">↗</span>
+              <span className="glare" aria-hidden="true" />
             </a>
           ))}
-          <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
         </div>
       </div>
     </section>
@@ -925,6 +1062,7 @@ export default function Site() {
   const [theme, toggle] = useThemeState();
   const [opened, setOpened] = useState(false);
   useReveal();
+  useTilt();
 
   useEffect(() => {
     if (reduced()) return undefined;
