@@ -324,9 +324,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 }
 
 /* ---------- curtain + hero ---------- */
-.home { height: 140vh; }
-/* the hero copy sits mid-screen, so let About start over the empty lower band */
-@media (min-width: 861px) { .home { margin-bottom: -14vh; } }
+.home { height: 100vh; height: 100svh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .curtain { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .drape {
@@ -813,7 +811,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 @media (max-width: 520px) { .soc-grid { grid-template-columns: 1fr; } }
 
 /* hero to About: keep the hand-off tight */
-#about.sec { padding-top: clamp(36px, 4.5vw, 60px); }
+#about.sec { padding-top: clamp(44px, 5vw, 72px); }
 .marquee { margin-top: 0; }
 @media (max-width: 760px) {
   .wcard.is-logo .wimg.logo { inset: 0 0 40% 0; }

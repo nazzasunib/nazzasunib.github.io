@@ -370,41 +370,63 @@ function Home({ onOpen }) {
   const pic = useRef(null);
 
   useEffect(() => {
+    /* the curtain is no longer tied to scroll distance: it opens on its own
+       shortly after load, or at once on the first wheel / touch / key. The
+       page is held still for the ~1.4s it takes, then scrolls normally, so
+       there is no stretch of "dead" scrolling before About. */
+    const DUR = 1400;
     let raf = 0;
-    let cur = 0;
+    let start = null;
+    let held = false;
     let wasOpen = false;
     const still = reduced();
-    const loop = () => {
-      const el = sec.current;
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        /* the curtain finishes in the first 55% of the pinned scroll, and is
-           forced fully open before the stage starts to leave, so the hero
-           never slides up while the drapes are still moving */
-        const raw = -rect.top / Math.max(1, rect.height - window.innerHeight);
-        const goal = still ? 1 : clamp(raw / 0.62);
-        cur += (goal - cur) * 0.2;
-        if (raw >= 0.78) cur = 1;
-        const o = ease(cur);
-        l.current.style.transform = `translateX(${-o * 102}%) scaleX(${1 - o * 0.35})`;
-        r.current.style.transform = `translateX(${o * 102}%) scaleX(${1 - o * 0.35})`;
-        val.current.style.transform = `translateY(${-o * 70}px)`;
-        intro.current.style.opacity = clamp(1 - o * 2.4);
-        intro.current.style.transform = `scale(${1 + o * 0.12})`;
-        hero.current.style.opacity = clamp((o - 0.25) / 0.6);
-        hero.current.style.transform = `scale(${1.04 - 0.04 * clamp((o - 0.2) / 0.8)})`;
-        /* the photo's doors swing open with the scroll, just after the curtain */
-        pic.current?.style.setProperty('--door', clamp((o - 0.45) / 0.5).toFixed(3));
-        const open = o > 0.55;
-        if (open !== wasOpen) {
-          wasOpen = open;
-          onOpen(open);
-        }
+    const begin = () => {
+      if (start !== null) return;
+      if (still || window.scrollY > 40) {
+        start = -Infinity;
+        return;
+      }
+      start = performance.now();
+      if (lenis) {
+        lenis.stop();
+        held = true;
+      }
+    };
+    const timer = setTimeout(begin, 1700);
+    const opts = { passive: true };
+    const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    evs.forEach((ev) => window.addEventListener(ev, begin, opts));
+    if (window.scrollY > 40) begin();
+    const loop = (now) => {
+      const t = start === null ? 0 : clamp((now - start) / DUR);
+      if (t >= 1 && held) {
+        held = false;
+        lenis?.start();
+      }
+      const o = ease(t);
+      l.current.style.transform = `translateX(${-o * 102}%) scaleX(${1 - o * 0.35})`;
+      r.current.style.transform = `translateX(${o * 102}%) scaleX(${1 - o * 0.35})`;
+      val.current.style.transform = `translateY(${-o * 70}px)`;
+      intro.current.style.opacity = clamp(1 - o * 2.4);
+      intro.current.style.transform = `scale(${1 + o * 0.12})`;
+      hero.current.style.opacity = clamp((o - 0.25) / 0.6);
+      hero.current.style.transform = `scale(${1.04 - 0.04 * clamp((o - 0.2) / 0.8)})`;
+      /* the photo's doors swing open just after the curtain */
+      pic.current?.style.setProperty('--door', clamp((o - 0.45) / 0.5).toFixed(3));
+      const open = o > 0.55;
+      if (open !== wasOpen) {
+        wasOpen = open;
+        onOpen(open);
       }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      evs.forEach((ev) => window.removeEventListener(ev, begin, opts));
+      if (held) lenis?.start();
+    };
   }, [onOpen]);
 
   return (
@@ -460,7 +482,7 @@ function Home({ onOpen }) {
           <span className="mono-ring">NU</span>
           <h1>{PROFILE.name}</h1>
           <span className="bar" />
-          <span className="hint caps">Scroll to open</span>
+          <span className="hint caps">Opening…</span>
         </div>
       </div>
     </section>
