@@ -1057,3 +1057,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 @media (max-width: 980px) { .yt-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .yt-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .yt-card { animation: none; } }
+
+/* nav: keep two-word items like "My Channel" on one line */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1240px) { .nav-links { gap: 18px; } }

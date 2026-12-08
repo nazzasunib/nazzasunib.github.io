@@ -53,6 +53,7 @@ const NAV_R = [
   ['thesis', 'Thesis'],
   ['apps', 'Apps'],
   ['moments', 'Moments'],
+  ['channel', 'My Channel'],
   ['contact', 'Contact'],
 ];
 
@@ -594,9 +595,6 @@ function About() {
                 {p}
               </p>
             ))}
-            <blockquote className="quote" data-reveal="4">
-              “I know how yarn becomes fabric and how fabric becomes a shipment. That makes me a better partner at the table.”
-            </blockquote>
           </div>
         </div>
       </div>
