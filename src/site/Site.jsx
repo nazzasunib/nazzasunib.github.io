@@ -52,9 +52,10 @@ const NAV_R = [
 const THEMES = [
   ['plum', 'Wine', '#4e1131'],
   ['navy', 'Navy', '#122057'],
-  ['cognac', 'Cognac', '#7a4824'],
+  ['charcoal', 'Royal Charcoal Purple', '#29213a'],
   ['emerald', 'Emerald', '#0b3a2d'],
   ['ivory', 'Ivory', '#efe6d7'],
+  ['silver', 'Silver Mist', '#dce2e2'],
   ['onyx', 'Onyx', '#121110'],
 ];
 function useThemeState() {

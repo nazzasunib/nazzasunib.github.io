@@ -1,7 +1,7 @@
 /* =========================================================
    NAZZAS IBN SHAMS UNIB — portfolio
    Six colour themes, picked from the swatches in the nav:
-     plum (wine), navy, cognac, emerald, ivory (light), onyx
+     plum (wine), navy, charcoal (purple), emerald, ivory (light), silver (light), onyx
    ========================================================= */
 
 :root,
@@ -49,26 +49,26 @@
   --shadow: 0 40px 90px -40px rgba(0, 0, 10, 0.9);
   color-scheme: dark;
 }
-[data-theme='cognac'] {
-  /* golden heritage: tanned leather and bronze */
-  --bg: #55301a;
-  --bg-2: #442513;
-  --bg-3: #7a4824;
-  --bg-deep: #2c170a;
-  --panel: rgba(255, 235, 210, 0.05);
-  --panel-br: rgba(245, 205, 140, 0.24);
-  --ink: #fbf0e3;
-  --ink-2: rgba(251, 240, 227, 0.8);
-  --ink-3: rgba(251, 240, 227, 0.58);
-  --gold: #f3cb87;
-  --gold-2: #d39b4c;
-  --rose: #e89a5a;
-  --curtain-a: #6b3a17;
-  --curtain-b: #a9662a;
-  --curtain-c: #351b08;
-  --dot: rgba(255, 215, 170, 0.07);
-  --line: rgba(255, 220, 180, 0.045);
-  --shadow: 0 40px 90px -40px rgba(20, 8, 0, 0.85);
+[data-theme='charcoal'] {
+  /* royal charcoal purple: creative, AI, modern tech */
+  --bg: #29213a;
+  --bg-2: #1f192d;
+  --bg-3: #3b3054;
+  --bg-deep: #15111f;
+  --panel: rgba(230, 220, 255, 0.045);
+  --panel-br: rgba(200, 182, 255, 0.22);
+  --ink: #f1eef8;
+  --ink-2: rgba(241, 238, 248, 0.78);
+  --ink-3: rgba(241, 238, 248, 0.55);
+  --gold: #cdb8ff;
+  --gold-2: #9d86e0;
+  --rose: #b89cff;
+  --curtain-a: #2e2542;
+  --curtain-b: #4d3f6e;
+  --curtain-c: #141020;
+  --dot: rgba(205, 184, 255, 0.07);
+  --line: rgba(205, 184, 255, 0.045);
+  --shadow: 0 40px 90px -40px rgba(8, 4, 18, 0.9);
   color-scheme: dark;
 }
 [data-theme='emerald'] {
@@ -113,6 +113,30 @@
   --dot: rgba(130, 95, 45, 0.1);
   --line: rgba(130, 95, 45, 0.06);
   --shadow: 0 40px 90px -40px rgba(90, 60, 25, 0.45);
+  --on-gold: #ffffff;
+  color-scheme: light;
+}
+[data-theme='silver'] {
+  /* silver mist: cool light grey, slate accents */
+  --bg: #dce2e2;
+  --bg-2: #cfd6d7;
+  --bg-3: #eef2f2;
+  --bg-deep: #bfc8ca;
+  --panel: rgba(30, 45, 60, 0.04);
+  --panel-br: rgba(60, 80, 110, 0.24);
+  --ink: #1e252b;
+  --ink-2: rgba(30, 37, 43, 0.8);
+  --ink-3: rgba(30, 37, 43, 0.58);
+  --gold: #3d5170;
+  --gold-2: #5f7393;
+  --rose: #3d5170;
+  --curtain-a: #cbd3d4;
+  --curtain-b: #f1f4f4;
+  --curtain-c: #a9b4b7;
+  --dot: rgba(40, 60, 80, 0.1);
+  --line: rgba(40, 60, 80, 0.06);
+  --shadow: 0 40px 90px -40px rgba(30, 45, 60, 0.4);
+  --on-gold: #ffffff;
   color-scheme: light;
 }
 [data-theme='onyx'] {
@@ -161,7 +185,7 @@ body {
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
-::selection { background: var(--gold); color: var(--bg-deep); }
+::selection { background: var(--gold); color: var(--on-gold, var(--bg-deep)); }
 
 .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 .caps {
@@ -212,8 +236,8 @@ em.gold, .it { font-style: italic; }
   text-transform: uppercase;
   transition: background 0.4s, color 0.4s, border-color 0.4s;
 }
-.btn:hover { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
-.btn.solid { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
+.btn:hover { background: var(--gold); color: var(--on-gold, var(--bg-deep)); border-color: var(--gold); }
+.btn.solid { background: var(--gold); color: var(--on-gold, var(--bg-deep)); border-color: var(--gold); }
 .btn.solid:hover { background: transparent; color: var(--gold); }
 .btn .arr { transition: transform 0.4s; }
 .btn:hover .arr { transform: translateX(4px); }
@@ -713,6 +737,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 
 /* ---------- thesis: one fixed denim palette in both themes ---------- */
 .thesis-fixed {
+  --on-gold: #0b1736;
   --bg: #0b1736;
   --bg-2: #081230;
   --bg-3: #13285a;
@@ -819,7 +844,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 }
 @keyframes stIn { from { opacity: 0; transform: translateY(40px); } }
 .st-close { position: fixed; z-index: 2; top: 20px; right: 26px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--bg-2); color: var(--gold); font-size: 1.8rem; line-height: 1; cursor: pointer; transition: transform 0.4s, background 0.3s; }
-.st-close:hover { transform: rotate(90deg); background: var(--gold); color: var(--bg-deep); }
+.st-close:hover { transform: rotate(90deg); background: var(--gold); color: var(--on-gold, var(--bg-deep)); }
 .st-head .h-lg { margin-top: 10px; }
 .st-blurb { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.15rem, 1.8vw, 1.4rem); color: var(--ink-2); max-width: 60ch; margin: 14px 0 0; }
 .st-in { opacity: 0; transform: translateY(34px) scale(0.98); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -963,8 +988,10 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .mm-sw { display: flex; gap: 14px; margin-top: 18px; }
 .mm-sw .sw { width: 30px; height: 30px; }
 /* ivory is light: keep the dark-over-photo pieces readable */
-[data-theme='ivory'] .nav.solid { background: color-mix(in srgb, var(--bg-3) 90%, transparent); }
-[data-theme='ivory'] ::selection { color: #fff; }
+[data-theme='ivory'] .nav.solid,
+[data-theme='silver'] .nav.solid { background: color-mix(in srgb, var(--bg-3) 90%, transparent); }
+[data-theme='ivory'] ::selection,
+[data-theme='silver'] ::selection { color: #fff; }
 
 /* no floating dust specks */
 .dust { display: none; }
@@ -998,3 +1025,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .ccard.mails .mail i { display: block; font-style: normal; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
 .ccard.mails .mail b { margin: 2px 0 0; font-size: 1.2rem; transition: color 0.3s; }
 .ccard.mails .mail:hover b { color: var(--gold); }
+
+/* work cards always sit on a dark photo overlay: keep their label gold in every theme */
+.wcard-txt { --gold: #ecc98f; }

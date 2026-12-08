@@ -30,7 +30,7 @@
     <script>
       /* six colour themes; navy for a dark-mode system, wine otherwise */
       try {
-        var C = { plum: '#4e1131', navy: '#122057', cognac: '#7a4824', emerald: '#0b3a2d', ivory: '#efe6d7', onyx: '#121110' };
+        var C = { plum: '#4e1131', navy: '#122057', charcoal: '#29213a', emerald: '#0b3a2d', ivory: '#efe6d7', silver: '#dce2e2', onyx: '#121110' };
         var t = localStorage.getItem('nis-theme');
         if (!C[t]) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'navy' : 'plum';
         document.documentElement.dataset.theme = t;
