@@ -28,12 +28,13 @@
     </script>
     <!-- Apply the saved theme before first paint so there is no dark→light flash. -->
     <script>
-      /* plum is the light theme, navy the dark one: pick before first paint */
+      /* six colour themes; navy for a dark-mode system, wine otherwise */
       try {
+        var C = { plum: '#4e1131', navy: '#0c1c42', cognac: '#7a4824', emerald: '#0b3a2d', ivory: '#efe6d7', onyx: '#121110' };
         var t = localStorage.getItem('nis-theme');
-        if (t !== 'plum' && t !== 'navy') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'navy' : 'plum';
+        if (!C[t]) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'navy' : 'plum';
         document.documentElement.dataset.theme = t;
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'navy' ? '#0c1c42' : '#5f2655');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', C[t]);
       } catch (e) {
         document.documentElement.dataset.theme = 'plum';
       }

@@ -49,11 +49,20 @@ const NAV_R = [
 ];
 
 /* ---------- theme ---------- */
+const THEMES = [
+  ['plum', 'Wine', '#4e1131'],
+  ['navy', 'Navy', '#0c1c42'],
+  ['cognac', 'Cognac', '#7a4824'],
+  ['emerald', 'Emerald', '#0b3a2d'],
+  ['ivory', 'Ivory', '#efe6d7'],
+  ['onyx', 'Onyx', '#121110'],
+];
 function useThemeState() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'plum');
-  const toggle = () => {
-    const next = theme === 'plum' ? 'navy' : 'plum';
+  const choose = (next) => {
     document.documentElement.dataset.theme = next;
+    const c = THEMES.find((t) => t[0] === next)?.[2];
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c || '#4e1131');
     try {
       localStorage.setItem('nis-theme', next);
     } catch {
@@ -61,7 +70,7 @@ function useThemeState() {
     }
     setTheme(next);
   };
-  return [theme, toggle];
+  return [theme, choose];
 }
 
 /* ---------- reveal on scroll ---------- */
@@ -168,6 +177,52 @@ function Effects() {
 }
 
 /* ---------- navigation ---------- */
+
+function Swatches({ theme, choose, className = '' }) {
+  return (
+    <div className={className} role="radiogroup" aria-label="Colour theme">
+      {THEMES.map(([id, label, c]) => (
+        <button
+          key={id}
+          type="button"
+          role="radio"
+          aria-checked={theme === id}
+          aria-label={`${label} theme`}
+          title={label}
+          className={`sw ${theme === id ? 'on' : ''}`}
+          style={{ '--c': c }}
+          onClick={() => choose(id)}
+        />
+      ))}
+    </div>
+  );
+}
+
+function ThemePick({ theme, choose }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e) => box.current && !box.current.contains(e.target) && setOpen(false);
+    const esc = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', off);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', off);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [open]);
+  const now = THEMES.find((t) => t[0] === theme)?.[2];
+  return (
+    <div className={`theme-pick ${open ? 'open' : ''}`} ref={box}>
+      <button className="theme-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Choose a colour theme">
+        <span className="sw-now" style={{ '--now': now }} />
+      </button>
+      <Swatches theme={theme} choose={choose} className="sw-tray" />
+    </div>
+  );
+}
+
 function Nav({ theme, toggle, opened }) {
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState('home');
@@ -215,18 +270,7 @@ function Nav({ theme, toggle, opened }) {
           </a>
           <nav className="nav-links r" aria-label="More sections">
             {NAV_R.map(link)}
-            <button className="theme-btn" onClick={toggle} aria-label={`Switch to ${theme === 'plum' ? 'navy' : 'plum'} theme`}>
-              {theme === 'plum' ? (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <circle cx="12" cy="12" r="4.2" />
-                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
-                </svg>
-              )}
-            </button>
+            <ThemePick theme={theme} choose={toggle} />
             <button className="burger" onClick={() => setMenu(true)} aria-label="Open menu">
               <i />
               <i />
@@ -243,6 +287,7 @@ function Nav({ theme, toggle, opened }) {
             {label}
           </a>
         ))}
+        <Swatches theme={theme} choose={toggle} className="mm-sw" />
       </div>
     </>
   );
@@ -403,10 +448,6 @@ function Home({ onOpen }) {
               <span className="arch-line" aria-hidden="true" />
             </div>
           </div>
-          <button className="scroll-cue caps" onClick={go('about')} style={{ background: 'none', border: 0, cursor: 'pointer' }}>
-            Scroll
-            <i />
-          </button>
         </div>
 
         <div className="curtain" aria-hidden="true">
@@ -1395,16 +1436,6 @@ export default function Site() {
       <Nav theme={theme} toggle={toggle} opened={opened} />
       <main>
         <Home onOpen={setOpened} />
-        <Marquee
-          words={[
-            ['Spinning', 'yarn'],
-            ['Knitted', 'fabric'],
-            ['Indigo', 'denim'],
-            ['Business', 'partnerships'],
-            ['Apps', 'shipped'],
-            ['Campus', 'outreach'],
-          ]}
-        />
         <About />
         <Journey />
         <Craft />

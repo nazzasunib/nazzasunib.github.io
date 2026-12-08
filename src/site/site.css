@@ -1,30 +1,30 @@
 /* =========================================================
    NAZZAS IBN SHAMS UNIB — portfolio
-   Two themes:
-     plum  (light)  deep crimson-plum velvet, gold details
-     navy  (dark)   midnight navy velvet, gold details
+   Six colour themes, picked from the swatches in the nav:
+     plum (wine), navy, cognac, emerald, ivory (light), onyx
    ========================================================= */
 
 :root,
 [data-theme='plum'] {
-  --bg: #5f2655;
-  --bg-2: #4c1d45;
-  --bg-3: #6d2d62;
-  --bg-deep: #3a1335;
-  --panel: rgba(255, 236, 246, 0.05);
-  --panel-br: rgba(240, 210, 160, 0.22);
+  /* deep wine-crimson velvet */
+  --bg: #4e1131;
+  --bg-2: #3d0c26;
+  --bg-3: #6a1a44;
+  --bg-deep: #2a0619;
+  --panel: rgba(255, 230, 240, 0.05);
+  --panel-br: rgba(240, 205, 160, 0.22);
   --ink: #f8ede8;
   --ink-2: rgba(248, 237, 232, 0.78);
   --ink-3: rgba(248, 237, 232, 0.56);
   --gold: #ecc98f;
   --gold-2: #c99d5c;
   --rose: #e8668f;
-  --curtain-a: #6d0f37;
-  --curtain-b: #b5285a;
-  --curtain-c: #3f0820;
-  --dot: rgba(255, 210, 235, 0.07);
-  --line: rgba(255, 220, 235, 0.045);
-  --shadow: 0 40px 90px -40px rgba(20, 0, 15, 0.85);
+  --curtain-a: #6a0c2e;
+  --curtain-b: #a8204c;
+  --curtain-c: #36061a;
+  --dot: rgba(255, 205, 225, 0.07);
+  --line: rgba(255, 215, 230, 0.045);
+  --shadow: 0 40px 90px -40px rgba(20, 0, 10, 0.85);
   color-scheme: dark;
 }
 [data-theme='navy'] {
@@ -46,6 +46,95 @@
   --dot: rgba(170, 195, 255, 0.07);
   --line: rgba(170, 195, 255, 0.045);
   --shadow: 0 40px 90px -40px rgba(0, 0, 10, 0.9);
+  color-scheme: dark;
+}
+[data-theme='cognac'] {
+  /* golden heritage: tanned leather and bronze */
+  --bg: #55301a;
+  --bg-2: #442513;
+  --bg-3: #7a4824;
+  --bg-deep: #2c170a;
+  --panel: rgba(255, 235, 210, 0.05);
+  --panel-br: rgba(245, 205, 140, 0.24);
+  --ink: #fbf0e3;
+  --ink-2: rgba(251, 240, 227, 0.8);
+  --ink-3: rgba(251, 240, 227, 0.58);
+  --gold: #f3cb87;
+  --gold-2: #d39b4c;
+  --rose: #e89a5a;
+  --curtain-a: #6b3a17;
+  --curtain-b: #a9662a;
+  --curtain-c: #351b08;
+  --dot: rgba(255, 215, 170, 0.07);
+  --line: rgba(255, 220, 180, 0.045);
+  --shadow: 0 40px 90px -40px rgba(20, 8, 0, 0.85);
+  color-scheme: dark;
+}
+[data-theme='emerald'] {
+  /* emerald envy: deep green satin */
+  --bg: #0b3a2d;
+  --bg-2: #082c22;
+  --bg-3: #125440;
+  --bg-deep: #041b14;
+  --panel: rgba(215, 255, 235, 0.045);
+  --panel-br: rgba(232, 200, 130, 0.22);
+  --ink: #eef7f2;
+  --ink-2: rgba(238, 247, 242, 0.78);
+  --ink-3: rgba(238, 247, 242, 0.55);
+  --gold: #e6c67d;
+  --gold-2: #c09a4a;
+  --rose: #6fd3a5;
+  --curtain-a: #0b4a37;
+  --curtain-b: #1d7a5a;
+  --curtain-c: #03231a;
+  --dot: rgba(170, 255, 215, 0.07);
+  --line: rgba(170, 255, 215, 0.045);
+  --shadow: 0 40px 90px -40px rgba(0, 12, 6, 0.9);
+  color-scheme: dark;
+}
+[data-theme='ivory'] {
+  /* ivory grace: warm pearl, the only light theme */
+  --bg: #efe6d7;
+  --bg-2: #e5d8c3;
+  --bg-3: #faf5ec;
+  --bg-deep: #d6c5aa;
+  --panel: rgba(90, 60, 20, 0.04);
+  --panel-br: rgba(150, 110, 55, 0.28);
+  --ink: #2a2017;
+  --ink-2: rgba(42, 32, 23, 0.8);
+  --ink-3: rgba(42, 32, 23, 0.58);
+  --gold: #9a6d2c;
+  --gold-2: #b98a45;
+  --rose: #b0703a;
+  --curtain-a: #e8dcc6;
+  --curtain-b: #fbf6ec;
+  --curtain-c: #cdbb9c;
+  --dot: rgba(130, 95, 45, 0.1);
+  --line: rgba(130, 95, 45, 0.06);
+  --shadow: 0 40px 90px -40px rgba(90, 60, 25, 0.45);
+  color-scheme: light;
+}
+[data-theme='onyx'] {
+  /* black and gold */
+  --bg: #121110;
+  --bg-2: #0b0a09;
+  --bg-3: #23201b;
+  --bg-deep: #050504;
+  --panel: rgba(255, 240, 210, 0.04);
+  --panel-br: rgba(228, 190, 110, 0.22);
+  --ink: #f4efe6;
+  --ink-2: rgba(244, 239, 230, 0.78);
+  --ink-3: rgba(244, 239, 230, 0.54);
+  --gold: #e6bf68;
+  --gold-2: #b98f3c;
+  --rose: #e6bf68;
+  --curtain-a: #1c1a17;
+  --curtain-b: #3a342b;
+  --curtain-c: #070706;
+  --dot: rgba(230, 200, 140, 0.07);
+  --line: rgba(230, 200, 140, 0.04);
+  --shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95);
+  color-scheme: dark;
 }
 
 /* ---------- base ---------- */
@@ -859,3 +948,28 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .steel-fixed .steel-bg { filter: none; background-position: right center; }
 .steel-fixed .steel-bg::after { background: linear-gradient(90deg, rgba(10, 14, 22, 0.97) 0%, rgba(10, 14, 22, 0.93) 42%, rgba(10, 14, 22, 0.4) 70%, rgba(10, 14, 22, 0.15) 100%), linear-gradient(180deg, transparent 60%, rgba(10, 14, 22, 0.85)); }
 @media (max-width: 760px) { .steel-fixed .steel-bg { background-position: 80% center; } .steel-fixed .steel-bg::after { background: linear-gradient(180deg, rgba(10, 14, 22, 0.55), rgba(10, 14, 22, 0.92)); } }
+
+/* ---------- colour picker in the nav ---------- */
+.theme-pick { position: relative; }
+.theme-btn .sw-now { width: 16px; height: 16px; border-radius: 50%; background: var(--now); box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 3px var(--gold); }
+.sw-tray {
+  position: absolute; top: calc(100% + 12px); right: -6px; z-index: 60;
+  display: flex; gap: 10px; padding: 12px 14px; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-2) 92%, transparent); border: 1px solid var(--panel-br);
+  box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; transform: translateY(-6px) scale(0.96); transform-origin: top right; pointer-events: none;
+  transition: opacity 0.25s, transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.theme-pick.open .sw-tray { opacity: 1; transform: none; pointer-events: auto; }
+.sw {
+  width: 24px; height: 24px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 0 2px transparent;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.sw:hover { transform: scale(1.15); }
+.sw.on { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 0 2px var(--bg-2), 0 0 0 3.5px var(--gold); }
+.mm-sw { display: flex; gap: 14px; margin-top: 18px; }
+.mm-sw .sw { width: 30px; height: 30px; }
+/* ivory is light: keep the dark-over-photo pieces readable */
+[data-theme='ivory'] .nav.solid { background: color-mix(in srgb, var(--bg-3) 90%, transparent); }
+[data-theme='ivory'] ::selection { color: #fff; }
