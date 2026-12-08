@@ -28,9 +28,14 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
 let lenis = null;
 const go = (id) => (e) => {
   e?.preventDefault?.();
+  /* Home closes the curtain again and plays the opening once more */
+  if (id === 'home') {
+    window.dispatchEvent(new Event('nis:curtain'));
+    return;
+  }
   const el = document.getElementById(id);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? 0 : -70 });
+  if (lenis) lenis.scrollTo(el, { offset: -70 });
   else el.scrollIntoView({ behavior: 'smooth' });
 };
 
@@ -392,11 +397,37 @@ function Home({ onOpen }) {
         held = true;
       }
     };
-    const timer = setTimeout(begin, 1700);
+    let timer = setTimeout(begin, 2600);
+    let quietUntil = 0;
+    const intent = () => {
+      if (performance.now() > quietUntil) begin();
+    };
     const opts = { passive: true };
-    const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-    evs.forEach((ev) => window.addEventListener(ev, begin, opts));
+    const evs = ['wheel', 'touchstart', 'keydown'];
+    evs.forEach((ev) => window.addEventListener(ev, intent, opts));
     if (window.scrollY > 40) begin();
+    /* Home in the nav: jump to the top with the curtain closed, then open it */
+    const replay = () => {
+      clearTimeout(timer);
+      if (held) lenis?.start();
+      held = false;
+      start = null;
+      if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo(0, 0);
+      quietUntil = performance.now() + 1200;
+      timer = setTimeout(() => {
+        if (still) {
+          start = -Infinity;
+          return;
+        }
+        start = performance.now();
+        if (lenis) {
+          lenis.stop();
+          held = true;
+        }
+      }, 1400);
+    };
+    window.addEventListener('nis:curtain', replay);
     const loop = (now) => {
       const t = start === null ? 0 : clamp((now - start) / DUR);
       if (t >= 1 && held) {
@@ -424,7 +455,8 @@ function Home({ onOpen }) {
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
-      evs.forEach((ev) => window.removeEventListener(ev, begin, opts));
+      evs.forEach((ev) => window.removeEventListener(ev, intent, opts));
+      window.removeEventListener('nis:curtain', replay);
       if (held) lenis?.start();
     };
   }, [onOpen]);
@@ -557,7 +589,7 @@ function About() {
               </p>
             ))}
             <blockquote className="quote" data-reveal="4">
-              “Knowing how yarn becomes fabric, and fabric becomes a shipment, makes me a sharper partner at the table.”
+              “I know how yarn becomes fabric and how fabric becomes a shipment. That makes me a better partner at the table.”
             </blockquote>
           </div>
         </div>
@@ -632,10 +664,10 @@ function Journey() {
 
 /* ---------- craft ---------- */
 const CRAFT = [
-  ['Textile Engineering', 'B.Sc. at BUFT, plus mill-floor time in spinning, knitting, dyeing and garments.'],
-  ['Business Development', 'Partnerships, pipeline and campus outreach for NidusLab products.'],
-  ['Web & AI', 'Four apps designed and shipped, and this site built by hand.'],
-  ['Leadership', 'Four club leadership roles across media, events and volunteer teams.'],
+  ['Textile Engineering', 'B.Sc. from BUFT and real time on the mill floor. Spinning, knitting, dyeing and garments.'],
+  ['Business Development', 'I find leads, build partnerships and run campus outreach for NidusLab.'],
+  ['Web & AI', 'Four apps built and shipped. This site too and I made it by hand.'],
+  ['Leadership', 'Leadership roles in four clubs. Media, events and volunteering.'],
 ];
 function Craft() {
   return (
@@ -683,8 +715,8 @@ function Engineer() {
             {PROFILE.intro}
           </p>
           <p data-reveal="3">
-            A B.Sc. thesis on denim, a woven circuit, four apps in everyday use, and a business development role that takes me from
-            university halls to partner meetings.
+            A thesis on denim and a fabric that carries current. Four apps people use every day. And a business job that takes me
+            from university halls to partner meetings.
           </p>
           <a className="btn" href="#work" onClick={go('work')} data-reveal="4">
             View the work <span className="arr">→</span>
@@ -780,18 +812,18 @@ function Bars({ title, rows, max }) {
 
 function Thesis() {
   const story = [
-    ['I — The question', 'What does the reed do to denim?', T.summary],
+    ['I · The question', 'What does the reed do to denim?', T.summary],
     [
-      'II — The samples',
+      'II · The samples',
       'Four fabrics, one variable',
-      'Regular-2,2, Regular-4,4, irregular (2,4) and skip (2,0,4,0), all woven on a bulk loom with indigo warp and white weft at 60 EPI and 3,800 ends.',
+      'Regular-2,2 and Regular-4,4. Then irregular (2,4) and skip (2,0,4,0). We wove all four on a bulk loom with indigo warp and white weft at 60 EPI and 3,800 ends.',
     ],
     [
-      'III — The tests',
+      'III · The tests',
       'Strength, wear and weight',
-      'Tear, tensile, seam slippage, pilling, abrasion and GSM, tested to ISO methods at the Square Denims Ltd. physical lab.',
+      'We tested tear and tensile strength, seam slippage, pilling, abrasion and GSM. All by ISO methods at the Square Denims Ltd. lab.',
     ],
-    ['IV — The finding', 'The reed leaves its mark', T.conclusion],
+    ['IV · The finding', 'The reed leaves its mark', T.conclusion],
   ];
   return (
     <section id="thesis" className="thesis-fixed">
@@ -931,7 +963,7 @@ function Project() {
             </div>
             <div>
               <span className="caps">Fabric</span>
-              <b>Cotton plain 1/1 + SS–PET yarn</b>
+              <b>Cotton plain 1/1 + steel PET yarn</b>
             </div>
           </div>
         </div>
@@ -1404,7 +1436,7 @@ function Contact() {
           Let&rsquo;s <em>Connect</em>
         </h2>
         <p className="lead" data-reveal="3">
-          For roles, partnerships or a project in textiles, business development or tech, get in touch with Nazzas.
+          Got a role, a partnership or a project in textiles, business or tech? Lemme know. I reply to every message.
         </p>
         <div className="ccards" data-reveal="4">
           <div className="ccard mails" data-tilt>

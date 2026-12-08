@@ -14,7 +14,7 @@ export const PROFILE = {
     'Future-Focused Problem Solver',
   ],
   intro:
-    'Textile engineer from BUFT, now a Business Development Executive at NidusLab. I learned how a mill runs from the floor up; today I work on the commercial side, where good products meet the people who need them. In between, I build apps and spend more time with AI tools than I probably should.',
+    "I'm a textile engineer from BUFT and now a Business Development Executive at NidusLab. I learned how a mill works from the floor up. These days I sit on the business side where good products meet the people who need them. I also build apps and spend way more time with AI tools than I should. My bad.",
   badge: { title: 'Business Development Executive', sub: 'at NidusLab Ecosystem' },
   resume: 'assets/Nazzas-Ibn-Shams-Unib-Resume.pdf',
   portrait: 'assets/portrait.jpg',
@@ -51,10 +51,10 @@ export const NAV_MORE = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  "I studied Textile Engineering at BGMEA University of Fashion & Technology (BUFT), and today I work as a Business Development Executive at NidusLab. The combination is deliberate. Knowing how yarn becomes fabric, and fabric becomes a shipment, makes me a sharper partner whenever the conversation turns to cost, capacity or lead time.",
-  'My internship at Rising Knit Textiles Ltd, a composite mill, took me through spinning, knitting, dyeing and the garment floor, in that order. Alongside production, I sat with the merchandising team on order costing, buyer correspondence and marketing. At university I held leadership roles in four clubs, running media, events and volunteer teams.',
-  "Outside work, I build software. I have designed and shipped four apps and built this site myself. My conviction is simple: the next decade of business belongs to people who understand both the product and the technology wrapped around it.",
-  'Where I am heading is just as clear: bring engineering knowledge, commercial judgement and well-built software together to solve real problems for real customers.',
+  "I studied Textile Engineering at BGMEA University of Fashion & Technology (BUFT). Now I work as a Business Development Executive at NidusLab. That mix is on purpose. I know how yarn turns into fabric and how fabric turns into a shipment. So when the talk moves to cost or capacity or lead time I actually get it.",
+  "My internship at Rising Knit Textiles Ltd took me through the whole mill. Spinning first, then knitting and dyeing and finally the garment floor. I also sat with the merchandising team and saw how order costing and buyer emails really work. At university I held roles in four clubs and looked after media, events and volunteers.",
+  "Outside work I build software. I've made and shipped four apps and I built this site myself. Here's what I believe. The next ten years of business belong to people who get both the product and the tech around it.",
+  "Where am I going? Pretty simple. I want to bring engineering, business sense and good software together to fix real problems for real customers.",
 ];
 
 export const ABOUT_STATS = [
@@ -66,8 +66,8 @@ export const ABOUT_STATS = [
 export const EDUCATION = [
   {
     title: 'B.Sc. in Textile Engineering',
-    org: 'BGMEA University of Fashion & Technology · 2022 – Present, Batch 222',
-    desc: 'Final-year coursework spanning spinning, knitting, dyeing, apparel manufacturing and quality control.',
+    org: "BGMEA University of Fashion & Technology · Since 2022 (Batch 222)",
+    desc: "Final year courses in spinning, knitting, dyeing, apparel making and quality control.",
   },
   {
     title: 'Higher Secondary Certificate (Science)',
@@ -164,16 +164,16 @@ export const EXPERIENCE = [
   {
     title: 'Business Development Executive',
     org: 'NidusLab',
-    when: 'Jul 2026 – Present',
+    when: "Since Jul 2026",
     place: 'Dhaka, Bangladesh · On-site',
     desc: 'I build partnerships and pipeline for NidusLab products, including the AI job marketplace NidusJob, and run campus outreach such as the AI & Career Guidance Seminar at Green University of Bangladesh.',
     tag: 'Work',
     points: [
-      'Generate business leads and handle client outreach and follow-ups.',
-      "Support business development and promotional activities for NidusLab's digital products.",
-      'Coordinate university outreach programs and career seminars for NidusJob.',
-      'Research companies and organizations to find new business opportunities.',
-      'Communicate with clients and partners to build and keep professional relationships.',
+      "I find new business leads and handle client outreach and follow ups.",
+      "I help promote NidusLab's digital products and back up the business team.",
+      "I set up university outreach and career seminars for NidusJob.",
+      "I research companies to spot new business chances.",
+      "I talk with clients and partners and keep those relationships strong.",
     ],
     related: [
       { label: 'Case study', id: 'casestudy' },
@@ -181,19 +181,19 @@ export const EXPERIENCE = [
     ],
   },
   {
-    title: 'Internship — Integrated Workflow & Merchandising',
+    title: "Intern in integrated workflow and merchandising",
     org: 'Rising Knit Textiles Ltd',
-    when: 'Apr 1 – Jun 10, 2026',
+    when: "Apr 1 to Jun 10, 2026",
     place: 'Dhaka, Bangladesh · On-site',
-    desc: 'Rotated through spinning, knitting, dyeing and apparel units; supported merchandising with order costing, buyer communication and marketing.',
+    desc: "Worked through the spinning, knitting, dyeing and apparel units. Helped merchandising with order costing and buyer talks.",
     tag: 'Industry',
     points: [
-      'Completed practical training across the spinning, knitting, dyeing and apparel units.',
-      'Observed merchandising work: order costing, buyer communication and order follow-ups.',
-      'Learned the production flow and the quality checkpoints in each unit.',
-      'Prepared technical reports from my observations and practical learning.',
+      "Got hands on training in the spinning, knitting, dyeing and apparel units.",
+      "Watched how merchandising really works. Order costing, buyer emails and order follow ups.",
+      "Learned how production flows and where quality gets checked in each unit.",
+      "Wrote technical reports on what I saw and learned.",
     ],
-    exposure: 'Spinning, knitting, dyeing, apparel manufacturing, merchandising, order costing and buyer communication.',
+    exposure: "Spinning, knitting, dyeing, apparel making, merchandising, order costing and buyer communication.",
     related: [
       { label: 'Textile expertise', id: 'textile' },
       { label: 'Fabric project', id: 'fabric' },
@@ -205,56 +205,56 @@ export const EXPERIENCE = [
     place: 'Dhaka, Bangladesh',
     desc: "Ran the club's social media and promoted its events.",
     tag: 'Leadership',
-    points: ['Managed social media content and promotional campaigns for club events.'],
+    points: ["Ran the club's social media and the promo campaigns for our events."],
     related: [{ label: 'Achievements', id: 'achievements' }],
   },
   {
     title: 'Joint Secretary (formerly Press & Media Secretary)',
     org: 'BUFT Social Welfare Club',
     place: 'Dhaka, Bangladesh',
-    desc: 'Coordinated overall club activities, supported executive decisions and led media coverage for events.',
+    desc: "Kept the club running, helped the committee decide and led media for events.",
     tag: 'Leadership',
     points: [
-      'Coordinated overall club activities and supported the executive committee in decision-making.',
-      'Managed media coverage and documentation for club activities and events.',
+      "Kept club activities on track and helped the committee make decisions.",
+      "Handled media coverage and kept a record of every event.",
     ],
     related: [{ label: 'Achievements', id: 'achievements' }],
   },
   {
-    title: 'Volunteer — National Job Fest',
+    title: "Volunteer at National Job Fest",
     org: 'BUFT Career Development Club',
     place: 'Dhaka, Bangladesh',
-    desc: 'Helped organise and run a national-level job fair.',
+    desc: "Helped run a national job fair.",
     tag: 'Volunteer',
-    points: ['Assisted in organizing and managing a national-level job fair for students and graduates.'],
+    points: ["Helped organize and run a national job fair for students and graduates."],
     related: [{ label: 'Events', id: 'events' }],
   },
   {
-    title: 'Event Organizer & Volunteer — Tarunner Utsob 2025',
+    title: "Event organizer and volunteer at Tarunner Utsob 2025",
     org: 'BUFT Debate Club',
     when: '2025',
     place: 'Dhaka, Bangladesh',
     desc: 'Organized event activities and managed volunteer coordination.',
     tag: 'Events',
-    points: ['Organized event activities and managed volunteer coordination across sessions.'],
+    points: ["Organized the event activities and kept the volunteers in sync across sessions."],
     related: [{ label: 'Achievements', id: 'achievements' }],
   },
   {
-    title: 'Academic Project — Textile Fabric Analysis',
+    title: "Academic project on textile fabric analysis",
     org: 'BUFT',
     desc: 'Measured yarn counts, identified fabric types and assessed quality, then co-wrote the technical report.',
     tag: 'Academic',
     points: [
-      'Analyzed different fabric types, yarn counts and fabric quality parameters against standard specifications.',
-      'Mapped the basic workflow of textile production, from fibre to finished fabric.',
-      'Built teamwork and technical reporting skills through documented lab findings.',
+      "Checked fabric types, yarn counts and quality against standard specs.",
+      "Mapped how textile production flows from fibre to finished fabric.",
+      "Got better at teamwork and at writing technical reports from lab work.",
     ],
     related: [{ label: 'Project deep dive', id: 'fabric' }],
   },
   {
-    title: '13 visits to 11 mills and apparel groups, 2024 – 2026',
+    title: "13 visits to 11 mills and apparel groups from 2024 to 2026",
     org: 'Industrial visits',
-    desc: 'Factory visits across spinning, fabric and apparel units.',
+    desc: "Factory visits to spinning, fabric and apparel units.",
     tag: 'Industry',
     points: [
       'MBM Group · 18 May 2024 and 20 Jul 2024',
@@ -292,16 +292,16 @@ export const FEATURED_PROJECTS = [
     logo: 'assets/Task Management.png',
     tags: ['Web', 'Android', 'Offline', 'Reminders'],
     about: [
-      'Task Management helps you plan your day and finish your work. Add tasks, set a time, and get a reminder on your phone before the work is due.',
-      'It works on the web and as an Android app. It also works with no internet: whatever you change offline saves on your phone and syncs when you go back online.',
+      "Task Management helps you plan your day and get your work done. Add a task and set a time. Your phone reminds you before it's due.",
+      "It runs on the web and as an Android app. It works offline too. Whatever you change offline stays on your phone and syncs once you're back online.",
     ],
     features: [
-      { t: 'Simple tasks', d: 'Add a task with a title, date and optional time. Mark it done when finished.' },
-      { t: 'Meetings', d: 'Put a time on a meeting and get an early warning.' },
-      { t: 'Long tasks', d: 'Pick a start and end date for work that takes many days.' },
+      { t: 'Simple tasks', d: "Add a task with a title and a date. Add a time if you want. Mark it done when you finish." },
+      { t: 'Meetings', d: "Put a time on a meeting and get a heads up early." },
+      { t: 'Long tasks', d: "Pick a start and an end date for work that takes a few days." },
       {
         t: 'Smart reminders on your phone',
-        d: 'They show even when the app is closed:',
+        d: "They pop up even when the app is closed.",
         sub: [
           'Meeting: 20 minutes and 2 minutes before.',
           'Task with a time: 15 minutes before.',
@@ -332,13 +332,13 @@ export const FEATURED_PROJECTS = [
     logo: 'assets/MoneyKeeper.webp',
     tags: ['Web', 'Android', 'bKash · Nagad', 'Offline sync'],
     about: [
-      'Money Keeper helps you see all your money in one place: cash, bank accounts, bKash, Nagad, Rocket, savings and DPS. You always know how much you have, how much you spent, and what bills are coming.',
-      'It works on the web and as an Android app. Your data is saved online, so you can use the same account on your phone and your computer.',
+      "Money Keeper shows all your money in one place. Cash, bank accounts, bKash, Nagad, Rocket, savings and DPS. You always know what you have, what you spent and which bills are coming.",
+      "It works on the web and on Android. Your data is saved online so one account works on both your phone and your computer.",
     ],
     features: [
-      { t: 'All accounts in one place', d: 'Cash, bank, bKash, Nagad, Rocket, savings, DPS, cards.' },
-      { t: 'Track spending and income', d: 'Pick a category and sub-category. Transfer money between accounts.' },
-      { t: 'Balance can go below zero', d: '500 in cash, spend 700, it shows -200. The app never blocks you.' },
+      { t: 'All accounts in one place', d: "Cash, bank, bKash, Nagad, Rocket, savings, DPS and cards." },
+      { t: 'Track spending and income', d: "Pick a category and a sub category. Move money between accounts." },
+      { t: 'Balance can go below zero', d: "Got 500 in cash and spent 700? It shows minus 200. The app never stops you." },
       { t: 'Budgets', d: 'Set a monthly limit per category and get a warning when you are close.' },
       { t: 'Savings goals', d: 'Set a goal and watch progress grow.' },
       { t: 'DPS and automatic payments', d: 'Instalments and repeating bills are paid on time.' },
@@ -366,11 +366,11 @@ export const FEATURED_PROJECTS = [
     logo: 'assets/MealMate.png',
     tags: ['Web', 'Android', 'iPhone (PWA)', 'Offline'],
     about: [
-      'MealMate is an app for shared houses (messes) in Bangladesh. It helps everyone in the house track meals, bazar costs, money and shopping, so nobody has to keep a notebook or argue about who owes what.',
+      "MealMate is for shared houses (messes) in Bangladesh. Everyone tracks meals, bazar costs, money and shopping in one app. No more notebooks and no more fights about who owes what.",
     ],
     features: [
-      { t: 'Daily meals', d: 'Mark Breakfast, Lunch and Dinner as on or off for each day. Add guest meals when a friend eats with you.' },
-      { t: 'Expenses', d: 'Add, edit or delete bazar costs. Each expense shows who added it and when.' },
+      { t: 'Daily meals', d: "Turn Breakfast, Lunch and Dinner on or off for each day. Add a guest meal when a friend eats with you." },
+      { t: 'Expenses', d: "Add or edit or delete bazar costs. Each one shows who added it and when." },
       { t: 'Money', d: "Record each member's deposits. See how much money is in hand." },
       { t: 'Shopping list', d: 'Make the bazar list. An Admin or Moderator can assign the list to specific members with a close date, and those members get a phone notification.' },
       { t: 'Store stock', d: 'Track what is left at home.' },
@@ -405,15 +405,15 @@ export const FEATURED_PROJECTS = [
     logo: 'assets/NidusFlow.png',
     tags: ['Web', 'Android', 'Team CRM', 'Sales pipeline'],
     about: [
-      'NidusFlow is the CRM I built for the NidusLab business development team. Every lead, company, contact, follow-up and deal lives in one place, so nobody loses track of a conversation.',
-      'It runs in the browser and as a light Android app (about 2 MB). The whole team works in one shared workspace, and updating the app keeps your login and data.',
+      "I built NidusFlow for the NidusLab business development team. Every lead, company, contact, follow up and deal lives in one place. Nobody loses track of a conversation anymore.",
+      "It runs in the browser and as a tiny Android app (about 2 MB). The whole team shares one workspace. Updates keep your login and your data safe.",
     ],
     features: [
       { t: 'Leads and opportunities', d: 'Add every new lead and move it through the pipeline until the deal closes.' },
       { t: 'Companies and contacts', d: 'Keep each company with its people, phone numbers and notes together.' },
       { t: 'Follow-ups', d: 'Set the next follow-up so no call or meeting slips through.' },
       { t: 'Deals', d: 'See which deals are open, won or lost at a glance.' },
-      { t: 'Team workspace', d: 'Teammates join the same group and see the same up-to-date data.' },
+      { t: 'Team workspace', d: "Teammates join the same group and see the same fresh data." },
       { t: 'Web and Android', d: 'Use it on a computer or install the small Android app on your phone.' },
     ],
     links: [
@@ -512,7 +512,7 @@ export const EVENTS = [
     name: 'AIUB Job Fair 2026',
     meta: '28 November 2026 · American International University-Bangladesh',
     blurb:
-      'Represented NidusLab at Stall 45, meeting students and fresh graduates and helping run candidate interviews.',
+      "I was at Stall 45 for NidusLab. I met students and fresh grads and helped run candidate interviews.",
     cover: 'assets/events/aiub-job-fair-2026/1.jpg',
     coverSrcSet: 'assets/events/aiub-job-fair-2026/1.jpg 1x',
     photos: [
@@ -530,34 +530,34 @@ export const EVENTS = [
         { t: 'h3', v: 'Connecting talent with career opportunities' },
         {
           t: 'p',
-          v: '<strong>Date:</strong> 28 November 2026<br /><strong>Time:</strong> 10:00 AM – 4:00 PM<br /><strong>Location:</strong> American International University-Bangladesh (AIUB), Kuratoli, Dhaka<br /><strong>Organization:</strong> NidusLab<br /><strong>Role:</strong> Business Development Executive<br /><strong>Stall:</strong> 45 &nbsp;·&nbsp; <strong>Interview room:</strong> 2105, Annex 2<br /><strong>Organized by:</strong> American International University-Bangladesh (AIUB)',
+          v: "<strong>Date:</strong> 28 November 2026<br /><strong>Time:</strong> 10:00 AM to 4:00 PM<br /><strong>Location:</strong> American International University-Bangladesh (AIUB), Kuratoli, Dhaka<br /><strong>Organization:</strong> NidusLab<br /><strong>Role:</strong> Business Development Executive<br /><strong>Stall:</strong> 45 &nbsp;·&nbsp; <strong>Interview room:</strong> 2105, Annex 2<br /><strong>Organized by:</strong> American International University-Bangladesh (AIUB)",
         },
         { t: 'h3', v: 'About the event' },
         {
           t: 'p',
-          v: 'I took part in the <strong>AIUB Job Fair 2026</strong>, representing <strong>NidusLab</strong> and meeting students, fresh graduates and aspiring professionals.',
+          v: "I went to the <strong>AIUB Job Fair 2026</strong> for <strong>NidusLab</strong>. I met lots of students and fresh grads and people just starting out.",
         },
         {
           t: 'p',
-          v: "The fair was a chance to introduce NidusLab's technology solutions, meet potential candidates and support recruitment through face-to-face conversations and interviews.",
+          v: "It was a great chance to show what NidusLab builds and to meet people we might hire. We did it face to face with real talks and interviews.",
         },
         { t: 'h3', v: 'My contributions' },
         {
           t: 'ul',
           v: [
-            'Represented NidusLab at the AIUB Job Fair 2026.',
-            "Introduced NidusLab's products, services and technology ecosystem to visitors.",
-            'Talked with students and fresh graduates about career opportunities.',
-            'Supported candidate engagement and recruitment.',
-            'Helped conduct candidate interviews in the interview room.',
-            'Promoted <strong>NidusJob</strong> as an AI + Human Intelligence-powered job marketplace.',
-            'Contributed to employer branding and professional networking.',
+            "Represented NidusLab at the AIUB Job Fair 2026.",
+            "Showed visitors what NidusLab makes and how our products fit together.",
+            "Talked with students and fresh grads about jobs.",
+            "Kept candidates engaged and helped with hiring.",
+            "Helped run candidate interviews in the interview room.",
+            "Introduced <strong>NidusJob</strong>. It's our job marketplace powered by AI plus real human judgement.",
+            "Helped build our employer brand and made lots of new connections.",
           ],
         },
         { t: 'h3', v: 'Key takeaways' },
         {
           t: 'p',
-          v: 'Stronger experience in business communication, recruitment coordination, candidate engagement, representing a company and professional networking.',
+          v: "I got better at business talk and at running hiring on the spot. I also learned a lot about speaking for a company and meeting new people.",
         },
       ],
     },
@@ -567,7 +567,7 @@ export const EVENTS = [
     name: 'UIU National Career Fair 2026',
     meta: '25 November 2026 · United International University',
     blurb:
-      'Represented NidusLab at the UIU National Career Fair 2026, meeting students, fresh graduates and aspiring professionals.',
+      "I was at the UIU National Career Fair 2026 for NidusLab. I met students, fresh grads and young people starting their careers.",
     cover: 'assets/events/uiu-career-fair-2026/1.jpg',
     coverSrcSet: 'assets/events/uiu-career-fair-2026/1.jpg 1x',
     photos: [
@@ -592,28 +592,28 @@ export const EVENTS = [
         { t: 'h3', v: 'About the event' },
         {
           t: 'p',
-          v: 'I took part in the <strong>UIU National Career Fair 2026</strong>, representing <strong>NidusLab</strong> and connecting with students, fresh graduates and aspiring professionals.',
+          v: "I joined the <strong>UIU National Career Fair 2026</strong> for <strong>NidusLab</strong>. I spent the day meeting students and fresh grads and people starting out.",
         },
         {
           t: 'p',
-          v: "The fair gave us the chance to introduce NidusLab's products and services, talk with potential candidates and build connections with emerging talent.",
+          v: "We showed what NidusLab builds and talked with people we might hire. We made real connections with new talent too.",
         },
         { t: 'h3', v: 'My contributions' },
         {
           t: 'ul',
           v: [
-            'Represented NidusLab at the career fair.',
-            "Introduced NidusLab's ecosystem, digital products and technology solutions to visitors.",
-            'Talked with students and fresh graduates about career opportunities.',
-            'Supported recruitment and candidate engagement.',
-            'Collected potential candidate information and set up professional introductions.',
-            'Promoted <strong>NidusJob</strong> and its AI + Human Intelligence-powered job platform.',
+            "Represented NidusLab at the career fair.",
+            "Walked visitors through NidusLab's products and tech.",
+            "Talked with students and fresh grads about jobs.",
+            "Helped with hiring and kept candidates engaged.",
+            "Collected candidate details and set up intros.",
+            "Introduced <strong>NidusJob</strong> and its job platform powered by AI plus real human judgement.",
           ],
         },
         { t: 'h3', v: 'Key takeaways' },
         {
           t: 'p',
-          v: 'Practical experience in corporate communication, talent engagement, employer branding, recruitment support and business networking.',
+          v: "I got real practice speaking for a company and meeting talent. Plus a lot of hands on work in branding, hiring and networking.",
         },
       ],
     },
@@ -623,7 +623,7 @@ export const EVENTS = [
     name: 'Nidus Team Day-Out 2026',
     meta: '10 October 2026 · Suvarna Grama Amusement Park',
     blurb:
-      'NidusLab\'s team outing at Suvarna Grama Amusement Park: rides, water games and a rare full day together outside the office.',
+      "NidusLab's team day out at Suvarna Grama Amusement Park. Rides, water games and a whole day together away from the office.",
     cover: 'assets/events/nidus-team-day-out-2026/3-1024.webp',
     coverSrcSet:
       'assets/events/nidus-team-day-out-2026/3-640.webp 640w, assets/events/nidus-team-day-out-2026/3-1024.webp 1024w, assets/events/nidus-team-day-out-2026/3-1600.webp 1600w',
@@ -679,31 +679,31 @@ export const EVENTS = [
         { t: 'h3', v: 'Organized by NidusLab • Suvarna Grama Amusement Park' },
         {
           t: 'p',
-          v: 'On <strong>October 10, 2026</strong>, I had the opportunity to be part of <strong>Nidus Team Day-Out 2026</strong>, a wonderful team outing organized by <strong>NidusLab</strong> at <strong>Suvarna Grama Amusement Park</strong>. It was a refreshing break from our regular office routine and a great chance to spend quality time with my colleagues outside our usual working environment.',
+          v: "On <strong>October 10, 2026</strong> I joined <strong>Nidus Team Day-Out 2026</strong>. <strong>NidusLab</strong> took the whole team to <strong>Suvarna Grama Amusement Park</strong>. It was a much needed break from the office and a great chance to hang out with my colleagues.",
         },
         {
           t: 'p',
-          v: 'The entire day was filled with excitement, laughter and memorable experiences. From exploring the amusement park and enjoying different rides to sharing funny moments and having conversations with teammates, every activity made the day enjoyable. We spent time together, took photos, shared stories and created memories that will stay with us for a long time.',
+          v: "The whole day was full of fun and laughs. We tried the rides and cracked jokes and talked a lot. We took a ton of photos and made memories we'll keep for a long time.",
         },
         {
           t: 'p',
-          v: 'One of the best parts of this outing was getting to interact with colleagues in a more relaxed and friendly environment. During regular office hours, we are usually focused on our individual responsibilities, meetings and daily tasks. This day gave us the opportunity to connect beyond work, understand each other better and strengthen our relationships as a team.',
+          v: "The best part? Getting to know my teammates in a chill setting. At the office we're all busy with our own tasks and meetings. This day let us connect beyond work and grow closer as a team.",
         },
         {
           t: 'p',
-          v: 'Personally, I really enjoyed the positive atmosphere and the time spent with everyone. It reminded me how important good relationships, teamwork and a friendly working environment are in professional life. Experiences like this help build stronger connections among colleagues and make working together even more enjoyable.',
+          v: "I loved the good vibes and the time with everyone. It reminded me how much good relationships matter at work. Days like this make working together even better.",
         },
         {
           t: 'p',
-          v: 'A special thanks to our <strong>Founder &amp; CEO, Akh Karim Sir</strong>, for arranging this wonderful outing and giving the entire team an opportunity to relax, have fun and spend meaningful time together. I truly appreciate his thoughtful initiative and the effort behind making this day possible.',
+          v: "Big thanks to our <strong>Founder &amp; CEO Akh Karim Sir</strong> for setting this up. He gave the whole team a day to relax and have fun together. I really appreciate the thought and effort behind it.",
         },
         {
           t: 'p',
-          v: 'Overall, Nidus Team Day-Out 2026 was a memorable experience filled with happiness, friendship and team spirit. I am grateful to be part of the NidusLab family and to have shared such a wonderful day with my colleagues.',
+          v: "All in all Nidus Team Day-Out 2026 was full of happiness, friendship and team spirit. I'm so grateful to be part of the NidusLab family.",
         },
         {
           t: 'p',
-          v: 'It was definitely one of those days that I will remember with a smile! 💜',
+          v: "Definitely one of those days I'll remember with a smile! 💜",
         },
       ],
     },
@@ -712,7 +712,7 @@ export const EVENTS = [
     id: 'gub-2026',
     name: 'AI & Career Seminar · GUB 2026',
     meta: '23 August 2026 · Green University of Bangladesh',
-    blurb: "NidusLab's campus seminar on AI, careers and where recruitment is heading.",
+    blurb: "NidusLab's campus seminar on AI and careers and where hiring is going.",
     cover: 'assets/gub/1-1024.webp',
     coverSrcSet:
       'assets/gub/1-640.webp 640w, assets/gub/1-1024.webp 1024w, assets/gub/1-1600.webp 1600w',
@@ -755,27 +755,27 @@ export const EVENTS = [
         alt: 'Seminar team photo',
       },
     ],    article: {
-      title: 'GUB 2026 — AI & Career Guidance Seminar',
+      title: "GUB 2026 · AI & Career Guidance Seminar",
       blocks: [
-        { t: 'h3', v: 'Empowering Students for an AI-Driven Career Future' },
+        { t: 'h3', v: "Getting Students Ready for Careers in the Age of AI" },
         {
           t: 'p',
-          v: 'The rapid growth of Artificial Intelligence is transforming the way we learn, work and build our careers. To help students understand these changes and prepare for the future of work, <strong>NidusLab</strong> organized an <strong>AI &amp; Career Guidance Seminar</strong> at <strong>Green University of Bangladesh</strong> on <strong>23 August 2026</strong>, in collaboration with the university’s <strong>Center for Career Development (CCD)</strong>.',
+          v: "AI is changing how we learn, work and build careers. And it's moving fast. So <strong>NidusLab</strong> ran an <strong>AI &amp; Career Guidance Seminar</strong> at <strong>Green University of Bangladesh</strong> on <strong>23 August 2026</strong>. We did it together with the university’s <strong>Center for Career Development (CCD)</strong>.",
         },
         {
           t: 'p',
-          v: 'The seminar brought together university students who were eager to learn how AI is changing the job market, what skills employers are looking for and how they can prepare themselves for a competitive career landscape.',
+          v: "Students came to learn how AI is changing the job market. They wanted to know what skills employers want and how to stand out.",
         },
-        { t: 'h3', v: 'A Day of Learning, Networking and Career Exploration' },
+        { t: 'h3', v: "A Day of Learning and Meeting People" },
         {
           t: 'p',
-          v: 'The day started early with the NidusLab team setting up a dedicated booth on campus from <strong>9:00 AM</strong>. Students visited the booth throughout the day, where they learned more about NidusLab, NidusJob and the opportunities available through AI-powered career tools.',
+          v: "We started early. The NidusLab team had a booth up on campus by <strong>9:00 AM</strong>. Students dropped by all day to learn about NidusLab, NidusJob and our AI career tools.",
         },
         {
           t: 'p',
-          v: 'The main seminar took place from <strong>2:00 PM to 4:30 PM</strong> at the Green University campus. The session focused on the growing impact of Artificial Intelligence on careers and the importance of continuously developing relevant skills.',
+          v: "The main seminar ran from <strong>2:00 PM to 4:30 PM</strong> on the Green University campus. It was all about how AI is changing careers and why you have to keep learning.",
         },
-        { t: 'p', v: 'Students were introduced to practical insights on topics such as:' },
+        { t: 'p', v: "Students got practical tips on topics like these." },
         {
           t: 'ul',
           v: [
@@ -786,87 +786,87 @@ export const EVENTS = [
             'Building a stronger and more competitive professional profile',
           ],
         },
-        { t: 'h3', v: 'Connecting Students with the Future of Recruitment' },
+        { t: 'h3', v: "How Hiring Is Changing" },
         {
           t: 'p',
-          v: 'One of the key focuses of the seminar was helping students understand how technology is changing the recruitment process.',
+          v: "A big focus was showing students how tech is changing the way companies hire.",
         },
         {
           t: 'p',
-          v: 'Through <strong>NidusJob</strong>, students can explore AI-powered career features designed to make job searching smarter and more personalized. From matching candidates with suitable opportunities to improving resumes and identifying skill gaps, AI can play a meaningful role in career development.',
+          v: "With <strong>NidusJob</strong> students can try AI career tools that make job hunting smarter and more personal. It matches you with the right jobs. It helps you fix your resume and shows what skills you're missing.",
         },
         {
           t: 'p',
-          v: 'The seminar gave students an opportunity to understand that AI is not simply a technology for the future — it is already becoming an important part of today’s workplace.',
+          v: "Students saw that AI isn't some far off future thing. It's already part of today’s workplace.",
         },
         { t: 'h3', v: 'More Than Just a Seminar' },
         {
           t: 'p',
-          v: 'For NidusLab, the event was more than a single seminar. It was an opportunity to connect directly with students, understand their career concerns and create meaningful conversations around the future of employment.',
+          v: "For NidusLab this was way more than one seminar. We got to talk with students directly and hear their real worries about jobs.",
         },
         {
           t: 'p',
-          v: 'The booth provided students with a chance to interact with the NidusLab team, learn about the company’s technology-driven ecosystem and explore how platforms like NidusJob can support them throughout their career journey.',
+          v: "At the booth students met our team. They learned what we build and saw how NidusJob can help them all through their careers.",
         },
         {
           t: 'p',
-          v: 'The enthusiasm and participation of the students made the experience especially meaningful.',
+          v: "The students brought so much energy. That made the whole day special.",
         },
         { t: 'h3', v: 'Building a Smarter Career Ecosystem' },
         {
           t: 'p',
-          v: 'As technology continues to evolve, students need more than academic knowledge to succeed. They need adaptability, digital skills, communication abilities, problem-solving skills and the confidence to continuously learn.',
+          v: "Tech keeps changing. So students need more than good grades. They need to adapt, pick up digital skills, talk well, solve problems and keep learning.",
         },
         {
           t: 'p',
-          v: 'At NidusLab, we believe that technology should make these opportunities more accessible.',
+          v: "At NidusLab we think tech should make these chances easier for everyone to reach.",
         },
         {
           t: 'p',
-          v: 'Through initiatives like the <strong>AI &amp; Career Guidance Seminar</strong>, NidusLab aims to bridge the gap between students, technology and the evolving job market — helping young professionals become better prepared for the future.',
+          v: "With events like the <strong>AI &amp; Career Guidance Seminar</strong> we want to bring students, tech and the job market closer. That way young people walk into their careers better prepared.",
         },
-        { t: 'h3', v: 'Discovering NidusJob: A Smarter Way to Build Your Career' },
+        { t: 'h3', v: "Meet NidusJob. A Smarter Way to Build Your Career" },
         {
           t: 'p',
-          v: 'A key part of the discussion was the introduction of <strong>NidusJob</strong>, NidusLab’s AI-powered job marketplace designed to make the job-search and recruitment experience smarter, faster and more personalized.',
+          v: "We also introduced <strong>NidusJob</strong>. It’s NidusLab’s AI job marketplace and it makes job hunting and hiring smarter and faster.",
         },
         {
           t: 'p',
-          v: 'For students and job seekers, finding the right opportunity can often be challenging. From searching through countless job postings to preparing a resume and understanding whether a particular role matches their skills, the traditional job-search process can be slow and uncertain.',
+          v: "Finding the right job is tough. You scroll through endless posts and fix your resume again and again. And you still wonder if a role really fits you. The old way is slow and full of guesswork.",
         },
-        { t: 'p', v: '<strong>NidusJob is designed to simplify this journey with the power of AI.</strong>' },
-        { t: 'p', v: 'Through NidusJob, job seekers can access features such as:' },
+        { t: 'p', v: "<strong>NidusJob uses AI to make all of this way simpler.</strong>" },
+        { t: 'p', v: "Here's what job seekers get with NidusJob." },
         {
           t: 'ul',
           v: [
-            '<strong>AI-Powered Job Matching</strong> — Discover job opportunities that match your background and skills',
-            '<strong>CV &amp; Job Match Score</strong> — Understand how well your CV aligns with a specific job',
-            '<strong>AI-Based Skills Gap Analysis</strong> — See which skills to build next',
-            '<strong>Smarter Applications</strong> — Make better career decisions with less guesswork',
+            "<strong>AI Job Matching.</strong> Find jobs that fit your background and skills",
+            "<strong>CV and Job Match Score.</strong> See how well your CV fits a job",
+            "<strong>AI Skill Gap Check.</strong> Know which skills to learn next",
+            "<strong>Smarter Applications.</strong> Make career moves with less guesswork",
           ],
         },
         {
           t: 'p',
-          v: 'The goal is simple: <strong>make job searching less complicated and help candidates make smarter career decisions.</strong>',
+          v: "The goal is simple. <strong>Make job hunting easier and help people make smarter career moves.</strong>",
         },
         {
           t: 'p',
-          v: 'For the students at Green University, the introduction to NidusJob offered a practical example of how AI can be used not only for learning and productivity but also for building a stronger career.',
+          v: "For the Green University students NidusJob was a real example of AI helping with more than study. It can help build a career too.",
         },
         { t: 'h3', v: 'Looking Ahead' },
         {
           t: 'p',
-          v: 'The Green University seminar was an inspiring step toward creating stronger connections between the education ecosystem and the rapidly changing world of technology and employment.',
+          v: "The Green University seminar was a great step. It brought education a little closer to the fast changing world of tech and jobs.",
         },
         {
           t: 'p',
-          v: 'We are grateful to <strong>Green University of Bangladesh</strong> and the <strong>Center for Career Development (CCD)</strong> for their support and collaboration and to all the students who joined the seminar, visited our booth and actively participated in the conversation.',
+          v: "Huge thanks to <strong>Green University of Bangladesh</strong> and the <strong>Center for Career Development (CCD)</strong> for their support. And thanks to every student who came to the seminar, visited our booth and jumped into the conversation.",
         },
         {
           t: 'p',
-          v: 'The future of work is changing. <strong>And the next generation needs to be ready for it.</strong>',
+          v: "Work is changing. <strong>And the next generation needs to be ready for it.</strong>",
         },
-        { t: 'h3', v: 'NidusLab — Building Smart Solutions.' },
+        { t: 'h3', v: "NidusLab · Building Smart Solutions" },
         {
           t: 'p',
           v: '<strong>NidusLab:</strong> <a href="https://niduslab.com/" target="_blank" rel="noopener noreferrer">niduslab.com</a><br/><strong>NidusJob:</strong> <a href="https://nidusjob.com/" target="_blank" rel="noopener noreferrer">nidusjob.com</a>',
@@ -879,7 +879,7 @@ export const EVENTS = [
     name: 'Winter Clothes Distribution Program 2026',
     meta: '2026 · BUFT Social Welfare Club',
     blurb:
-      'Planned and ran a winter clothes drive with the BUFT Social Welfare Club, from preparing the clothes to handing them out on the day.',
+      "I helped plan and run a winter clothes drive with the BUFT Social Welfare Club. We packed the clothes and handed them out on the day.",
     cover: 'assets/events/bswc-winter-2026/1-1024.webp',
     coverSrcSet:
       'assets/events/bswc-winter-2026/1-640.webp 640w, assets/events/bswc-winter-2026/1-1024.webp 1024w, assets/events/bswc-winter-2026/1-1600.webp 1600w',
@@ -913,29 +913,29 @@ export const EVENTS = [
         { t: 'h3', v: 'Joint Secretary | BUFT Social Welfare Club' },
         {
           t: 'p',
-          v: 'In 2026, I had the opportunity to take part in a winter clothes distribution program organized by the <strong>BUFT Social Welfare Club</strong>. As a <strong>Joint Secretary of the club</strong>, I was involved in planning and coordinating the program with other members, from preparing the clothes for distribution to managing the activities on the day of the program.',
+          v: "In 2026 I joined a winter clothes drive run by the <strong>BUFT Social Welfare Club</strong>. As <strong>Joint Secretary of the club</strong> I helped plan and coordinate it with the team. We got the clothes ready and I helped run things on the day.",
         },
         {
           t: 'p',
-          v: 'What made this experience meaningful to me was the opportunity to meet and interact with people who were struggling to manage the winter with limited resources. Handing over a warm piece of clothing may seem like a small gesture, but seeing the happiness and gratitude on people&rsquo;s faces made me realize how much a simple act of support can mean to someone. It was a different kind of experience from my regular academic and club activities because it allowed me to directly connect with people and understand some of the challenges they face.',
+          v: "The best part was meeting people who were struggling to get through the winter with very little. Handing over a warm piece of clothing feels small. But the smiles and thanks on people&rsquo;s faces showed me how much a little help can mean. It felt different from my usual study and club work. I got to meet people directly and understand what they go through.",
         },
         {
           t: 'p',
-          v: 'Working as part of the organizing team also taught me how important teamwork, responsibility and proper coordination are when arranging a social welfare activity. We had to work together, manage the collected clothes, organize the distribution and make sure the support reached the people who needed it. Being part of the process gave me a stronger sense of responsibility toward my community.',
+          v: "Being on the organizing team taught me a lot about teamwork and responsibility. We sorted the clothes and planned the handout. We made sure help reached the people who really needed it. It made me feel more responsible for my community.",
         },
         {
           t: 'p',
-          v: 'This program was important to me because it reminded me that social work is not always about making a big change at once. Sometimes, a small contribution, a little time and a sincere effort can bring comfort to someone. The experience gave me a sense of satisfaction and encouraged me to stay involved in activities where I can contribute to people and society in a practical way.',
+          v: "This one mattered to me. It showed me that social work isn't always about big changes. Sometimes a little time and an honest effort can bring someone comfort. It felt good and it pushed me to keep helping people in real ways.",
         },
       ],
     },
   },
   {
     id: 'dhaka-north-marathon-2025-season-1',
-    name: 'Organizer – Dhaka North Marathon 2025 | Season 1',
+    name: "Organizer at Dhaka North Marathon 2025 | Season 1",
     meta: '2025 · Dhaka North Marathon',
     blurb:
-      'Organiser for Dhaka North Marathon 2025 (Season 1), handling coordination, planning and communication so race day ran smoothly.',
+      "I was an organizer for Dhaka North Marathon 2025 (Season 1). I handled planning and communication so race day went smooth.",
     cover: 'assets/events/Dhaka North/1.jpeg',
     coverSrcSet: 'assets/events/Dhaka North/1.jpeg 1x',
     photos: [
@@ -956,32 +956,32 @@ export const EVENTS = [
       },
     ],
     article: {
-      title: 'Organizer – Dhaka North Marathon 2025 | Season 1',
+      title: "Organizer at Dhaka North Marathon 2025 | Season 1",
       blocks: [
-        { t: 'h3', v: 'Organizer • Dhaka North Marathon 2025 | Season 1' },
+        { t: 'h3', v: "Organizer · Dhaka North Marathon 2025 | Season 1" },
         {
           t: 'p',
-          v: 'I had the opportunity to work as an <strong>Organizer at Dhaka North Marathon 2025 | Season 1</strong>, an experience that gave me the chance to be involved in a large-scale public event beyond my regular academic and professional activities.',
+          v: "I worked as an <strong>Organizer at Dhaka North Marathon 2025 | Season 1</strong>. It got me into a big public event way beyond my usual study and work.",
         },
         {
           t: 'p',
-          v: 'Being part of the organizing team taught me how much planning, coordination and teamwork are required to successfully manage an event where a large number of participants, volunteers and organizers come together. From supporting event preparation to coordinating activities and helping ensure that everything was running smoothly, I had the opportunity to take responsibility in different parts of the event.',
+          v: "Being on the team showed me how much planning and teamwork a big event needs. Tons of runners, volunteers and organizers all in one place. I helped prepare the event and coordinate activities and keep everything running smooth. I got to own different parts of the day.",
         },
         {
           t: 'p',
-          v: 'Working behind the scenes of a marathon was a completely different experience from simply participating in one. There were many things that required attention at the same time, and sometimes quick decisions were necessary to handle situations effectively. It helped me improve my communication, teamwork, time management and problem-solving skills while working with people from different backgrounds.',
+          v: "Working behind the scenes of a marathon is totally different from running one. So many things need your attention at once. Sometimes you just have to decide fast. It made me better at talking with people, working in a team, managing time and fixing problems on the spot.",
         },
         {
           t: 'p',
-          v: 'One of the most memorable parts of the experience was seeing the energy and enthusiasm of the participants on the event day. Watching people of different ages and backgrounds come together with a common goal made the experience even more meaningful. Being able to contribute to that environment, even from behind the scenes, gave me a strong sense of satisfaction.',
+          v: "My favorite part was the energy of the runners on race day. People of all ages came together with one goal. Helping make that happen felt really good. Even from behind the scenes.",
         },
         {
           t: 'p',
-          v: 'The experience also taught me that successful events are built through the combined effort of many people. Every small responsibility matters when a large event is being organized. Working with the organizing team allowed me to understand this firsthand and gave me valuable experience in event management, coordination and working under pressure.',
+          v: "I also learned that great events happen because lots of people put in the work. Every small job matters. Working with the team showed me that up close. It taught me a lot about running events and staying calm under pressure.",
         },
         {
           t: 'p',
-          v: 'I am grateful for the opportunity to be part of <strong>Dhaka North Marathon 2025 | Season 1</strong>. It remains a memorable experience that helped me grow personally, develop practical skills and understand the importance of responsibility, teamwork and coordination in real-world events.',
+          v: "I'm grateful I got to be part of <strong>Dhaka North Marathon 2025 | Season 1</strong>. It helped me grow and pick up real skills. And it showed me how much teamwork matters at real events.",
         },
       ],
     },
@@ -996,7 +996,7 @@ export const ACHIEVEMENTS = [
     date: 'August 2025',
     meta: 'August 2025 · BUFT Debate Club',
     blurb:
-      'Organised BUFT Tarunno Utsab 2025 with the BUFT Debate Club, from planning and coordination to managing the day on the ground.',
+      "I helped organize BUFT Tarunno Utsab 2025 with the BUFT Debate Club. From planning to running the day on the ground.",
     /* portrait certificate scans — letterbox them rather than crop */
     fit: 'contain',
     cover: 'assets/achievements/debate-club/1-1024.webp',
@@ -1025,7 +1025,7 @@ export const ACHIEVEMENTS = [
         { t: 'h3', v: 'Organizer | BUFT Debate Club' },
         {
           t: 'p',
-          v: 'Participated as an organizer with the <strong>BUFT Debate Club</strong> for <strong>BUFT Tarunno Utsab 2025</strong>, helping with the planning and coordination of the event. I was also involved in managing event activities and supporting the participants throughout the program.',
+          v: "I joined the <strong>BUFT Debate Club</strong> as an organizer for <strong>BUFT Tarunno Utsab 2025</strong>. I helped plan and coordinate the event. On the day I handled activities and helped the participants out.",
         },
       ],
     },
@@ -1038,7 +1038,7 @@ export const ACHIEVEMENTS = [
     date: '9 April 2026',
     meta: '9 April 2026 · BUFT Social Welfare Club',
     blurb:
-      'Certificate of Appreciation from Shukhee (Grameen HealthTech) for supporting the health camp and mental health awareness seminar at BUFT.',
+      "Got a Certificate of Appreciation from Shukhee (Grameen HealthTech) for helping with the health camp and mental health seminar at BUFT.",
     /* portrait photograph of the framed certificate — letterbox, do not crop */
     fit: 'contain',
     cover: 'assets/achievements/shukhee-seminar-2026/1-1024.webp',
@@ -1060,31 +1060,31 @@ export const ACHIEVEMENTS = [
         { t: 'h3', v: 'Certificate of Appreciation · Shukhee (Grameen HealthTech)' },
         {
           t: 'p',
-          v: 'I had the opportunity to participate in the <strong>Shukhee Mental Health Awareness Seminar</strong>, where the discussion focused on creating awareness about important health and social issues that affect people in their everyday lives. The seminar provided a platform to learn about the importance of health awareness and how proper knowledge can help individuals make better decisions for themselves and their families.',
+          v: "I joined the <strong>Shukhee Mental Health Awareness Seminar</strong>. It was about health and social issues people deal with every day. I learned why health awareness matters. The right info really helps people make better choices for themselves and their families.",
         },
         {
           t: 'p',
-          v: 'Being part of this seminar was a valuable experience for me because it allowed me to learn beyond the classroom and listen to different perspectives on health and social well-being. I realized that many health-related problems can become more manageable when people have access to the right information and feel comfortable discussing these issues.',
+          v: "It was a great chance to learn outside the classroom. I heard different views on health and well being. And I realized lots of health problems get easier when people have the right info and feel free to talk about them.",
         },
         {
           t: 'p',
-          v: 'The seminar also helped me understand the importance of communication when working with people from different backgrounds. Listening to the speakers and interacting with others gave me a better understanding of how awareness programs can encourage people to be more conscious about their health and well-being.',
+          v: "It also showed me how much good communication matters with people from all walks of life. Listening to the speakers and chatting with others helped me see how these programs make people care more about their health.",
         },
         {
           t: 'p',
-          v: 'For me, the experience was meaningful because it connected learning with real-life social issues. It encouraged me to become more aware of the people and communities around me and reminded me that sharing knowledge and creating awareness can be a simple but meaningful way to contribute to society.',
+          v: "For me it was special because it tied learning to real life. It made me pay more attention to the people around me. Sharing what you know is a simple way to give back.",
         },
       ],
     },
   },
   {
     id: 'kpl-football-tournament-2025-season-2',
-    name: 'Referee – KPL Football Tournament 2025 | Season 2',
+    name: "Referee at KPL Football Tournament 2025 | Season 2",
     role: 'Football Referee',
     date: '2025',
     meta: '2025 · KPL Football Tournament',
     blurb:
-      'Refereed KPL Football Tournament 2025 (Season 2), keeping play fair and decisions calm under pressure.',
+      "I refereed KPL Football Tournament 2025 (Season 2). Kept the games fair and stayed calm under pressure.",
     fit: 'cover',
     cover: 'assets/achievements/Football/1.jpeg',
     coverSrcSet: 'assets/achievements/Football/1.jpeg 1x',
@@ -1096,32 +1096,32 @@ export const ACHIEVEMENTS = [
       },
     ],
     article: {
-      title: 'Referee – KPL Football Tournament 2025 | Season 2',
+      title: "Referee at KPL Football Tournament 2025 | Season 2",
       blocks: [
-        { t: 'h3', v: 'Football Referee • KPL Football Tournament 2025 | Season 2' },
+        { t: 'h3', v: "Football Referee · KPL Football Tournament 2025 | Season 2" },
         {
           t: 'p',
-          v: 'I had the privilege of working as a <strong>Football Referee at KPL Football Tournament 2025 | Season 2</strong>. It was a meaningful experience where I got the chance to contribute to the tournament from the field and take responsibility for ensuring that the matches were conducted fairly and according to the rules.',
+          v: "I worked as a <strong>Football Referee at KPL Football Tournament 2025 | Season 2</strong>. It was a great experience. I got to help the tournament right from the field and make sure every match was fair and by the rules.",
         },
         {
           t: 'p',
-          v: 'Being a referee taught me that football is not only about the players on the field. It also requires concentration, quick decision-making, patience and the ability to remain calm in challenging situations. Every match brought a different experience and helped me become more confident in handling responsibility.',
+          v: "Refereeing taught me football isn't just about the players. You need focus, quick calls, patience and a cool head when things get heated. Every match was different. And each one made me more confident.",
         },
         {
           t: 'p',
-          v: 'I truly enjoyed being part of the tournament and the atmosphere surrounding it. Looking back, it remains one of those experiences that gave me both great memories and valuable lessons beyond the classroom. ❤️',
+          v: "I really loved being part of the tournament and the whole vibe around it. Looking back it gave me great memories and some real lessons beyond the classroom. ❤️",
         },
       ],
     },
   },
   {
     id: 'kpl-football-tournament-2026-season-3',
-    name: 'Referee – KPL Football Tournament 2026 | Season 3',
+    name: "Referee at KPL Football Tournament 2026 | Season 3",
     role: 'Football Referee',
     date: '2026',
     meta: '2026 · KPL Football Tournament',
     blurb:
-      'Refereed KPL Football Tournament 2026 (Season 3), keeping play fair and decisions calm under pressure.',
+      "I refereed KPL Football Tournament 2026 (Season 3). Kept the games fair and stayed calm under pressure.",
     fit: 'cover',
     cover: 'assets/achievements/Football/KPL 3..jpeg',
     coverSrcSet: 'assets/achievements/Football/KPL%203..jpeg 1x',
@@ -1143,24 +1143,24 @@ export const ACHIEVEMENTS = [
       },
     ],
     article: {
-      title: 'Referee – KPL Football Tournament 2026 | Season 3',
+      title: "Referee at KPL Football Tournament 2026 | Season 3",
       blocks: [
-        { t: 'h3', v: 'Football Referee • KPL Football Tournament 2026 | Season 3' },
+        { t: 'h3', v: "Football Referee · KPL Football Tournament 2026 | Season 3" },
         {
           t: 'p',
-          v: 'I had the opportunity to serve as a <strong>Football Referee at KPL Football Tournament 2026 | Season 3</strong>. Being on the field as a referee was a memorable experience that allowed me to take responsibility for maintaining fair play, following the rules and making decisions under pressure.',
+          v: "I got to be a <strong>Football Referee at KPL Football Tournament 2026 | Season 3</strong>. Being out on the field was unforgettable. I had to keep play fair, stick to the rules and make calls under pressure.",
         },
         {
           t: 'p',
-          v: 'Football has always been more than just a game to me. Being part of the tournament from a different role gave me a new perspective on the sport. Managing the match, staying focused throughout the game and handling different situations on the field helped me build confidence, discipline and a stronger sense of responsibility.',
+          v: "Football has always been more than a game for me. Seeing it as a referee gave me a whole new view of the sport. Running the match and staying focused the whole time made me more confident and more disciplined.",
         },
         {
           t: 'p',
-          v: 'I am grateful to the KPL organizers for giving me the opportunity to be part of the tournament. It was a valuable experience and a memory I will always be happy to carry forward. ❤️',
+          v: "Big thanks to the KPL organizers for having me. It was a great experience and a memory I'm gonna carry with me. ❤️",
         },
         {
           t: 'p',
-          v: '<strong>🎥 My Vlog:</strong><br />KPL Football Tournament 2026 | Season 3<br /><a href="https://www.facebook.com/share/v/14s2exX5dQC/" target="_blank" rel="noreferrer">Watch the Vlog on Facebook : https://www.facebook.com/share/v/14s2exX5dQC/</a>',
+          v: "<strong>🎥 My Vlog</strong><br />KPL Football Tournament 2026 | Season 3<br /><a href=\"https://www.facebook.com/share/v/14s2exX5dQC/\" target=\"_blank\" rel=\"noreferrer\">Watch my vlog on Facebook</a>",
         },
       ],
     },
@@ -1273,7 +1273,7 @@ export const CASE_STUDIES = [
     approach: [
       "Partnered with the university's Center for Career Development to host an AI & Career Guidance Seminar on campus.",
       'Ran a NidusLab booth from 9:00 AM so students could meet the team and try NidusJob first-hand.',
-      'Held a 2:00–4:30 PM session on the AI job market, changing career paths and the skills employers look for.',
+      'Held a 2:00 to 4:30 PM session on the AI job market, changing career paths and the skills employers look for.',
       'Introduced NidusJob: AI job matching, CV match score, skills-gap analysis and smarter applications.',
     ],
     facts: [
@@ -1311,7 +1311,7 @@ export const DENIM_PROJECT = {
   team: ['Hredoy Ahasan Shahim', 'Md. Rifat Bin Shadat', 'Riyad', 'Nazzas Ibn Shams Unib', 'MD Shakib Rayhan'],
   pdf: 'assets/projects/denting-order-denim-thesis.pdf',
   summary:
-    'Denting order is how warp ends are drawn through the dents of a loom reed. We wove four 100% cotton 3/1 right-hand twill denim samples that differed only in denting order, then tested how that one change affects strength, wear and appearance.',
+    "Denting order is how warp ends go through the dents of a loom reed. We wove four 100% cotton 3/1 twill denim samples. The only thing we changed was the denting order. Then we checked what that one change does to strength, wear and looks.",
   setup: [
     { k: 'Fabric', v: '100% cotton denim, 3/1 RHT' },
     { k: 'Warp / weft', v: 'Indigo 9 Ne / white 10 Ne' },
@@ -1322,7 +1322,7 @@ export const DENIM_PROJECT = {
     { name: 'Regular-2,2', pattern: [2, 2, 2, 2, 2, 2], note: '2 ends per dent' },
     { name: 'Regular-4,4', pattern: [4, 4, 4], note: '4 ends per dent' },
     { name: 'Irregular', pattern: [2, 4, 2, 4], note: '2 and 4 ends, alternating' },
-    { name: 'Skip', pattern: [2, 0, 4, 0, 2, 0], note: '2, 0, 4, 0: empty dents' },
+    { name: 'Skip', pattern: [2, 0, 4, 0, 2, 0], note: "2, 0, 4, 0 with empty dents" },
   ],
   tear: [
     { name: 'Regular-2,2', warp: 57.5, weft: 75.6 },
@@ -1343,7 +1343,7 @@ export const DENIM_PROJECT = {
     { value: 'No change', label: 'in GSM, seam slippage (above 200 N) or abrasion (20,000 rubs)' },
   ],
   conclusion:
-    'Regular-2,2 gave the strongest fabric; every move away from it cost strength, most of all with skip denting, which also showed white weft through its empty dents as vertical stripes. Denting order shapes both the quality and the look of cotton denim.',
+    "Regular-2,2 gave the strongest fabric. Every step away from it cost strength. Skip denting was the worst and it even showed white weft through the empty dents as stripes. So denting order shapes both the quality and the look of cotton denim.",
 };
 
 /* ---------- B.Sc. final project: lappet-woven conductive fabric ---------- */
@@ -1357,41 +1357,41 @@ export const CONDUCTIVE_PROJECT = {
   cover: 'assets/projects/conductive/cover.jpg',
   story: [
     [
-      'I — The question',
+      "I · The question",
       'Can the loom draw a circuit?',
-      'In most conductive woven fabrics the conductive yarn sits in one fixed warp or weft line, so a bent circuit has to be embroidered, printed or coated on afterwards. We asked whether lappet movement could move the yarn while the cloth is being woven.',
+      "Most conductive fabrics keep the conductive yarn in one straight warp or weft line. Want a bent circuit? Then you have to embroider it or print it or coat it later. We wanted to know if lappet movement could move the yarn while the cloth is being woven.",
     ],
     [
-      'II — The loom',
+      "II · The loom",
       'Two needle bars, four heald frames',
-      'On a custom-built hand loom, needle bars A and B carried a stainless steel–PET yarn and lifted with frames 1 and 3. After every cycle the yarn moved four dents sideways, drawing a two-lobe circuit inside a 1/1 cotton plain weave.',
+      "We used a hand loom we set up ourselves. Needle bars A and B carried a stainless steel and PET yarn and lifted with frames 1 and 3. After every cycle the yarn shifted four dents sideways. That drew a two lobe circuit right inside a 1/1 cotton plain weave.",
     ],
     [
-      'III — The tests',
+      "III · The tests",
       'Current, wear, wash and sweat',
-      'EPI, PPI and GSM; electrical resistance of the yarn and the woven path; 1000 Martindale abrasion cycles; 20 wash cycles; acidic and alkaline perspiration; and crease recovery with and without the conductive yarn.',
+      "We checked EPI, PPI and GSM and the resistance of the yarn and the woven path. Then came 1000 Martindale rubs and 20 washes. We also tested acid and alkaline sweat and crease recovery with and without the yarn.",
     ],
     [
-      'IV — The finding',
+      "IV · The finding",
       'The fabric lights up',
-      'The woven path lit a 3 V LED and stayed conductive after abrasion, washing and perspiration, with consistent resistance between samples (CV 5.7%). Washing raised resistance the most, so that is the next problem to solve.',
+      "The woven path lit a 3 V LED. It kept working after rubbing and washing and sweat. Resistance stayed steady between samples too (CV 5.7%). Washing pushed resistance up the most. So that's the next thing to fix.",
     ],
   ],
   photos: [
     { src: 'assets/projects/conductive/led-fabric.jpg', cap: 'The finished fabric lighting LEDs from a 3 V battery' },
     { src: 'assets/projects/conductive/lappet-loom.jpg', cap: 'Lappet needle-bar mechanism on our hand loom' },
     { src: 'assets/projects/conductive/fabric-template.jpg', cap: 'Woven fabric beside its paper circuit template' },
-    { src: 'assets/projects/conductive/conductive-yarn.jpg', cap: 'Stainless steel–PET conductive yarn' },
+    { src: 'assets/projects/conductive/conductive-yarn.jpg', cap: "Stainless steel and PET conductive yarn" },
   ],
   findings: [
     { value: '82 × 70', label: 'EPI × PPI, 170 GSM plain 1/1' },
     { value: '17 Ω/m', label: 'Measured yarn resistance' },
     { value: '3.63 Ω', label: 'Mean resistance of a 7.5 cm woven path' },
-    { value: '5.7%', label: 'CV between samples: the yarn lands where planned' },
-    { value: '1000', label: 'Martindale cycles, path still conductive' },
+    { value: '5.7%', label: "CV between samples. The yarn lands right where we planned" },
+    { value: '1000', label: "Martindale rubs and the path still works" },
     { value: '−8.3%', label: 'Specimen mass after 1000 cycles' },
-    { value: '+186%', label: 'Resistance after 20 washes, still conducting' },
-    { value: '91.7%', label: 'Crease recovery kept (120° to 110°)' },
+    { value: '+186%', label: "Resistance after 20 washes. Still conducting" },
+    { value: '91.7%', label: "Crease recovery kept (120° to 110°)" },
   ],
   /* % change in resistance of the conductive path */
   change: [
