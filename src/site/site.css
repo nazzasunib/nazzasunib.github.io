@@ -1061,3 +1061,8 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 /* nav: keep two-word items like "My Channel" on one line */
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1240px) { .nav-links { gap: 18px; } }
+
+/* about: lead text 1.5x smaller, and a calmer gap down to Journey */
+.about-copy .lead { font-size: clamp(0.95rem, 1.47vw, 1.2rem); line-height: 1.6; margin: 14px 0 18px; }
+#about.sec { padding-bottom: clamp(28px, 3vw, 44px); }
+#journey.sec { padding-top: clamp(40px, 4.5vw, 64px); }
