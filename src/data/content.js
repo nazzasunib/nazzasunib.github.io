@@ -50,11 +50,20 @@ export const NAV_MORE = [
   { id: 'social', label: 'Social' },
 ];
 
+/* "The engineer" section, under "Engineering with a sense of business." */
+export const ENGINEER_PARAGRAPHS = [
+  "I’ve always been someone who likes to get beneath the surface. Whether it's the science behind a fabric, the mechanics of a business or the possibilities of emerging technology, I'm curious about what makes things tick and how they can work better.",
+  'My interests are anything but one-dimensional. From denim research and conductive textiles to building software and experimenting with AI, I enjoy crossing boundaries and connecting ideas. I like to get my hands dirty, test things out and turn a rough idea into something tangible.',
+  "For me, curiosity is the starting point, but execution is what counts. I'm always looking for the next thing to figure out, build or make better. That's where I do my best work.",
+];
+
+export const ABOUT_HEADING = 'Engineering, Business & Technology.';
+
 export const ABOUT_PARAGRAPHS = [
-  "I studied Textile Engineering at BGMEA University of Fashion & Technology (BUFT). Now I work as a Business Development Executive at NidusLab. That mix is on purpose. I know how yarn turns into fabric and how fabric turns into a shipment. So when the talk moves to cost or capacity or lead time I actually get it.",
-  "My internship at Rising Knit Textiles Ltd took me through the whole mill. Spinning first, then knitting and dyeing and finally the garment floor. I also sat with the merchandising team and saw how order costing and buyer emails really work. At university I held roles in four clubs and looked after media, events and volunteers.",
-  "Outside work I build software. I've made and shipped four apps and I built this site myself. Here's what I believe. The next ten years of business belong to people who get both the product and the tech around it.",
-  "Where am I going? Pretty simple. I want to bring engineering, business sense and good software together to fix real problems for real customers.",
+  'A Textile Engineering graduate from BGMEA University of Fashion & Technology (BUFT), now working as a Business Development Executive at NidusLab. My background bridges two sides of the industry: understanding how products are made and how businesses bring them to market.',
+  'At Rising Knit Textiles Ltd, I gained hands-on exposure to the entire manufacturing chain, from spinning and knitting to dyeing and garment production. Working alongside the merchandising team also gave me a closer look at order costing, buyer communication and the commercial side of apparel manufacturing.',
+  'Beyond engineering and business, I have a thing for building and creating. I held leadership roles across four university clubs, handling media, events and volunteer coordination. I have also built and launched four software applications independently and developed this portfolio from the ground up.',
+  'I enjoy connecting the dots between engineering, business and technology. For me, understanding the product is where it starts; finding smarter ways to build, manage and grow is where it gets interesting.',
 ];
 
 export const ABOUT_STATS = [
@@ -172,8 +181,8 @@ export const EXPERIENCE = [
       "I find new business leads and handle client outreach and follow ups.",
       "I help promote NidusLab's digital products and back up the business team.",
       "I set up university outreach and career seminars for NidusJob.",
-      "I research companies to spot new business chances.",
-      "I talk with clients and partners and keep those relationships strong.",
+      "I dig into companies to spot fresh opportunities.",
+      "I stay in touch with clients and partners and keep those bonds solid.",
     ],
     related: [
       { label: 'Case study', id: 'casestudy' },
@@ -188,12 +197,12 @@ export const EXPERIENCE = [
     desc: "Worked through the spinning, knitting, dyeing and apparel units. Helped merchandising with order costing and buyer talks.",
     tag: 'Industry',
     points: [
-      "Got hands on training in the spinning, knitting, dyeing and apparel units.",
-      "Watched how merchandising really works. Order costing, buyer emails and order follow ups.",
+      "Got hands on training across the spinning and knitting units. Dyeing and apparel too.",
+      "Saw how merchandising really works behind the scenes. Order costing and buyer emails and all the follow ups.",
       "Learned how production flows and where quality gets checked in each unit.",
       "Wrote technical reports on what I saw and learned.",
     ],
-    exposure: "Spinning, knitting, dyeing, apparel making, merchandising, order costing and buyer communication.",
+    exposure: "The whole chain from spinning to apparel. Plus merchandising, order costing and buyer talks.",
     related: [
       { label: 'Textile expertise', id: 'textile' },
       { label: 'Fabric project', id: 'fabric' },
@@ -288,7 +297,7 @@ export const FEATURED_PROJECTS = [
     id: 'task-management',
     repoName: 'task-management',
     name: 'Task Management',
-    tagline: 'Plan your day, get reminded, finish the work.',
+    tagline: 'Plan your day. Get the nudge. Get it done.',
     logo: 'assets/Task Management.png',
     tags: ['Web', 'Android', 'Offline', 'Reminders'],
     about: [
@@ -322,7 +331,7 @@ export const FEATURED_PROJECTS = [
       { label: 'Source code', url: 'https://github.com/nazzasunib/Task-Management', kind: 'code' },
     ],
     install:
-      'To install the app, open the APK and tap Install. The first time, Android asks you to allow "Install unknown apps". Allow it and go back.',
+      'Open the APK and tap Install. The first time Android asks you to allow "Install unknown apps". Say yes and head back.',
   },
   {
     id: 'money-keeper',
@@ -332,21 +341,21 @@ export const FEATURED_PROJECTS = [
     logo: 'assets/MoneyKeeper.webp',
     tags: ['Web', 'Android', 'bKash · Nagad', 'Offline sync'],
     about: [
-      "Money Keeper shows all your money in one place. Cash, bank accounts, bKash, Nagad, Rocket, savings and DPS. You always know what you have, what you spent and which bills are coming.",
+      "Money Keeper puts all your money in one place. Cash and bank accounts. bKash, Nagad and Rocket. Savings and DPS too. You always know what you have, what you spent and which bills are coming.",
       "It works on the web and on Android. Your data is saved online so one account works on both your phone and your computer.",
     ],
     features: [
       { t: 'All accounts in one place', d: "Cash, bank, bKash, Nagad, Rocket, savings, DPS and cards." },
       { t: 'Track spending and income', d: "Pick a category and a sub category. Move money between accounts." },
       { t: 'Balance can go below zero', d: "Got 500 in cash and spent 700? It shows minus 200. The app never stops you." },
-      { t: 'Budgets', d: 'Set a monthly limit per category and get a warning when you are close.' },
-      { t: 'Savings goals', d: 'Set a goal and watch progress grow.' },
-      { t: 'DPS and automatic payments', d: 'Instalments and repeating bills are paid on time.' },
+      { t: 'Budgets', d: "Set a monthly limit per category. You get a heads up when you're close." },
+      { t: 'Savings goals', d: 'Set a goal and watch it grow.' },
+      { t: 'DPS and automatic payments', d: 'Instalments and repeat bills get paid right on time.' },
       { t: 'Loans', d: 'Record money you borrowed or lent. The account balance updates by itself. Paid loans move to the History tab.' },
-      { t: 'Reports and charts', d: 'Income vs expense, spending by category, cash flow, net worth.' },
+      { t: 'Reports and charts', d: 'Income vs expense and spending by category. Cash flow and net worth too.' },
       { t: 'Monthly view and calendar', d: 'See any month at a glance.' },
       { t: 'Works without internet', d: 'Add data offline. It syncs when you are back online.' },
-      { t: 'Phone friendly', d: 'Compact cards, quick "+" button, light and dark mode, profile photo.' },
+      { t: 'Phone friendly', d: 'Compact cards and a quick "+" button. Light and dark mode plus your own profile photo.' },
       { t: 'Search, export and import', d: 'Find any entry and move your data in or out.' },
     ],
     audience: 'Students, job holders, business owners and families. Anyone who wants to know where their money goes.',
@@ -356,7 +365,7 @@ export const FEATURED_PROJECTS = [
       { label: 'Direct APK', url: 'https://money-keeper-theta.vercel.app/downloads/money-keeper.apk', kind: 'apk' },
     ],
     install:
-      'To install on Android: open the download page on your phone, tap "Download for Android", then open the file. If your phone asks, allow installs from this source. No account yet? Tap "Try the demo" on the login page.',
+      'Open the download page on your phone and tap "Download for Android". Then open the file. If your phone asks just allow installs from this source. No account yet? Tap "Try the demo" on the login page.',
   },
   {
     id: 'mealmate',
@@ -372,19 +381,19 @@ export const FEATURED_PROJECTS = [
       { t: 'Daily meals', d: "Turn Breakfast, Lunch and Dinner on or off for each day. Add a guest meal when a friend eats with you." },
       { t: 'Expenses', d: "Add or edit or delete bazar costs. Each one shows who added it and when." },
       { t: 'Money', d: "Record each member's deposits. See how much money is in hand." },
-      { t: 'Shopping list', d: 'Make the bazar list. An Admin or Moderator can assign the list to specific members with a close date, and those members get a phone notification.' },
+      { t: 'Shopping list', d: 'Make the bazar list. Admins or Moderators can hand it to certain members with a close date. Those members get a ping on their phone.' },
       { t: 'Store stock', d: 'Track what is left at home.' },
       { t: 'Settlement', d: 'See who needs to pay whom at the end of the month.' },
       { t: 'Monthly summary', d: "See the month's totals and download them as a PDF." },
       { t: 'Meal-off and guest requests', d: 'Members ask for a meal off or a guest meal. Admins and Moderators approve or reject it.' },
-      { t: 'Notices', d: 'Admins and Moderators post house notices. Everyone sees them, and the newest one shows on the Dashboard for 7 days.' },
+      { t: 'Notices', d: 'Admins and Moderators post house notices. Everyone sees them and the newest one stays on the Dashboard for 7 days.' },
       { t: 'Notifications', d: 'A bell shows recent activity. On the Android app, important changes also send a phone notification.' },
-      { t: 'Themes', d: 'Light, Dark, or System (follows your phone).' },
-      { t: 'Offline use', d: 'After one visit with internet, the app still works without internet. Changes you make offline save and sync when you are back online.' },
+      { t: 'Themes', d: 'Light or Dark. Or pick System and it follows your phone.' },
+      { t: 'Offline use', d: "Open it once with internet and it keeps working offline. Anything you change offline syncs once you're back." },
       { t: 'Bengali text', d: 'Names and labels can show in Bangla.' },
     ],
     roles: [
-      { t: 'Admin', d: 'Full control, including managing members and roles.' },
+      { t: 'Admin', d: 'Full control. Members and roles included.' },
       { t: 'Moderator', d: 'Handles meals, expenses and shopping.' },
       { t: 'Member', d: 'Sees the mess data and makes requests.' },
     ],
@@ -395,7 +404,7 @@ export const FEATURED_PROJECTS = [
       { label: 'Source code', url: 'https://github.com/nazzasunib/MealMate', kind: 'code' },
     ],
     install:
-      'Android: open the download page, install the APK, and allow notifications when asked. iPhone: open the website in Safari and choose Add to Home Screen.',
+      'On Android grab the APK from the download page and allow notifications when asked. On iPhone open the site in Safari and tap Add to Home Screen.',
   },
   {
     id: 'nidusflow-crm',
@@ -405,7 +414,7 @@ export const FEATURED_PROJECTS = [
     logo: 'assets/NidusFlow.png',
     tags: ['Web', 'Android', 'Team CRM', 'Sales pipeline'],
     about: [
-      "I built NidusFlow for the NidusLab business development team. Every lead, company, contact, follow up and deal lives in one place. Nobody loses track of a conversation anymore.",
+      "I built NidusFlow for the NidusLab business development team. Every lead and company lives in one place. Contacts, follow ups and deals too. Nobody loses track of a conversation anymore.",
       "It runs in the browser and as a tiny Android app (about 2 MB). The whole team shares one workspace. Updates keep your login and your data safe.",
     ],
     features: [
@@ -422,7 +431,7 @@ export const FEATURED_PROJECTS = [
       { label: 'Direct APK', url: 'https://nidusflow-crm.vercel.app/nidusflow.apk', kind: 'apk' },
     ],
     install:
-      'Android: open the download page on your phone in Chrome, tap "Download NidusFlow", then tap "Download anyway" when Chrome warns. Open NidusFlow.apk, allow "Install unknown apps" the first time, and tap Install.',
+      'Open the download page in Chrome on your phone and tap "Download NidusFlow". Chrome will warn you so tap "Download anyway". Open NidusFlow.apk and allow "Install unknown apps" the first time. Then tap Install.',
   },
 ];
 
@@ -613,7 +622,7 @@ export const EVENTS = [
         { t: 'h3', v: 'Key takeaways' },
         {
           t: 'p',
-          v: "I got real practice speaking for a company and meeting talent. Plus a lot of hands on work in branding, hiring and networking.",
+          v: "I got real practice speaking for a company and meeting talent. Plus plenty of hands on work in branding and hiring and networking.",
         },
       ],
     },
@@ -699,7 +708,7 @@ export const EVENTS = [
         },
         {
           t: 'p',
-          v: "All in all Nidus Team Day-Out 2026 was full of happiness, friendship and team spirit. I'm so grateful to be part of the NidusLab family.",
+          v: "All in all the day was pure joy and friendship and team spirit. Grateful to be part of the NidusLab family.",
         },
         {
           t: 'p',
@@ -815,7 +824,7 @@ export const EVENTS = [
         { t: 'h3', v: 'Building a Smarter Career Ecosystem' },
         {
           t: 'p',
-          v: "Tech keeps changing. So students need more than good grades. They need to adapt, pick up digital skills, talk well, solve problems and keep learning.",
+          v: "Tech keeps changing. So good grades alone won't cut it anymore. Students need to adapt and pick up digital skills. They need to talk well and solve problems and never stop learning.",
         },
         {
           t: 'p',
@@ -965,11 +974,11 @@ export const EVENTS = [
         },
         {
           t: 'p',
-          v: "Being on the team showed me how much planning and teamwork a big event needs. Tons of runners, volunteers and organizers all in one place. I helped prepare the event and coordinate activities and keep everything running smooth. I got to own different parts of the day.",
+          v: "Being on the team showed me how much planning and teamwork a big event needs. Tons of runners and volunteers and organizers all in one place. I helped prep the event and line up activities and keep everything running smooth. I got to own different parts of the day.",
         },
         {
           t: 'p',
-          v: "Working behind the scenes of a marathon is totally different from running one. So many things need your attention at once. Sometimes you just have to decide fast. It made me better at talking with people, working in a team, managing time and fixing problems on the spot.",
+          v: "Working behind the scenes of a marathon is a whole different game from running one. So many things need you at once. Sometimes you just have to make the call fast. It made me better at talking with people and working in a team. Better at managing time and fixing problems on the spot too.",
         },
         {
           t: 'p',
@@ -1064,11 +1073,11 @@ export const ACHIEVEMENTS = [
         },
         {
           t: 'p',
-          v: "It was a great chance to learn outside the classroom. I heard different views on health and well being. And I realized lots of health problems get easier when people have the right info and feel free to talk about them.",
+          v: "It was a great chance to learn outside the classroom. I heard different views on health and well being. Turns out lots of health problems get easier when people have the right info and feel free to talk about them.",
         },
         {
           t: 'p',
-          v: "It also showed me how much good communication matters with people from all walks of life. Listening to the speakers and chatting with others helped me see how these programs make people care more about their health.",
+          v: "It also showed me how much good communication matters with people from all walks of life. Listening to the speakers and chatting with others made one thing clear. Programs like this really get people to care about their health.",
         },
         {
           t: 'p',
@@ -1105,7 +1114,7 @@ export const ACHIEVEMENTS = [
         },
         {
           t: 'p',
-          v: "Refereeing taught me football isn't just about the players. You need focus, quick calls, patience and a cool head when things get heated. Every match was different. And each one made me more confident.",
+          v: "Refereeing taught me football isn't just about the players. You need sharp focus and quick calls. Patience too and a cool head when things get heated. No two matches were the same and each one made me more confident.",
         },
         {
           t: 'p',
@@ -1363,7 +1372,7 @@ export const CONDUCTIVE_PROJECT = {
     ],
     [
       "II · The loom",
-      'Two needle bars, four heald frames',
+      'Two needle bars and four heald frames',
       "We used a hand loom we set up ourselves. Needle bars A and B carried a stainless steel and PET yarn and lifted with frames 1 and 3. After every cycle the yarn shifted four dents sideways. That drew a two lobe circuit right inside a 1/1 cotton plain weave.",
     ],
     [

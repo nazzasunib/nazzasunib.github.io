@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import Lenis from 'lenis';
 import {
   ACHIEVEMENTS,
+  ABOUT_HEADING,
+  ENGINEER_PARAGRAPHS,
   ABOUT_PARAGRAPHS,
   CONDUCTIVE_PROJECT as CP,
   DENIM_PROJECT as T,
@@ -13,6 +15,7 @@ import {
   PROFILE,
   SOCIALS,
 } from '../data/content';
+import { YT_CHANNEL, YT_VIDEOS } from '../data/youtube';
 import './site.css';
 
 /* =========================================================
@@ -580,10 +583,13 @@ function About() {
             <span className="eyebrow caps" data-reveal>
               My story
             </span>
+            <h3 className="about-h" data-reveal="2">
+              {ABOUT_HEADING}
+            </h3>
             <p className="lead" data-reveal="2">
               {ABOUT_PARAGRAPHS[0]}
             </p>
-            {ABOUT_PARAGRAPHS.slice(1, 3).map((p, i) => (
+            {ABOUT_PARAGRAPHS.slice(1).map((p, i) => (
               <p key={i} data-reveal="3">
                 {p}
               </p>
@@ -666,8 +672,8 @@ function Journey() {
 const CRAFT = [
   ['Textile Engineering', 'B.Sc. from BUFT and real time on the mill floor. Spinning, knitting, dyeing and garments.'],
   ['Business Development', 'I find leads, build partnerships and run campus outreach for NidusLab.'],
-  ['Web & AI', 'Four apps built and shipped. This site too and I made it by hand.'],
-  ['Leadership', 'Leadership roles in four clubs. Media, events and volunteering.'],
+  ['Web & AI', 'Four apps built and shipped. Plus this site, handmade by yours truly.'],
+  ['Leadership', 'Leadership roles in four clubs. Media and events and volunteering.'],
 ];
 function Craft() {
   return (
@@ -712,12 +718,13 @@ function Engineer() {
             Engineering with a <em>sense of business.</em>
           </h2>
           <p className="lead" data-reveal="3">
-            {PROFILE.intro}
+            {ENGINEER_PARAGRAPHS[0]}
           </p>
-          <p data-reveal="3">
-            A thesis on denim and a fabric that carries current. Four apps people use every day. And a business job that takes me
-            from university halls to partner meetings.
-          </p>
+          {ENGINEER_PARAGRAPHS.slice(1).map((p) => (
+            <p key={p} data-reveal="3">
+              {p}
+            </p>
+          ))}
           <a className="btn" href="#work" onClick={go('work')} data-reveal="4">
             View the work <span className="arr">→</span>
           </a>
@@ -815,13 +822,13 @@ function Thesis() {
     ['I · The question', 'What does the reed do to denim?', T.summary],
     [
       'II · The samples',
-      'Four fabrics, one variable',
+      'Four fabrics. One variable.',
       'Regular-2,2 and Regular-4,4. Then irregular (2,4) and skip (2,0,4,0). We wove all four on a bulk loom with indigo warp and white weft at 60 EPI and 3,800 ends.',
     ],
     [
       'III · The tests',
       'Strength, wear and weight',
-      'We tested tear and tensile strength, seam slippage, pilling, abrasion and GSM. All by ISO methods at the Square Denims Ltd. lab.',
+      'We tested tear and tensile strength first. Then seam slippage and pilling. Abrasion and GSM after that. All by ISO methods at the Square Denims Ltd. lab.',
     ],
     ['IV · The finding', 'The reed leaves its mark', T.conclusion],
   ];
@@ -1415,6 +1422,77 @@ function Ico({ name }) {
 }
 
 /* ---------- contact + footer ---------- */
+/* ---------- my channel: videos from YouTube, newest first ---------- */
+const YT_STEP = 9;
+function Channel() {
+  const [shown, setShown] = useState(YT_STEP);
+  const list = YT_VIDEOS.slice(0, shown);
+  const more = shown < YT_VIDEOS.length;
+  return (
+    <section className="sec" id="channel">
+      <div className="wrap">
+        <div className="yt-head">
+          <div>
+            <span className="eyebrow caps" data-reveal>
+              My channel · {YT_CHANNEL.name}
+            </span>
+            <h2 className="h-xl" data-reveal="2">
+              On <em>YouTube</em>
+            </h2>
+            <p className="yt-sub" data-reveal="3">
+              Flashmobs, ramp shows, football and trips. Tap any video and it opens on YouTube.
+            </p>
+          </div>
+          <a className="btn yt-btn" href={YT_CHANNEL.url} target="_blank" rel="noopener noreferrer" data-reveal="3">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6z" />
+            </svg>
+            {YT_CHANNEL.handle} <span className="arr">↗</span>
+          </a>
+        </div>
+        <div className="yt-grid">
+          {list.map((v, i) => (
+            <a
+              key={v.id}
+              className="yt-card"
+              href={`https://www.youtube.com/watch?v=${v.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-tilt
+              style={{ '--d': `${(i % YT_STEP) * 50}ms` }}
+            >
+              <span className="yt-thumb">
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" />
+                <span className="yt-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                {v.len && <span className="yt-len">{v.len}</span>}
+              </span>
+              <span className="yt-t">{v.title}</span>
+            </a>
+          ))}
+        </div>
+        <div className="yt-more">
+          {more ? (
+            <button className="btn" onClick={() => setShown((n) => n + YT_STEP)}>
+              Show more videos <span className="arr">↓</span>
+            </button>
+          ) : (
+            <a className="btn" href={YT_CHANNEL.url} target="_blank" rel="noopener noreferrer">
+              See the full channel <span className="arr">↗</span>
+            </a>
+          )}
+          <span className="yt-count caps">
+            {list.length} of {YT_VIDEOS.length} videos
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   /* every profile except the old portfolio links, plus the resume */
   const li = [
@@ -1528,6 +1606,7 @@ export default function Site() {
         <Project />
         <Apps />
         <Moments />
+        <Channel />
         <Contact />
       </main>
       <footer className="footer">
