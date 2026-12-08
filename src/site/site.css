@@ -147,14 +147,9 @@ body {
   margin: 0;
   color: var(--ink);
   background-color: var(--bg);
-  /* the pattern from the reference swatches: a fine diamond lattice
-     with a dot at every crossing */
-  background-image:
-    radial-gradient(var(--dot) 1.2px, transparent 1.6px),
-    linear-gradient(45deg, var(--line) 1px, transparent 1px),
-    linear-gradient(-45deg, var(--line) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 0%, var(--bg-3), transparent 60%);
-  background-size: 22px 22px, 22px 22px, 22px 22px, 100% 100vh;
+  /* a soft glow at the top, no dot pattern */
+  background-image: radial-gradient(ellipse at 50% 0%, var(--bg-3), transparent 60%);
+  background-size: 100% 100vh;
   background-attachment: fixed;
   font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
@@ -730,7 +725,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   --gold-2: #c69b58;
   color: var(--ink);
   background:
-    radial-gradient(rgba(170, 195, 255, 0.07) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
     #0b1736;
 }
 .feature-hero { min-height: 0; padding: 120px 0 64px; }
@@ -756,7 +750,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   --logo-bg: #ffffff;
 }
 .app-band .btn.solid { color: #0d0d18; }
-.app-band::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(rgba(255, 255, 255, 0.05) 1.2px, transparent 1.6px) 0 0 / 22px 22px; }
 
 /* ---------- social cards ---------- */
 .soc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 50px; text-align: left; }
@@ -819,7 +812,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   overflow-y: auto;
   overscroll-behavior: contain;
   background:
-    radial-gradient(var(--dot) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
     var(--bg-deep);
   padding: 90px 0 110px;
   animation: stIn 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -920,7 +912,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   --gold: #ffc768;
   --gold-2: #d99a3a;
   background:
-    radial-gradient(rgba(200, 215, 235, 0.07) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
     radial-gradient(ellipse at 85% 10%, rgba(255, 199, 104, 0.08), transparent 45%),
     #11161f;
 }
@@ -973,3 +964,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 /* ivory is light: keep the dark-over-photo pieces readable */
 [data-theme='ivory'] .nav.solid { background: color-mix(in srgb, var(--bg-3) 90%, transparent); }
 [data-theme='ivory'] ::selection { color: #fff; }
+
+/* no floating dust specks */
+.dust { display: none; }
