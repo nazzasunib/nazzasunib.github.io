@@ -382,9 +382,9 @@ function Home({ onOpen }) {
            forced fully open before the stage starts to leave, so the hero
            never slides up while the drapes are still moving */
         const raw = -rect.top / Math.max(1, rect.height - window.innerHeight);
-        const goal = still ? 1 : clamp(raw / 0.55);
+        const goal = still ? 1 : clamp(raw / 0.62);
         cur += (goal - cur) * 0.2;
-        if (raw >= 0.7) cur = 1;
+        if (raw >= 0.78) cur = 1;
         const o = ease(cur);
         l.current.style.transform = `translateX(${-o * 102}%) scaleX(${1 - o * 0.35})`;
         r.current.style.transform = `translateX(${o * 102}%) scaleX(${1 - o * 0.35})`;

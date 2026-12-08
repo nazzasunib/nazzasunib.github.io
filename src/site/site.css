@@ -179,6 +179,8 @@ body {
   font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 300;
   line-height: 1.65;
+  /* lining (normal-height) numbers everywhere, not Cormorant's old-style ones */
+  font-variant-numeric: lining-nums;
   overflow-x: hidden;
   transition: background-color 0.8s ease, color 0.6s ease;
 }
@@ -322,7 +324,9 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 }
 
 /* ---------- curtain + hero ---------- */
-.home { height: 175vh; }
+.home { height: 140vh; }
+/* the hero copy sits mid-screen, so let About start over the empty lower band */
+@media (min-width: 861px) { .home { margin-bottom: -14vh; } }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .curtain { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .drape {
@@ -809,7 +813,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 @media (max-width: 520px) { .soc-grid { grid-template-columns: 1fr; } }
 
 /* hero to About: keep the hand-off tight */
-#about.sec { padding-top: clamp(60px, 7vw, 90px); }
+#about.sec { padding-top: clamp(36px, 4.5vw, 60px); }
 .marquee { margin-top: 0; }
 @media (max-width: 760px) {
   .wcard.is-logo .wimg.logo { inset: 0 0 40% 0; }
