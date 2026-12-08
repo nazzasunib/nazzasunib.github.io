@@ -27,11 +27,12 @@
   --shadow: 0 40px 90px -40px rgba(20, 0, 10, 0.85);
   color-scheme: dark;
 }
+/* royal navy, matched to the Money Keeper band */
 [data-theme='navy'] {
-  --bg: #0c1c42;
-  --bg-2: #081533;
-  --bg-3: #132a5c;
-  --bg-deep: #050e24;
+  --bg: #122057;
+  --bg-2: #0c1842;
+  --bg-3: #1d2f72;
+  --bg-deep: #060d26;
   --panel: rgba(220, 230, 255, 0.045);
   --panel-br: rgba(236, 201, 143, 0.2);
   --ink: #eef1f8;
@@ -40,9 +41,9 @@
   --gold: #e9c98e;
   --gold-2: #c69b58;
   --rose: #7aa2ff;
-  --curtain-a: #0b1d4d;
-  --curtain-b: #2a4ea0;
-  --curtain-c: #040b22;
+  --curtain-a: #13235e;
+  --curtain-b: #2c45a6;
+  --curtain-c: #060d26;
   --dot: rgba(170, 195, 255, 0.07);
   --line: rgba(170, 195, 255, 0.045);
   --shadow: 0 40px 90px -40px rgba(0, 0, 10, 0.9);
@@ -967,3 +968,33 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 
 /* no floating dust specks */
 .dust { display: none; }
+
+/* ---------- work & leadership: tap a role to read the details ---------- */
+.jx { padding: 0; }
+.jx::before { top: 30px; }
+.jx-head { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 22px 44px 22px 34px; cursor: pointer; color: inherit; position: relative; }
+.jx-head:hover h4 { color: var(--gold); }
+.jx-head h4 { transition: color 0.3s; }
+.jx-head:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.jx-plus { position: absolute; right: 8px; top: 50%; width: 24px; height: 24px; margin-top: -12px; border: 1px solid var(--panel-br); border-radius: 50%; transition: transform 0.4s, border-color 0.3s; }
+.jx-plus::before, .jx-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1px; margin: -0.5px 0 0 -5px; background: var(--gold); transition: transform 0.4s; }
+.jx-plus::after { transform: rotate(90deg); }
+.jx.open .jx-plus { transform: rotate(180deg); border-color: var(--gold); }
+.jx.open .jx-plus::after { transform: rotate(0deg); }
+.jx-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.jx.open .jx-body { grid-template-rows: 1fr; }
+.jx-in { overflow: hidden; padding: 0 10px 0 34px; }
+.jx.open .jx-in { padding-bottom: 24px; }
+.jx-meta { display: block; font-size: 0.78rem; color: var(--gold-2); letter-spacing: 0.04em; margin-bottom: 10px; }
+.jx-in ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.jx-in li { position: relative; padding-left: 18px; font-size: 0.9rem; color: var(--ink-2); line-height: 1.6; }
+.jx-in li::before { content: '✦'; position: absolute; left: 0; top: 0.1em; font-size: 0.6rem; color: var(--gold); }
+.jx-ex { margin: 12px 0 0 !important; font-size: 0.85rem !important; color: var(--ink-3); }
+.jx-ex b { color: var(--ink-2); font-weight: 500; }
+
+/* contact: official + personal email in one card */
+.ccard.mails .mail { display: block; margin-top: 10px; }
+.ccard.mails .mail + .mail { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--panel-br); }
+.ccard.mails .mail i { display: block; font-style: normal; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+.ccard.mails .mail b { margin: 2px 0 0; font-size: 1.2rem; transition: color 0.3s; }
+.ccard.mails .mail:hover b { color: var(--gold); }

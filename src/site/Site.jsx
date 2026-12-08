@@ -51,7 +51,7 @@ const NAV_R = [
 /* ---------- theme ---------- */
 const THEMES = [
   ['plum', 'Wine', '#4e1131'],
-  ['navy', 'Navy', '#0c1c42'],
+  ['navy', 'Navy', '#122057'],
   ['cognac', 'Cognac', '#7a4824'],
   ['emerald', 'Emerald', '#0b3a2d'],
   ['ivory', 'Ivory', '#efe6d7'],
@@ -545,6 +545,7 @@ function About() {
 
 /* ---------- journey ---------- */
 function Journey() {
+  const [openJ, setOpenJ] = useState(-1);
   const edu = EDUCATION.map((e) => {
     const [place, when] = e.org.split(' · ');
     return { when: when || '', title: e.title, sub: place };
@@ -571,13 +572,34 @@ function Journey() {
           </div>
           <div className="jcol" data-reveal="2">
             <span className="caps">Work &amp; Leadership</span>
-            {EXPERIENCE.map((x) => (
-              <div className="jitem" key={x.title} data-tilt>
-                <span className="caps">{x.tag}</span>
-                <h4>{x.org}</h4>
-                <p>{x.title}</p>
-              </div>
-            ))}
+            {EXPERIENCE.map((x, i) => {
+              const isOpen = openJ === i;
+              return (
+                <div className={`jitem jx ${isOpen ? 'open' : ''}`} key={x.title}>
+                  <button className="jx-head" onClick={() => setOpenJ(isOpen ? -1 : i)} aria-expanded={isOpen} aria-controls={`jx-${i}`}>
+                    <span className="caps">{x.tag}</span>
+                    <h4>{x.org}</h4>
+                    <p>{x.title}</p>
+                    <span className="jx-plus" aria-hidden="true" />
+                  </button>
+                  <div className="jx-body" id={`jx-${i}`} role="region" aria-label={`${x.org} details`}>
+                    <div className="jx-in">
+                      {(x.when || x.place) && <span className="jx-meta">{[x.when, x.place].filter(Boolean).join(' · ')}</span>}
+                      <ul>
+                        {x.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
+                      {x.exposure && (
+                        <p className="jx-ex">
+                          <b>Exposure:</b> {x.exposure}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -1362,11 +1384,17 @@ function Contact() {
           For roles, partnerships or a project in textiles, business development or tech, get in touch with Nazzas.
         </p>
         <div className="ccards" data-reveal="4">
-          <a className="ccard" href={`mailto:${PROFILE.email}`} data-tilt>
+          <div className="ccard mails" data-tilt>
             <span className="caps">Email</span>
-            <b>{PROFILE.email}</b>
-            <span className="s">I read every message</span>
-          </a>
+            <a className="mail" href={`mailto:${PROFILE.workEmail}`}>
+              <i>Official</i>
+              <b>{PROFILE.workEmail}</b>
+            </a>
+            <a className="mail" href={`mailto:${PROFILE.email}`}>
+              <i>Personal</i>
+              <b>{PROFILE.email}</b>
+            </a>
+          </div>
           <a className="ccard" href={`https://wa.me/${PROFILE.whatsapp}`} target="_blank" rel="noopener noreferrer" data-tilt>
             <span className="caps">Phone / WhatsApp</span>
             <b>{PROFILE.phone}</b>
