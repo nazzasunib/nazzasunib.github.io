@@ -489,6 +489,12 @@ function Home({ onOpen }) {
                   <span className="caps">Working at</span>
                   <b>NidusLab</b>
                 </div>
+                <div>
+                  <span className="caps">Resume</span>
+                  <a className="hs-cv" href={PROFILE.resume} target="_blank" rel="noopener noreferrer">
+                    View CV <span className="arr">↗</span>
+                  </a>
+                </div>
               </div>
             </div>
             <div className="arch-wrap hero-pic" data-tilt ref={pic}>
