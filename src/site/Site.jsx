@@ -143,6 +143,7 @@ function SilkLines() {
     const draw = (t) => {
       raf = requestAnimationFrame(draw);
       if (t - last < 33) return; /* ~30 fps is plenty for slow silk */
+      if (document.documentElement.classList.contains('scrolling')) return;
       last = t;
       const s = still ? 0 : t / 1000;
       ctx.clearRect(0, 0, w, h);
@@ -266,7 +267,7 @@ function SceneBits({ scene }) {
           {links.map(([a, b], i) => (
             <g key={i}>
               <line className="lk" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />
-              <line className="pulse" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ animationDelay: `${-(i * 0.37) % 4}s` }} />
+              {i % 3 === 0 && <line className="pulse" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ animationDelay: `${-(i * 0.37) % 4}s` }} />}
             </g>
           ))}
           {pts.map(([x, y], i) => (
@@ -416,23 +417,33 @@ function Effects() {
     }));
     let raf = 0;
     const still = reduced();
-    const loop = (t) => {
-      ctx.clearRect(0, 0, w, h);
-      const gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#ecc98f';
-      ctx.fillStyle = gold;
-      dots.forEach((d) => {
-        if (!still) d.y -= d.s / 1000;
-        if (d.y < -0.02) d.y = 1.02;
-        ctx.globalAlpha = 0.25 + 0.35 * Math.sin(t / 1400 + d.p) ** 2;
-        ctx.beginPath();
-        ctx.arc(d.x * w + Math.sin(t / 3000 + d.p) * 8, d.y * h, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-      raf = requestAnimationFrame(loop);
+    /* the dust canvas is hidden now, so nothing is drawn every frame; the
+       progress bar and the "scrolling" flag update only on scroll */
+    void dots;
+    void still;
+    let max = 1;
+    const measure = () => {
+      max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     };
-    raf = requestAnimationFrame(loop);
+    measure();
+    window.addEventListener('resize', measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    let idle = 0;
+    const onScroll = () => {
+      if (bar.current) bar.current.style.transform = `scaleX(${window.scrollY / max})`;
+      document.documentElement.classList.add('scrolling');
+      clearTimeout(idle);
+      idle = setTimeout(() => document.documentElement.classList.remove('scrolling'), 160);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    raf = 0;
+    const cleanupScroll = () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      ro.disconnect();
+      clearTimeout(idle);
+    };
 
     let mx = -100;
     let my = -100;
@@ -454,6 +465,7 @@ function Effects() {
     window.addEventListener('pointermove', move, { passive: true });
     craf = requestAnimationFrame(follow);
     return () => {
+      cleanupScroll();
       cancelAnimationFrame(raf);
       cancelAnimationFrame(craf);
       window.removeEventListener('resize', size);
@@ -672,6 +684,7 @@ function Home({ onOpen }) {
     let start = null;
     let held = false;
     let wasOpen = false;
+    let prevT = -1;
     const still = reduced();
     const begin = () => {
       if (start !== null) return;
@@ -722,6 +735,11 @@ function Home({ onOpen }) {
         held = false;
         lenis?.start();
       }
+      if (t === prevT) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+      prevT = t;
       const o = ease(t);
       l.current.style.transform = `translateX(${-o * 102}%) scaleX(${1 - o * 0.35})`;
       r.current.style.transform = `translateX(${o * 102}%) scaleX(${1 - o * 0.35})`;
@@ -837,12 +855,18 @@ function About() {
   /* the photo is unveiled bottom-up and settles from a zoom as you scroll past */
   useEffect(() => {
     let raf = 0;
+    let prev = '';
+    const still = reduced();
     const loop = () => {
       const el = aboutPic.current;
       if (el) {
         const r = el.getBoundingClientRect();
         const p = clamp((window.innerHeight - r.top) / (window.innerHeight * 0.9));
-        el.style.setProperty('--p', reduced() ? 1 : ease(p).toFixed(3));
+        const v = still ? '1' : ease(p).toFixed(3);
+        if (v !== prev) {
+          prev = v;
+          el.style.setProperty('--p', v);
+        }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -1472,8 +1496,11 @@ function Moments() {
       const r = sec.current.getBoundingClientRect();
       if (r.bottom > 0 && r.top < window.innerHeight) {
         const goal = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
-        cur += (goal - cur) * 0.12;
-        track.current.style.transform = `translate3d(${-cur * dist}px,0,0)`;
+        const next = cur + (goal - cur) * 0.12;
+        if (Math.abs(next - cur) > 0.0002) {
+          cur = next;
+          track.current.style.transform = `translate3d(${-cur * dist}px,0,0)`;
+        }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -1865,7 +1892,7 @@ export default function Site() {
 
   useEffect(() => {
     if (reduced()) return undefined;
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.13, smoothWheel: true, wheelMultiplier: 1 });
     let raf = 0;
     const loop = (t) => {
       lenis.raf(t);
