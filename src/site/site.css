@@ -1,7 +1,7 @@
 /* =========================================================
    NAZZAS IBN SHAMS UNIB — portfolio
    Six colour themes, picked from the swatches in the nav:
-     plum (wine), navy, charcoal, royalplum, emerald, ivory, silver, taupe, onyx
+     plum (wine), navy, charcoal, royalplum, emerald, silver, taupe, onyx
    ========================================================= */
 
 :root,
@@ -92,29 +92,6 @@
   --line: rgba(170, 255, 215, 0.045);
   --shadow: 0 40px 90px -40px rgba(0, 12, 6, 0.9);
   color-scheme: dark;
-}
-[data-theme='ivory'] {
-  /* ivory grace: warm pearl, the only light theme */
-  --bg: #efe6d7;
-  --bg-2: #e5d8c3;
-  --bg-3: #faf5ec;
-  --bg-deep: #d6c5aa;
-  --panel: rgba(90, 60, 20, 0.04);
-  --panel-br: rgba(150, 110, 55, 0.28);
-  --ink: #2a2017;
-  --ink-2: rgba(42, 32, 23, 0.8);
-  --ink-3: rgba(42, 32, 23, 0.58);
-  --gold: #9a6d2c;
-  --gold-2: #b98a45;
-  --rose: #b0703a;
-  --curtain-a: #e8dcc6;
-  --curtain-b: #fbf6ec;
-  --curtain-c: #cdbb9c;
-  --dot: rgba(130, 95, 45, 0.1);
-  --line: rgba(130, 95, 45, 0.06);
-  --shadow: 0 40px 90px -40px rgba(90, 60, 25, 0.45);
-  --on-gold: #ffffff;
-  color-scheme: light;
 }
 [data-theme='silver'] {
   /* silver mist: cool light grey, slate accents */
@@ -1035,11 +1012,9 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .sw.on { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 0 2px var(--bg-2), 0 0 0 3.5px var(--gold); }
 .mm-sw { display: flex; gap: 14px; margin-top: 18px; }
 .mm-sw .sw { width: 30px; height: 30px; }
-/* ivory is light: keep the dark-over-photo pieces readable */
-[data-theme='ivory'] .nav.solid,
+/* light themes: keep the dark-over-photo pieces readable */
 [data-theme='taupe'] .nav.solid,
 [data-theme='silver'] .nav.solid { background: color-mix(in srgb, var(--bg-3) 90%, transparent); }
-[data-theme='ivory'] ::selection,
 [data-theme='silver'] ::selection,
 [data-theme='taupe'] ::selection { color: #fff; }
 
@@ -1135,7 +1110,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   --blob-b: color-mix(in srgb, var(--rose) 24%, transparent);
   --blob-c: color-mix(in srgb, var(--bg-3) 85%, white 8%);
 }
-[data-theme='ivory'],
 [data-theme='silver'],
 [data-theme='taupe'] {
   --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28) 60%, rgba(255, 255, 255, 0.4));
@@ -1226,3 +1200,78 @@ body::before {
   --glass-hi: rgba(255, 255, 255, 0.3);
   --glass-sh: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 26px 60px -30px rgba(0, 0, 0, 0.7);
 }
+
+/* =========================================================
+   GLASS v2: a lit, detailed backdrop + clearer frosted panels
+   ========================================================= */
+:root {
+  --ribbon-a: color-mix(in srgb, var(--gold) 80%, white 10%);
+  --ribbon-b: color-mix(in srgb, var(--rose) 85%, white 10%);
+  --ribbon-c: rgba(255, 255, 255, 0.95);
+  --facet: rgba(255, 255, 255, 0.04);
+  --backdrop-o: 0.6;
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0.025) 62%, rgba(255, 255, 255, 0.1));
+  --glass-br: rgba(255, 255, 255, 0.22);
+  --glass-hi: rgba(255, 255, 255, 0.4);
+  --glass-sh: inset 1px 1px 0 var(--glass-hi), inset -1px -1px 0 rgba(255, 255, 255, 0.06), 0 30px 70px -30px rgba(0, 0, 0, 0.75);
+  --glass-blur: blur(22px) saturate(170%) brightness(1.06);
+}
+[data-theme='plum'] { --ribbon-a: #ff6f9e; --ribbon-b: #f0c98f; }
+[data-theme='navy'] { --ribbon-a: #4f86ff; --ribbon-b: #e9c98e; --ribbon-c: #bfe0ff; }
+[data-theme='charcoal'] { --ribbon-a: #b89cff; --ribbon-b: #6fd3ff; }
+[data-theme='royalplum'] { --ribbon-a: #d78bff; --ribbon-b: #f0c98f; }
+[data-theme='emerald'] { --ribbon-a: #3fe0a8; --ribbon-b: #f0cf86; }
+[data-theme='onyx'] { --ribbon-a: #e6bf68; --ribbon-b: #9a9a9a; --facet: rgba(255, 255, 255, 0.06); --backdrop-o: 0.7; }
+[data-theme='silver'] { --ribbon-a: #ffffff; --ribbon-b: #7e98bd; --ribbon-c: #ffffff; --facet: rgba(255, 255, 255, 0.35); --backdrop-o: 0.95; }
+[data-theme='taupe'] { --ribbon-a: #fff4e2; --ribbon-b: #9a7544; --ribbon-c: #ffffff; --facet: rgba(255, 255, 255, 0.3); --backdrop-o: 0.95; }
+[data-theme='silver'],
+[data-theme='taupe'] {
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0.14) 62%, rgba(255, 255, 255, 0.38));
+  --glass-br: rgba(255, 255, 255, 0.85);
+  --glass-hi: rgba(255, 255, 255, 1);
+  --glass-sh: inset 1px 1px 0 var(--glass-hi), inset -1px -1px 0 rgba(255, 255, 255, 0.3), 0 28px 60px -30px rgba(50, 40, 30, 0.45);
+}
+
+/* the lit backdrop */
+.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--backdrop-o); overflow: hidden; }
+.backdrop svg { position: absolute; inset: -6%; width: 112%; height: 112%; animation: ribbonDrift 34s ease-in-out infinite alternate; }
+.backdrop .rb { fill: none; stroke-linecap: round; filter: blur(6px); }
+.backdrop .rb-1 { stroke-width: 150; opacity: 0.55; }
+.backdrop .rb-2 { stroke-width: 110; opacity: 0.45; }
+.backdrop .rb-3 { stroke-width: 70; opacity: 0.35; }
+.backdrop .rb-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 260 1400; animation: ribbonRun 9s linear infinite; }
+.backdrop .rb-line.l2 { stroke-width: 2; animation-duration: 12s; animation-delay: -4s; }
+.backdrop .rb-line.l3 { stroke-width: 2.5; animation-duration: 15s; animation-delay: -8s; }
+.backdrop .rb-facets path { fill: var(--facet); stroke: color-mix(in srgb, var(--ribbon-c) 18%, transparent); stroke-width: 1; }
+@keyframes ribbonDrift { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 100% { transform: translate3d(-3%, 2%, 0) rotate(-2deg); } }
+@keyframes ribbonRun { from { stroke-dashoffset: 1660; } to { stroke-dashoffset: 0; } }
+/* inside the always-dark feature sections the ribbons sit in the section itself */
+.backdrop.local { position: absolute; z-index: 0; opacity: 0.55; }
+.thesis-fixed { position: relative; isolation: isolate; --ribbon-a: #5a8cff; --ribbon-b: #e9c98e; --ribbon-c: #cfe4ff; --facet: rgba(255, 255, 255, 0.04); }
+.steel-fixed { --ribbon-a: #ffc768; --ribbon-b: #8fb3d9; --ribbon-c: #ffffff; }
+.thesis-fixed > :not(.backdrop) { position: relative; z-index: 1; }
+.thesis-fixed .feature-hero { z-index: 1; }
+
+/* text that sits straight on the backdrop gets a faint lift */
+.h-xl, .h-lg, .lead, .eyebrow { text-shadow: 0 2px 18px color-mix(in srgb, var(--bg) 70%, transparent); }
+
+/* the panels: frost harder and catch the light on the top-left edge */
+.story, .chart, .finds, .ccard, .soc, .swatch, .jcol, .proj-photos figure, .yt-thumb, .sw-tray, .craft-grid .craft, .nav.solid, .btn {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.story, .chart, .finds, .ccard, .soc, .swatch, .jcol, .craft-grid .craft { position: relative; }
+.story::after, .chart::after, .finds::after, .ccard::after, .soc::after, .jcol::after, .craft-grid .craft::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%);
+  mix-blend-mode: screen;
+}
+[data-theme='silver'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft)::after,
+[data-theme='taupe'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft)::after { background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.55), transparent 55%); mix-blend-mode: normal; }
+.thesis-fixed :is(.story, .chart, .finds)::after { background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%); mix-blend-mode: screen; }
+
+@media (prefers-reduced-motion: reduce) { .backdrop svg, .backdrop .rb-line { animation: none; } }

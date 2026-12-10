@@ -64,7 +64,6 @@ const THEMES = [
   ['charcoal', 'Royal Charcoal Purple', '#29213a'],
   ['royalplum', 'Royal Plum', '#3d1a45'],
   ['emerald', 'Emerald', '#0b3a2d'],
-  ['ivory', 'Ivory', '#efe6d7'],
   ['silver', 'Silver Mist', '#dce2e2'],
   ['taupe', 'Champagne Taupe', '#cbb9a4'],
   ['onyx', 'Onyx', '#121110'],
@@ -104,6 +103,44 @@ function useReveal() {
 }
 
 /* ---------- gold dust, progress bar, cursor ring ---------- */
+/* ---------- ribbons: flowing light behind the glass, so the frost has something to blur ---------- */
+function Ribbons({ className = 'backdrop', k = 'g' }) {
+  return (
+    <div className={className} aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={`rbA-${k}`} x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" style={{ stopColor: 'var(--ribbon-a)', stopOpacity: 0 }} />
+            <stop offset="0.45" style={{ stopColor: 'var(--ribbon-a)', stopOpacity: 1 }} />
+            <stop offset="1" style={{ stopColor: 'var(--ribbon-a)', stopOpacity: 0 }} />
+          </linearGradient>
+          <linearGradient id={`rbB-${k}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style={{ stopColor: 'var(--ribbon-b)', stopOpacity: 0 }} />
+            <stop offset="0.55" style={{ stopColor: 'var(--ribbon-b)', stopOpacity: 1 }} />
+            <stop offset="1" style={{ stopColor: 'var(--ribbon-b)', stopOpacity: 0 }} />
+          </linearGradient>
+          <linearGradient id={`rbC-${k}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" style={{ stopColor: 'var(--ribbon-c)', stopOpacity: 0 }} />
+            <stop offset="0.5" style={{ stopColor: 'var(--ribbon-c)', stopOpacity: 1 }} />
+            <stop offset="1" style={{ stopColor: 'var(--ribbon-c)', stopOpacity: 0 }} />
+          </linearGradient>
+        </defs>
+        <g className="rb-facets">
+          <path d="M-40 640 L260 420 L520 610 L300 900 L-40 900 Z" />
+          <path d="M1120 -40 L1480 -40 L1480 260 L1260 330 Z" />
+          <path d="M900 900 L1120 640 L1480 760 L1480 900 Z" />
+        </g>
+        <path className="rb rb-1" d="M-120 820 C 260 560, 520 820, 860 520 S 1360 120, 1600 160" stroke={`url(#rbA-${k})`} />
+        <path className="rb rb-2" d="M-100 120 C 300 260, 520 40, 900 260 S 1300 620, 1580 520" stroke={`url(#rbB-${k})`} />
+        <path className="rb rb-3" d="M-80 520 C 320 380, 700 720, 1080 420 S 1420 260, 1560 300" stroke={`url(#rbA-${k})`} />
+        <path className="rb-line l1" d="M-80 780 C 300 520, 560 780, 900 480 S 1380 90, 1600 120" stroke={`url(#rbC-${k})`} />
+        <path className="rb-line l2" d="M-80 160 C 320 300, 540 80, 920 300 S 1320 660, 1600 560" stroke={`url(#rbC-${k})`} />
+        <path className="rb-line l3" d="M-80 560 C 320 420, 700 760, 1080 460 S 1420 300, 1600 340" stroke={`url(#rbC-${k})`} />
+      </svg>
+    </div>
+  );
+}
+
 function Effects() {
   const canvas = useRef(null);
   const bar = useRef(null);
@@ -840,6 +877,7 @@ function Thesis() {
   ];
   return (
     <section id="thesis" className="thesis-fixed">
+      <Ribbons className="backdrop local" k="th" />
       <div className="feature-hero">
         <span className="bgx denim" />
         <div className="wrap">
@@ -952,6 +990,7 @@ function Project() {
   const maxR = 3;
   return (
     <section id="project" className="thesis-fixed steel-fixed">
+      <Ribbons className="backdrop local" k="pj" />
       <div className="feature-hero">
         <span className="bgx steel-bg" style={{ backgroundImage: `url("${CP.cover}")` }} />
         <div className="wrap">
@@ -1600,6 +1639,7 @@ export default function Site() {
   return (
     <>
       <Effects />
+      <Ribbons />
       <Nav theme={theme} toggle={toggle} opened={opened} />
       <main>
         <Home onOpen={setOpened} />
