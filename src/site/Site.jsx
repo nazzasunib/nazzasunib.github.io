@@ -62,9 +62,11 @@ const THEMES = [
   ['plum', 'Wine', '#4e1131'],
   ['navy', 'Navy', '#122057'],
   ['charcoal', 'Royal Charcoal Purple', '#29213a'],
+  ['royalplum', 'Royal Plum', '#3d1a45'],
   ['emerald', 'Emerald', '#0b3a2d'],
   ['ivory', 'Ivory', '#efe6d7'],
   ['silver', 'Silver Mist', '#dce2e2'],
+  ['taupe', 'Champagne Taupe', '#cbb9a4'],
   ['onyx', 'Onyx', '#121110'],
 ];
 function useThemeState() {

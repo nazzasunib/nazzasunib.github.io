@@ -1,7 +1,7 @@
 /* =========================================================
    NAZZAS IBN SHAMS UNIB — portfolio
    Six colour themes, picked from the swatches in the nav:
-     plum (wine), navy, charcoal (purple), emerald, ivory (light), silver (light), onyx
+     plum (wine), navy, charcoal, royalplum, emerald, ivory, silver, taupe, onyx
    ========================================================= */
 
 :root,
@@ -136,6 +136,51 @@
   --dot: rgba(40, 60, 80, 0.1);
   --line: rgba(40, 60, 80, 0.06);
   --shadow: 0 40px 90px -40px rgba(30, 45, 60, 0.4);
+  --on-gold: #ffffff;
+  color-scheme: light;
+}
+[data-theme='royalplum'] {
+  /* royal plum: deep regal purple-plum */
+  --bg: #3d1a45;
+  --bg-2: #2e1235;
+  --bg-3: #5a2a66;
+  --bg-deep: #1f0a25;
+  --panel: rgba(240, 220, 255, 0.05);
+  --panel-br: rgba(233, 198, 139, 0.22);
+  --ink: #f6eefa;
+  --ink-2: rgba(246, 238, 250, 0.8);
+  --ink-3: rgba(246, 238, 250, 0.56);
+  --gold: #e9c68b;
+  --gold-2: #c39a57;
+  --rose: #c88bd8;
+  --curtain-a: #4a1d55;
+  --curtain-b: #7a3a8c;
+  --curtain-c: #1c0822;
+  --dot: rgba(230, 200, 255, 0.07);
+  --line: rgba(230, 200, 255, 0.045);
+  --shadow: 0 40px 90px -40px rgba(15, 0, 20, 0.9);
+  color-scheme: dark;
+}
+[data-theme='taupe'] {
+  /* champagne taupe: warm greige, the third light theme */
+  --bg: #cbb9a4;
+  --bg-2: #bfac95;
+  --bg-3: #ded1c0;
+  --bg-deep: #a99580;
+  --panel: rgba(60, 40, 20, 0.05);
+  --panel-br: rgba(90, 65, 35, 0.28);
+  --ink: #2a2017;
+  --ink-2: rgba(42, 32, 23, 0.8);
+  --ink-3: rgba(42, 32, 23, 0.6);
+  --gold: #6e4f24;
+  --gold-2: #8d6a3a;
+  --rose: #8d6a3a;
+  --curtain-a: #bba78f;
+  --curtain-b: #e2d6c5;
+  --curtain-c: #9c8670;
+  --dot: rgba(90, 65, 35, 0.1);
+  --line: rgba(90, 65, 35, 0.06);
+  --shadow: 0 40px 90px -40px rgba(70, 45, 20, 0.45);
   --on-gold: #ffffff;
   color-scheme: light;
 }
@@ -992,9 +1037,11 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .mm-sw .sw { width: 30px; height: 30px; }
 /* ivory is light: keep the dark-over-photo pieces readable */
 [data-theme='ivory'] .nav.solid,
+[data-theme='taupe'] .nav.solid,
 [data-theme='silver'] .nav.solid { background: color-mix(in srgb, var(--bg-3) 90%, transparent); }
 [data-theme='ivory'] ::selection,
-[data-theme='silver'] ::selection { color: #fff; }
+[data-theme='silver'] ::selection,
+[data-theme='taupe'] ::selection { color: #fff; }
 
 /* no floating dust specks */
 .dust { display: none; }
@@ -1073,3 +1120,109 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .hs-cv:hover { color: var(--ink); border-color: var(--ink); }
 .hs-cv:hover .arr { transform: translate(2px, -2px); }
 @media (max-width: 860px) { .hs-cv { font-size: 0.92rem; } }
+
+/* =========================================================
+   GLASS: frosted, translucent panels across the whole site
+   ========================================================= */
+:root {
+  --r: 20px;
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035) 55%, rgba(255, 255, 255, 0.07));
+  --glass-br: rgba(255, 255, 255, 0.16);
+  --glass-hi: rgba(255, 255, 255, 0.3);
+  --glass-sh: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 26px 60px -30px rgba(0, 0, 0, 0.7);
+  --glass-blur: blur(18px) saturate(150%);
+  --blob-a: color-mix(in srgb, var(--gold) 20%, transparent);
+  --blob-b: color-mix(in srgb, var(--rose) 24%, transparent);
+  --blob-c: color-mix(in srgb, var(--bg-3) 85%, white 8%);
+}
+[data-theme='ivory'],
+[data-theme='silver'],
+[data-theme='taupe'] {
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28) 60%, rgba(255, 255, 255, 0.4));
+  --glass-br: rgba(255, 255, 255, 0.75);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --glass-sh: inset 0 1px 0 var(--glass-hi), 0 24px 56px -30px rgba(60, 40, 20, 0.38);
+  --blob-a: color-mix(in srgb, var(--gold) 18%, transparent);
+  --blob-b: rgba(255, 255, 255, 0.55);
+}
+
+/* soft colour light drifting behind everything, so the glass has something to frost */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 14% 22%, var(--blob-a), transparent 70%),
+    radial-gradient(34% 30% at 86% 28%, var(--blob-b), transparent 70%),
+    radial-gradient(44% 38% at 58% 86%, var(--blob-c), transparent 72%);
+  filter: blur(30px);
+  animation: aurora 28s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(-3%, 2%, 0) scale(1.02); }
+}
+
+/* the panels */
+.story, .chart, .finds, .ccard, .soc, .swatch, .jcol, .proj-photos figure, .yt-thumb, .sw-tray,
+.craft-grid .craft, .nav.solid {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-br);
+  box-shadow: var(--glass-sh);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.story, .chart, .finds, .ccard, .soc, .swatch, .jcol, .proj-photos figure, .craft-grid .craft { border-radius: var(--r); overflow: hidden; }
+.yt-thumb { border-radius: 16px; }
+.nav.solid { border-width: 0 0 1px; }
+
+/* craft: four separate glass cards instead of one ruled strip */
+.craft-grid { border: 0; gap: 18px; }
+.craft-grid .craft { border-left: 1px solid var(--glass-br); }
+.craft:hover, .ccard:hover, .soc:hover, .story:hover { background: var(--glass-bg), var(--panel); border-color: var(--gold-2); }
+
+/* journey columns sit in glass panels */
+.jcol { padding: 28px 30px 10px; }
+.jitem:last-child { border-bottom: 0; }
+
+/* thesis / project stat grids keep their inner rules */
+.finds { margin-top: 22px; }
+
+/* photo cards: rounded glass edge with a light rim */
+.wcard, .mcard .ph { border-radius: var(--r); border-color: var(--glass-br); box-shadow: var(--glass-sh); }
+.wcard { isolation: isolate; }
+
+/* the gold glow breathes on top of the glass shadow */
+@keyframes breathe {
+  0%, 100% { box-shadow: var(--glass-sh); }
+  50% { box-shadow: var(--glass-sh), 0 0 34px -12px var(--gold-2); }
+}
+
+/* buttons: glass pills */
+.btn {
+  border-radius: 999px;
+  border-color: var(--glass-br);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-sh);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.btn:hover { border-color: var(--gold); }
+.btn.solid { background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%), var(--gold); border-color: var(--gold); }
+.btn.solid:hover { background: var(--glass-bg); }
+
+/* mobile menu: frosted sheet */
+.mmenu { background: color-mix(in srgb, var(--bg-deep) 70%, transparent); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); }
+
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+/* the thesis, project and app bands are always dark: keep dark glass there in every theme */
+.thesis-fixed,
+.app-band {
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035) 55%, rgba(255, 255, 255, 0.07));
+  --glass-br: rgba(255, 255, 255, 0.16);
+  --glass-hi: rgba(255, 255, 255, 0.3);
+  --glass-sh: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 26px 60px -30px rgba(0, 0, 0, 0.7);
+}
