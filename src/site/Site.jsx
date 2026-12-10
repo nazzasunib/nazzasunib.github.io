@@ -117,16 +117,123 @@ const many = (n, seed, f) => {
 };
 const LEAF = 'M12 2C6 6 3 12 4 20c4-1 10-4 13-9 2-3 2-6-5-9z';
 
+/* thin gold lines that flow like silk; drawn on a canvas, paused when the tab is hidden */
+function SilkLines() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv) return undefined;
+    const ctx = cv.getContext('2d');
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    let last = 0;
+    const still = reduced();
+    const size = () => {
+      const d = Math.min(1.5, window.devicePixelRatio || 1);
+      w = cv.clientWidth;
+      h = cv.clientHeight;
+      cv.width = w * d;
+      cv.height = h * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    size();
+    window.addEventListener('resize', size);
+    const LINES = 22;
+    const draw = (t) => {
+      raf = requestAnimationFrame(draw);
+      if (t - last < 33) return; /* ~30 fps is plenty for slow silk */
+      last = t;
+      const s = still ? 0 : t / 1000;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < LINES; i += 1) {
+        const k = i / (LINES - 1);
+        const base = h * (0.18 + k * 0.7);
+        const amp = h * (0.05 + 0.05 * Math.sin(k * 3 + s * 0.15));
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        const a = 0.05 + 0.13 * Math.sin(Math.PI * k);
+        g.addColorStop(0, 'rgba(236, 201, 143, 0)');
+        g.addColorStop(0.35, `rgba(236, 201, 143, ${a})`);
+        g.addColorStop(0.7, `rgba(255, 150, 190, ${a * 0.8})`);
+        g.addColorStop(1, 'rgba(236, 201, 143, 0)');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = -20; x <= w + 20; x += 18) {
+          const u = x / w;
+          const y =
+            base +
+            Math.sin(u * 4.2 + s * 0.35 + k * 2.4) * amp +
+            Math.sin(u * 9.0 - s * 0.22 + k * 5.1) * amp * 0.28 +
+            (u - 0.5) * h * 0.18 * Math.sin(s * 0.08 + k);
+          if (x === -20) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    };
+    raf = requestAnimationFrame(draw);
+    const vis = () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else raf = requestAnimationFrame(draw);
+    };
+    document.addEventListener('visibilitychange', vis);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', size);
+      document.removeEventListener('visibilitychange', vis);
+    };
+  }, []);
+  return <canvas className="silk" ref={ref} />;
+}
+
+/* a soft light that eases toward the cursor */
+function CursorGlow() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (reduced() || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    let tx = window.innerWidth * 0.7;
+    let ty = window.innerHeight * 0.3;
+    let x = tx;
+    let y = ty;
+    let raf = 0;
+    const move = (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    };
+    const loop = () => {
+      x += (tx - x) * 0.06;
+      y += (ty - y) * 0.06;
+      if (ref.current) ref.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      raf = requestAnimationFrame(loop);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', move);
+    };
+  }, []);
+  return <div className="cglow" ref={ref} />;
+}
+
 function SceneBits({ scene }) {
   switch (scene) {
-    case 'plum': /* velvet theatre: swaying folds, a roaming spotlight, rising gold dust */
+    case 'plum': /* signature wine: liquid silk mesh, fine gold flow lines, a light that follows the cursor */
       return (
         <>
-          <div className="velvet" />
-          <div className="spot" />
-          {many(26, 11, (r, i) => (
-            <i key={i} className="mote" style={{ left: `${r() * 100}%`, animationDelay: `${-r() * 14}s`, animationDuration: `${9 + r() * 9}s`, '--s': `${2 + r() * 4}px` }} />
-          ))}
+          <div className="mesh">
+            <i className="m1" />
+            <i className="m2" />
+            <i className="m3" />
+            <i className="m4" />
+            <i className="m5" />
+          </div>
+          <SilkLines />
+          <CursorGlow />
+          <div className="sheen" />
+          <div className="grain" />
+          <div className="vignette" />
         </>
       );
     case 'navy': /* deep sea: aurora bands, light caustics, rising bubbles */
