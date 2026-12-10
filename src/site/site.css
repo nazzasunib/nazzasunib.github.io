@@ -27,12 +27,12 @@
   --shadow: 0 40px 90px -40px rgba(20, 0, 10, 0.85);
   color-scheme: dark;
 }
-/* royal navy, matched to the Money Keeper band */
+/* deep navy */
 [data-theme='navy'] {
-  --bg: #122057;
-  --bg-2: #0c1842;
-  --bg-3: #1d2f72;
-  --bg-deep: #060d26;
+  --bg: #0a1433;
+  --bg-2: #060d24;
+  --bg-3: #13235a;
+  --bg-deep: #030817;
   --panel: rgba(220, 230, 255, 0.045);
   --panel-br: rgba(236, 201, 143, 0.2);
   --ink: #eef1f8;
@@ -41,9 +41,9 @@
   --gold: #e9c98e;
   --gold-2: #c69b58;
   --rose: #7aa2ff;
-  --curtain-a: #13235e;
-  --curtain-b: #2c45a6;
-  --curtain-c: #060d26;
+  --curtain-a: #0c1a4a;
+  --curtain-b: #1f3a8a;
+  --curtain-c: #030817;
   --dot: rgba(170, 195, 255, 0.07);
   --line: rgba(170, 195, 255, 0.045);
   --shadow: 0 40px 90px -40px rgba(0, 0, 10, 0.9);
@@ -1120,26 +1120,6 @@ main { position: relative; z-index: 2; overflow-x: clip; }
   --blob-b: rgba(255, 255, 255, 0.55);
 }
 
-/* soft colour light drifting behind everything, so the glass has something to frost */
-body::before {
-  content: '';
-  position: fixed;
-  inset: -15%;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(38% 32% at 14% 22%, var(--blob-a), transparent 70%),
-    radial-gradient(34% 30% at 86% 28%, var(--blob-b), transparent 70%),
-    radial-gradient(44% 38% at 58% 86%, var(--blob-c), transparent 72%);
-  filter: blur(30px);
-  animation: aurora 28s ease-in-out infinite alternate;
-}
-@keyframes aurora {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
-  100% { transform: translate3d(-3%, 2%, 0) scale(1.02); }
-}
-
 /* the panels */
 .story, .chart, .finds, .ccard, .soc, .swatch, .jcol, .proj-photos figure, .yt-thumb, .sw-tray,
 .craft-grid .craft, .nav.solid {
@@ -1191,7 +1171,6 @@ body::before {
 /* mobile menu: frosted sheet */
 .mmenu { background: color-mix(in srgb, var(--bg-deep) 70%, transparent); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); }
 
-@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 /* the thesis, project and app bands are always dark: keep dark glass there in every theme */
 .thesis-fixed,
 .app-band {
@@ -1233,23 +1212,12 @@ body::before {
 }
 
 /* the lit backdrop */
-.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--backdrop-o); overflow: hidden; }
-.backdrop svg { position: absolute; inset: -6%; width: 112%; height: 112%; animation: ribbonDrift 34s ease-in-out infinite alternate; }
-.backdrop .rb { fill: none; stroke-linecap: round; filter: blur(6px); }
-.backdrop .rb-1 { stroke-width: 150; opacity: 0.55; }
-.backdrop .rb-2 { stroke-width: 110; opacity: 0.45; }
-.backdrop .rb-3 { stroke-width: 70; opacity: 0.35; }
-.backdrop .rb-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 260 1400; animation: ribbonRun 9s linear infinite; }
-.backdrop .rb-line.l2 { stroke-width: 2; animation-duration: 12s; animation-delay: -4s; }
-.backdrop .rb-line.l3 { stroke-width: 2.5; animation-duration: 15s; animation-delay: -8s; }
-.backdrop .rb-facets path { fill: var(--facet); stroke: color-mix(in srgb, var(--ribbon-c) 18%, transparent); stroke-width: 1; }
 @keyframes ribbonDrift { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 100% { transform: translate3d(-3%, 2%, 0) rotate(-2deg); } }
 @keyframes ribbonRun { from { stroke-dashoffset: 1660; } to { stroke-dashoffset: 0; } }
 /* inside the always-dark feature sections the ribbons sit in the section itself */
-.backdrop.local { position: absolute; z-index: 0; opacity: 0.55; }
 .thesis-fixed { position: relative; isolation: isolate; --ribbon-a: #5a8cff; --ribbon-b: #e9c98e; --ribbon-c: #cfe4ff; --facet: rgba(255, 255, 255, 0.04); }
 .steel-fixed { --ribbon-a: #ffc768; --ribbon-b: #8fb3d9; --ribbon-c: #ffffff; }
-.thesis-fixed > :not(.backdrop) { position: relative; z-index: 1; }
+.thesis-fixed > :not(.scene) { position: relative; z-index: 1; }
 .thesis-fixed .feature-hero { z-index: 1; }
 
 /* text that sits straight on the backdrop gets a faint lift */
@@ -1274,7 +1242,6 @@ body::before {
 [data-theme='taupe'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft)::after { background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.55), transparent 55%); mix-blend-mode: normal; }
 .thesis-fixed :is(.story, .chart, .finds)::after { background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%); mix-blend-mode: screen; }
 
-@media (prefers-reduced-motion: reduce) { .backdrop svg, .backdrop .rb-line { animation: none; } }
 
 /* =========================================================
    THEME DESIGNS: each colour has its own look, not just its own palette
@@ -1284,25 +1251,13 @@ body::before {
 .btn { border-radius: var(--btn-r); }
 
 /* backdrop motifs: off by default, each theme turns on its own */
-.backdrop .rb-grid, .backdrop .rb-orbits, .backdrop .rb-bokeh, .backdrop .rb-leaves, .backdrop .rb-facets.more { display: none; }
-.backdrop .rb-orbits circle { fill: none; stroke: var(--ribbon-a); stroke-opacity: 0.35; stroke-width: 1.2; }
-.backdrop .rb-orbits circle:nth-child(2n) { stroke: var(--ribbon-b); stroke-dasharray: 4 10; }
-.backdrop .rb-orbits .dot { fill: var(--ribbon-c); stroke: none; }
-.backdrop .rb-orbits { transform-origin: 1120px 260px; animation: orbitSpin 80s linear infinite; }
 @keyframes orbitSpin { to { transform: rotate(360deg); } }
-.backdrop .rb-bokeh circle { fill: var(--ribbon-a); opacity: 0.32; filter: blur(18px); }
-.backdrop .rb-bokeh circle:nth-child(2n) { fill: var(--ribbon-b); opacity: 0.28; }
-.backdrop .rb-leaves path { fill: color-mix(in srgb, var(--ribbon-a) 30%, transparent); stroke: color-mix(in srgb, var(--ribbon-b) 50%, transparent); stroke-width: 1; }
-.backdrop .rb-leaves .vein { fill: none; stroke: var(--ribbon-b); stroke-opacity: 0.6; }
 
 /* ---------- 1. Wine: velvet theatre (silk ribbons + soft bokeh, soft round cards) ---------- */
-[data-theme='plum'] .backdrop .rb-bokeh { display: block; }
 [data-theme='plum'] { --r: 22px; }
 
 /* ---------- 2. Navy: deep-sea tech (light streaks, grid, chamfered cards, cyan edges) ---------- */
 [data-theme='navy'] { --r: 6px; --r-sm: 6px; --btn-r: 6px; }
-[data-theme='navy'] .backdrop .rb-grid { display: block; opacity: 0.55; }
-[data-theme='navy'] .backdrop .rb-line { stroke-width: 4; }
 [data-theme='navy'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft, .swatch) {
   clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
   border-color: rgba(120, 190, 255, 0.35);
@@ -1314,8 +1269,6 @@ body::before {
 
 /* ---------- 3. Charcoal purple: AI / neon (orbits, dot grid, gradient-edged cards) ---------- */
 [data-theme='charcoal'] { --r: 18px; }
-[data-theme='charcoal'] .backdrop .rb-orbits, [data-theme='charcoal'] .backdrop .rb-grid { display: block; }
-[data-theme='charcoal'] .backdrop .rb { opacity: 0.18; }
 [data-theme='charcoal'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft) {
   border: 1px solid transparent;
   background: var(--glass-bg) padding-box, linear-gradient(135deg, rgba(184, 156, 255, 0.9), rgba(111, 211, 255, 0.25) 45%, rgba(184, 156, 255, 0.15) 70%, rgba(111, 211, 255, 0.8)) border-box;
@@ -1326,24 +1279,17 @@ body::before {
 
 /* ---------- 4. Royal plum: regal (bokeh, ornate double-ring cards, star marks) ---------- */
 [data-theme='royalplum'] { --r: 30px; --r-sm: 22px; }
-[data-theme='royalplum'] .backdrop .rb-bokeh { display: block; }
-[data-theme='royalplum'] .backdrop .rb-bokeh circle { opacity: 0.4; }
 [data-theme='royalplum'] :is(.story, .chart, .ccard, .soc, .jcol, .craft-grid .craft) { box-shadow: var(--glass-sh), inset 0 0 0 6px rgba(255, 255, 255, 0.03), inset 0 0 0 7px rgba(233, 198, 139, 0.22); }
 [data-theme='royalplum'] .eyebrow::before { content: '✦  '; color: var(--gold); }
 [data-theme='royalplum'] .h-xl, [data-theme='royalplum'] .h-lg { letter-spacing: 0.01em; }
 
 /* ---------- 5. Emerald: botanical (leaf shapes, leaf-cut cards) ---------- */
 [data-theme='emerald'] { --r: 34px 6px 34px 6px; --r-sm: 22px 4px 22px 4px; --btn-r: 22px 4px 22px 4px; }
-[data-theme='emerald'] .backdrop .rb-leaves { display: block; }
-[data-theme='emerald'] .backdrop .rb { opacity: 0.3; }
 [data-theme='emerald'] .eyebrow::before { content: '❦  '; color: var(--gold); }
 [data-theme='emerald'] :is(.story, .chart, .ccard, .soc, .jcol, .craft-grid .craft):hover { border-color: #3fe0a8; box-shadow: var(--glass-sh), 0 0 38px -12px rgba(63, 224, 168, 0.6); }
 
 /* ---------- 6. Silver mist: frosted minimal (big soft orbs, extra-round white cards) ---------- */
 [data-theme='silver'] { --r: 28px; --r-sm: 20px; }
-[data-theme='silver'] .backdrop .rb-bokeh { display: block; }
-[data-theme='silver'] .backdrop .rb-bokeh circle { opacity: 0.55; filter: blur(30px); }
-[data-theme='silver'] .backdrop .rb, [data-theme='silver'] .backdrop .rb-facets { display: none; }
 [data-theme='silver'] .h-xl, [data-theme='silver'] .h-lg { font-weight: 300; }
 [data-theme='silver'] .eyebrow { letter-spacing: 0.32em; }
 
@@ -1358,8 +1304,6 @@ body::before {
 
 /* ---------- 8. Onyx: black & gold luxe (geometric facets, sharp gold-edged cards) ---------- */
 [data-theme='onyx'] { --r: 2px; --r-sm: 2px; --btn-r: 0; }
-[data-theme='onyx'] .backdrop .rb-facets.more { display: block; }
-[data-theme='onyx'] .backdrop .rb-facets path { fill: rgba(255, 255, 255, 0.05); stroke: rgba(230, 191, 104, 0.25); }
 [data-theme='onyx'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft, .swatch) { border-color: rgba(230, 191, 104, 0.45); }
 [data-theme='onyx'] .h-xl, [data-theme='onyx'] .h-lg { text-transform: uppercase; letter-spacing: 0.04em; font-size-adjust: none; }
 [data-theme='onyx'] .h-xl { font-size: clamp(2.4rem, 6vw, 5rem); }
@@ -1381,3 +1325,187 @@ body::before {
   font-size: 0.7rem; color: var(--gold); opacity: 0.8;
   background: none; animation: none;
 }
+
+/* =========================================================
+   SCENES: one animated backdrop per colour theme
+   ========================================================= */
+.scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scene.local { position: absolute; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene i { position: absolute; display: block; }
+
+/* ---------- Wine: velvet theatre ---------- */
+.scene-plum .velvet {
+  position: absolute; inset: -10% -20%;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0 3%, rgba(255, 90, 140, 0.13) 6%, rgba(0, 0, 0, 0.28) 9%, rgba(0, 0, 0, 0.36) 12%);
+  filter: blur(6px);
+  transform-origin: top center;
+  animation: velvetSway 9s ease-in-out infinite alternate;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.2));
+}
+@keyframes velvetSway { from { transform: skewX(-2deg) translateX(-1%); } to { transform: skewX(2deg) translateX(1%); } }
+.scene-plum .spot {
+  position: absolute; top: -20%; left: 20%; width: 60vw; height: 130vh;
+  background: radial-gradient(ellipse 30% 70% at 50% 0%, rgba(255, 225, 170, 0.28), transparent 70%);
+  filter: blur(10px);
+  animation: spotRoam 16s ease-in-out infinite alternate;
+}
+@keyframes spotRoam { from { transform: translateX(-25vw) rotate(8deg); } to { transform: translateX(25vw) rotate(-8deg); } }
+.scene-plum .mote { bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #ffd58f; box-shadow: 0 0 10px 2px rgba(255, 200, 120, 0.7); animation: moteRise linear infinite; }
+@keyframes moteRise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(30px, -55vh); } 90% { opacity: 0.8; } 100% { transform: translate(-20px, -110vh); opacity: 0; } }
+
+/* ---------- Deep Navy: deep sea ---------- */
+.scene-navy .aur { position: absolute; left: -20%; width: 140%; height: 40vh; filter: blur(50px); opacity: 0.55; border-radius: 50%; mix-blend-mode: screen; }
+.scene-navy .a1 { top: -8vh; background: linear-gradient(90deg, transparent, #1fa3ff 30%, #3a5bff 60%, transparent); animation: aurMove 14s ease-in-out infinite alternate; }
+.scene-navy .a2 { top: 12vh; background: linear-gradient(90deg, transparent, #13e0d0 40%, #1a7bff 70%, transparent); opacity: 0.35; animation: aurMove 19s ease-in-out infinite alternate-reverse; }
+.scene-navy .a3 { bottom: -12vh; background: linear-gradient(90deg, transparent, #2b4bff 35%, #00c2ff 65%, transparent); opacity: 0.3; animation: aurMove 23s ease-in-out infinite alternate; }
+@keyframes aurMove { from { transform: translateX(-12%) scaleY(0.8) rotate(-3deg); } to { transform: translateX(12%) scaleY(1.2) rotate(3deg); } }
+.scene-navy .caustic {
+  position: absolute; inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(120, 200, 255, 0.12) 0 6%, transparent 7%),
+    radial-gradient(circle at 70% 60%, rgba(120, 200, 255, 0.1) 0 8%, transparent 9%),
+    radial-gradient(circle at 40% 80%, rgba(120, 200, 255, 0.08) 0 5%, transparent 6%);
+  background-size: 380px 380px, 520px 520px, 300px 300px;
+  filter: blur(12px);
+  animation: causticDrift 26s linear infinite;
+}
+@keyframes causticDrift { to { background-position: 380px 380px, -520px 520px, 300px -300px; } }
+.scene-navy .bubble { bottom: -30px; width: var(--s); height: var(--s); border-radius: 50%; border: 1px solid rgba(170, 220, 255, 0.55); background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(120, 190, 255, 0.08) 45%, transparent 70%); animation: bubbleUp linear infinite; }
+@keyframes bubbleUp { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 25% { transform: translate(14px, -28vh); } 50% { transform: translate(-12px, -56vh); } 75% { transform: translate(12px, -84vh); } 100% { transform: translate(0, -115vh); opacity: 0; } }
+
+/* ---------- Charcoal purple: neural net ---------- */
+.scene-charcoal .lk { stroke: rgba(205, 184, 255, 0.18); stroke-width: 1; }
+.scene-charcoal .pulse { stroke: #6fd3ff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 14 400; animation: pulseRun 4s linear infinite; filter: drop-shadow(0 0 6px #6fd3ff); }
+@keyframes pulseRun { from { stroke-dashoffset: 414; } to { stroke-dashoffset: 0; } }
+.scene-charcoal .node { fill: #cdb8ff; filter: drop-shadow(0 0 8px #b89cff); animation: nodeBeat 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes nodeBeat { 50% { transform: scale(1.8); opacity: 0.6; } }
+.scene-charcoal .orbit circle { fill: none; stroke: rgba(205, 184, 255, 0.22); stroke-dasharray: 3 12; }
+.scene-charcoal .orbit { transform-origin: 1160px 200px; animation: orbitSpin 60s linear infinite; }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+/* ---------- Royal plum: crown rays and jewels ---------- */
+.scene-royalplum .rays {
+  position: absolute; left: 50%; top: -60vmax; width: 140vmax; height: 140vmax; margin-left: -70vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(240, 200, 255, 0.11) 0 5deg, transparent 5deg 15deg);
+  mask-image: radial-gradient(circle, #000 0 30%, transparent 62%);
+  animation: raysTurn 70s linear infinite;
+}
+@keyframes raysTurn { to { transform: rotate(360deg); } }
+.scene-royalplum .crown-glow { position: absolute; left: 50%; top: -25vh; width: 70vw; height: 55vh; margin-left: -35vw; background: radial-gradient(ellipse, rgba(233, 198, 139, 0.35), transparent 65%); filter: blur(20px); animation: glowBreathe 6s ease-in-out infinite; }
+@keyframes glowBreathe { 50% { opacity: 0.5; transform: scale(1.08); } }
+.scene-royalplum .jewel { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255, 230, 255, 0.6), rgba(215, 139, 255, 0.25) 40%, transparent 70%); filter: blur(6px); animation: jewelFloat 12s ease-in-out infinite; }
+.scene-royalplum .jewel:nth-child(3n) { background: radial-gradient(circle at 35% 35%, rgba(255, 240, 210, 0.6), rgba(233, 198, 139, 0.25) 40%, transparent 70%); }
+@keyframes jewelFloat { 50% { transform: translate(20px, -40px) scale(1.15); opacity: 0.6; } }
+
+/* ---------- Emerald: forest ---------- */
+.scene-emerald .shafts {
+  position: absolute; inset: -20% -10%;
+  background: repeating-linear-gradient(115deg, transparent 0 8%, rgba(190, 255, 210, 0.1) 10%, transparent 14% 22%);
+  filter: blur(14px);
+  animation: shaftShift 12s ease-in-out infinite alternate;
+}
+@keyframes shaftShift { from { transform: translateX(-4%); opacity: 0.6; } to { transform: translateX(4%); opacity: 1; } }
+.scene-emerald .fleaf { position: absolute; top: -60px; width: var(--s); height: var(--s); animation: leafFall linear infinite; }
+.scene-emerald .fleaf path { fill: rgba(80, 210, 150, 0.55); }
+.scene-emerald .fleaf:nth-child(3n) path { fill: rgba(230, 200, 120, 0.55); }
+.scene-emerald .fleaf .vein { fill: none; stroke: rgba(10, 60, 40, 0.6); stroke-width: 0.8; }
+@keyframes leafFall {
+  0% { transform: translate(0, 0) rotate(var(--rot)); opacity: 0; }
+  10% { opacity: 1; }
+  30% { transform: translate(60px, 32vh) rotate(calc(var(--rot) + 120deg)); }
+  60% { transform: translate(-40px, 64vh) rotate(calc(var(--rot) + 220deg)); }
+  100% { transform: translate(50px, 112vh) rotate(calc(var(--rot) + 360deg)); opacity: 0.2; }
+}
+
+/* ---------- Silver mist: liquid blobs ---------- */
+.scene-silver .blob { position: absolute; width: 46vmax; height: 46vmax; filter: blur(50px); opacity: 0.75; animation: blobMorph 18s ease-in-out infinite alternate; }
+.scene-silver .b1 { left: -12vmax; top: -10vmax; background: #b9cde6; }
+.scene-silver .b2 { right: -14vmax; top: 10vh; background: #ffffff; animation-duration: 22s; }
+.scene-silver .b3 { left: 30vw; bottom: -20vmax; background: #c8d6e8; animation-duration: 26s; }
+.scene-silver .b4 { right: 20vw; top: 40vh; width: 26vmax; height: 26vmax; background: #e8d9f0; animation-duration: 15s; }
+@keyframes blobMorph {
+  0% { border-radius: 42% 58% 62% 38% / 45% 40% 60% 55%; transform: translate(0, 0) rotate(0deg); }
+  50% { border-radius: 60% 40% 35% 65% / 55% 62% 38% 45%; transform: translate(6vw, 4vh) rotate(40deg); }
+  100% { border-radius: 38% 62% 50% 50% / 40% 50% 50% 60%; transform: translate(-4vw, -3vh) rotate(-20deg); }
+}
+.scene-silver .mist { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 40%, rgba(255, 255, 255, 0.25)); animation: glowBreathe 10s ease-in-out infinite; }
+
+/* ---------- Champagne taupe: soft-focus room behind dashboard glass ---------- */
+.scene-taupe .room {
+  position: absolute; inset: -10%;
+  background:
+    linear-gradient(90deg, #6b4a2e 0 9%, #a98663 9% 13%, #e9dcc8 13% 34%, #8a6440 34% 37%, #f4ead9 37% 58%, #7a5536 58% 61%, #d9c4a6 61% 80%, #5e3f26 80% 84%, #b89a77 84%),
+    #cbb9a4;
+  filter: blur(46px) saturate(1.1);
+  opacity: 0.8;
+  animation: roomPan 30s ease-in-out infinite alternate;
+}
+@keyframes roomPan { from { transform: translateX(-3%) scale(1.05); } to { transform: translateX(3%) scale(1.1); } }
+.scene-taupe .beam { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 248, 235, 0.55), transparent 35%, transparent 70%, rgba(60, 40, 20, 0.25)); }
+.scene-taupe .lamp { position: absolute; width: 30vmax; height: 30vmax; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 150, 0.7), transparent 65%); filter: blur(20px); animation: lampFlicker 7s ease-in-out infinite; }
+.scene-taupe .l1 { left: 8%; top: 8%; }
+.scene-taupe .l2 { right: 4%; bottom: 6%; width: 22vmax; height: 22vmax; animation-delay: -3s; }
+@keyframes lampFlicker { 50% { opacity: 0.65; transform: scale(1.06); } }
+.scene-taupe .sweep { position: absolute; inset: -50%; background: linear-gradient(115deg, transparent 45%, rgba(255, 255, 255, 0.35) 50%, transparent 55%); animation: sweepPass 11s ease-in-out infinite; }
+@keyframes sweepPass { 0%, 60% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+
+/* ---------- Onyx: black marble and gold geometry ---------- */
+.scene-onyx .veins path { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 2; filter: blur(1px); }
+.scene-onyx .veins path:nth-child(2) { stroke: rgba(230, 191, 104, 0.12); }
+.scene-onyx .geo polygon, .scene-onyx .geo rect { fill: none; stroke: #e6bf68; stroke-width: 1.4; stroke-opacity: 0.55; filter: drop-shadow(0 0 6px rgba(230, 191, 104, 0.5)); }
+.scene-onyx .geo polygon:nth-child(2) { stroke-opacity: 0.28; }
+.scene-onyx .geo { transform-box: fill-box; transform-origin: center; }
+.scene-onyx .g1 { animation: geoSpin 40s linear infinite; }
+.scene-onyx .g2 { animation: geoSpin 55s linear infinite reverse; }
+.scene-onyx .g3 { animation: geoSpin 25s linear infinite; }
+@keyframes geoSpin { to { transform: rotate(360deg); } }
+.scene-onyx .gold-sweep { stroke: rgba(255, 215, 130, 0.55); stroke-width: 120; filter: blur(40px); animation: goldSweep 9s ease-in-out infinite; }
+@keyframes goldSweep { 0%, 50% { transform: translate(-900px, 0); opacity: 0; } 60% { opacity: 1; } 100% { transform: translate(1500px, 0); opacity: 0; } }
+
+/* ---------- Thesis (always dark): woven denim ---------- */
+.scene-weave .warp { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(90, 140, 255, 0.12) 0 2px, transparent 2px 9px); opacity: 0.8; }
+.scene-weave .twill { position: absolute; inset: -20%; background: repeating-linear-gradient(60deg, rgba(255, 255, 255, 0.05) 0 3px, transparent 3px 14px); animation: twillSlide 20s linear infinite; }
+@keyframes twillSlide { to { background-position: 280px 0; } }
+.scene-weave .shuttle { position: absolute; top: 0; bottom: 0; width: 30vw; background: linear-gradient(90deg, transparent, rgba(233, 201, 142, 0.18), transparent); filter: blur(10px); animation: shuttleRun 7s ease-in-out infinite; }
+@keyframes shuttleRun { 0% { left: -30vw; } 100% { left: 110vw; } }
+
+/* ---------- Woven circuits (always dark): traces and current ---------- */
+.scene-circuit .trace { fill: none; stroke: rgba(143, 179, 217, 0.2); stroke-width: 2; }
+.scene-circuit .current { fill: none; stroke: #ffc768; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 1400; animation: currentRun 5s linear infinite; filter: drop-shadow(0 0 8px #ffc768); }
+@keyframes currentRun { from { stroke-dashoffset: 1460; } to { stroke-dashoffset: 0; } }
+.scene-circuit .led { fill: #ffd27a; filter: drop-shadow(0 0 10px #ffc768); animation: ledBlink 2.4s ease-in-out infinite; }
+@keyframes ledBlink { 50% { opacity: 0.25; } }
+
+.thesis-fixed { position: relative; isolation: isolate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene { animation: none !important; }
+}
+
+/* sharper differences between the themes' cards */
+/* Wine: velvet cards with a gold top seam */
+[data-theme='plum'] { --r: 14px; --r-sm: 12px; --btn-r: 12px; }
+[data-theme='plum'] :is(.story, .chart, .ccard, .soc, .jcol, .craft-grid .craft) { border-top: 2px solid color-mix(in srgb, var(--gold) 70%, transparent); }
+
+/* Champagne taupe: dashboard glass like a frosted app over a soft-focus room */
+[data-theme='taupe'] { --r: 22px; --r-sm: 18px; --btn-r: 14px; }
+[data-theme='taupe'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft, .swatch, .proj-photos figure) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 34px -12px rgba(60, 40, 20, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
+}
+[data-theme='taupe'] .eyebrow { border-bottom: 0; padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.55); box-shadow: 0 4px 14px -6px rgba(60, 40, 20, 0.3); }
+[data-theme='taupe'] .h-xl em, [data-theme='taupe'] .h-lg em { text-decoration: none; }
+[data-theme='taupe'] .btn { background: rgba(255, 255, 255, 0.55); border-color: rgba(255, 255, 255, 0.7); }
+[data-theme='taupe'] .btn.solid { background: #2a2017; color: #fff; border-color: #2a2017; }
+
+/* Silver mist: borderless, airy, glowing from inside */
+[data-theme='silver'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft, .swatch) {
+  border: 0;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.25));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), inset 0 0 40px rgba(255, 255, 255, 0.55), 0 30px 60px -34px rgba(40, 60, 90, 0.35);
+}
+[data-theme='silver'] .btn { border-color: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 10px 24px -12px rgba(40, 60, 90, 0.4); }

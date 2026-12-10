@@ -60,7 +60,7 @@ const NAV_R = [
 /* ---------- theme ---------- */
 const THEMES = [
   ['plum', 'Wine', '#4e1131'],
-  ['navy', 'Navy', '#122057'],
+  ['navy', 'Deep Navy', '#0a1433'],
   ['charcoal', 'Royal Charcoal Purple', '#29213a'],
   ['royalplum', 'Royal Plum', '#3d1a45'],
   ['emerald', 'Emerald', '#0b3a2d'],
@@ -103,77 +103,178 @@ function useReveal() {
 }
 
 /* ---------- gold dust, progress bar, cursor ring ---------- */
-/* ---------- ribbons: flowing light behind the glass, so the frost has something to blur ---------- */
-function Ribbons({ className = 'backdrop', k = 'g' }) {
+/* ---------- scenes: every colour theme gets its own animated backdrop ---------- */
+const rnd = (seed) => {
+  let x = seed;
+  return () => {
+    x = (x * 9301 + 49297) % 233280;
+    return x / 233280;
+  };
+};
+const many = (n, seed, f) => {
+  const r = rnd(seed);
+  return Array.from({ length: n }, (_, i) => f(r, i));
+};
+const LEAF = 'M12 2C6 6 3 12 4 20c4-1 10-4 13-9 2-3 2-6-5-9z';
+
+function SceneBits({ scene }) {
+  switch (scene) {
+    case 'plum': /* velvet theatre: swaying folds, a roaming spotlight, rising gold dust */
+      return (
+        <>
+          <div className="velvet" />
+          <div className="spot" />
+          {many(26, 11, (r, i) => (
+            <i key={i} className="mote" style={{ left: `${r() * 100}%`, animationDelay: `${-r() * 14}s`, animationDuration: `${9 + r() * 9}s`, '--s': `${2 + r() * 4}px` }} />
+          ))}
+        </>
+      );
+    case 'navy': /* deep sea: aurora bands, light caustics, rising bubbles */
+      return (
+        <>
+          <div className="aur a1" />
+          <div className="aur a2" />
+          <div className="aur a3" />
+          <div className="caustic" />
+          {many(22, 7, (r, i) => (
+            <i key={i} className="bubble" style={{ left: `${r() * 100}%`, animationDelay: `${-r() * 16}s`, animationDuration: `${10 + r() * 12}s`, '--s': `${6 + r() * 18}px` }} />
+          ))}
+        </>
+      );
+    case 'charcoal': { /* neural net: nodes, links and pulses running along them */
+      const pts = many(16, 23, (r) => [80 + r() * 1280, 60 + r() * 780]);
+      const links = [];
+      pts.forEach((a, i) =>
+        pts.forEach((b, j) => {
+          if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 330) links.push([a, b]);
+        })
+      );
+      return (
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g className="orbit">
+            <circle cx="1160" cy="200" r="160" />
+            <circle cx="1160" cy="200" r="260" />
+            <circle cx="1160" cy="200" r="360" />
+          </g>
+          {links.map(([a, b], i) => (
+            <g key={i}>
+              <line className="lk" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />
+              <line className="pulse" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ animationDelay: `${-(i * 0.37) % 4}s` }} />
+            </g>
+          ))}
+          {pts.map(([x, y], i) => (
+            <circle key={i} className="node" cx={x} cy={y} r={3 + (i % 3)} style={{ animationDelay: `${-i * 0.4}s` }} />
+          ))}
+        </svg>
+      );
+    }
+    case 'royalplum': /* royal: turning crown rays and floating jewels of light */
+      return (
+        <>
+          <div className="rays" />
+          <div className="crown-glow" />
+          {many(12, 5, (r, i) => (
+            <i key={i} className="jewel" style={{ left: `${r() * 100}%`, top: `${r() * 100}%`, animationDelay: `${-r() * 12}s`, '--s': `${40 + r() * 140}px` }} />
+          ))}
+        </>
+      );
+    case 'emerald': /* forest: light shafts and falling leaves */
+      return (
+        <>
+          <div className="shafts" />
+          {many(16, 3, (r, i) => (
+            <svg
+              key={i}
+              className="fleaf"
+              viewBox="0 0 24 24"
+              style={{ left: `${r() * 100}%`, animationDelay: `${-r() * 18}s`, animationDuration: `${12 + r() * 12}s`, '--s': `${18 + r() * 34}px`, '--rot': `${r() * 360}deg` }}
+            >
+              <path d={LEAF} />
+              <path className="vein" d="M5 19C9 14 12 10 15 5" />
+            </svg>
+          ))}
+        </>
+      );
+    case 'silver': /* frosted mist: liquid blobs that morph and drift */
+      return (
+        <>
+          <div className="blob b1" />
+          <div className="blob b2" />
+          <div className="blob b3" />
+          <div className="blob b4" />
+          <div className="mist" />
+        </>
+      );
+    case 'taupe': /* soft-focus room behind dashboard glass */
+      return (
+        <>
+          <div className="room" />
+          <div className="beam" />
+          <div className="lamp l1" />
+          <div className="lamp l2" />
+          <div className="sweep" />
+        </>
+      );
+    case 'onyx': /* black marble and turning gold geometry */
+      return (
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g className="veins">
+            <path d="M-20 200 C 200 260, 380 140, 620 230 S 980 380, 1460 300" />
+            <path d="M-20 640 C 260 560, 420 720, 760 640 S 1160 520, 1460 600" />
+            <path d="M300 -20 C 340 200, 260 420, 380 620 S 420 860, 360 920" />
+          </g>
+          <g className="geo g1">
+            <polygon points="1140,90 1300,370 980,370" />
+            <polygon points="1140,150 1250,340 1030,340" />
+          </g>
+          <g className="geo g2">
+            <polygon points="240,560 380,640 380,800 240,880 100,800 100,640" />
+            <polygon points="240,610 336,665 336,775 240,830 144,775 144,665" />
+          </g>
+          <g className="geo g3">
+            <rect x="660" y="60" width="120" height="120" />
+          </g>
+          <line className="gold-sweep" x1="-200" y1="900" x2="900" y2="-200" />
+        </svg>
+      );
+    case 'weave': /* thesis: warp and weft with a light running through the twill */
+      return (
+        <>
+          <div className="warp" />
+          <div className="twill" />
+          <div className="shuttle" />
+        </>
+      );
+    case 'circuit': { /* woven circuits: traces and current pulses */
+      const paths = [
+        'M0 160 H320 V300 H620 V180 H980',
+        'M1440 260 H1180 V420 H860 V560 H520',
+        'M0 640 H260 V520 H560 V700 H900 V620 H1440',
+        'M200 0 V120 H420 V420',
+        'M1100 900 V760 H1300 V560',
+      ];
+      return (
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          {paths.map((d, i) => (
+            <g key={i}>
+              <path className="trace" d={d} />
+              <path className="current" d={d} style={{ animationDelay: `${-i * 1.3}s` }} />
+            </g>
+          ))}
+          {[[320, 160], [620, 300], [980, 180], [1180, 420], [860, 560], [260, 640], [560, 520], [900, 700], [420, 420], [1300, 560]].map(([x, y], i) => (
+            <circle key={i} className="led" cx={x} cy={y} r="6" style={{ animationDelay: `${-i * 0.5}s` }} />
+          ))}
+        </svg>
+      );
+    }
+    default:
+      return null;
+  }
+}
+function Scene({ scene, local = false }) {
   return (
-    <div className={className} aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id={`rbA-${k}`} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" style={{ stopColor: 'var(--ribbon-a)', stopOpacity: 0 }} />
-            <stop offset="0.45" style={{ stopColor: 'var(--ribbon-a)', stopOpacity: 1 }} />
-            <stop offset="1" style={{ stopColor: 'var(--ribbon-a)', stopOpacity: 0 }} />
-          </linearGradient>
-          <linearGradient id={`rbB-${k}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" style={{ stopColor: 'var(--ribbon-b)', stopOpacity: 0 }} />
-            <stop offset="0.55" style={{ stopColor: 'var(--ribbon-b)', stopOpacity: 1 }} />
-            <stop offset="1" style={{ stopColor: 'var(--ribbon-b)', stopOpacity: 0 }} />
-          </linearGradient>
-          <linearGradient id={`rbC-${k}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" style={{ stopColor: 'var(--ribbon-c)', stopOpacity: 0 }} />
-            <stop offset="0.5" style={{ stopColor: 'var(--ribbon-c)', stopOpacity: 1 }} />
-            <stop offset="1" style={{ stopColor: 'var(--ribbon-c)', stopOpacity: 0 }} />
-          </linearGradient>
-        </defs>
-        <pattern id={`rbGrid-${k}`} width="44" height="44" patternUnits="userSpaceOnUse">
-          <path d="M44 0H0V44" fill="none" stroke="var(--ribbon-c)" strokeOpacity="0.12" strokeWidth="1" />
-          <circle cx="0" cy="0" r="1.6" fill="var(--ribbon-c)" fillOpacity="0.35" />
-        </pattern>
-        <rect className="rb-grid" x="0" y="0" width="1440" height="900" fill={`url(#rbGrid-${k})`} />
-        <g className="rb-orbits">
-          <circle cx="1120" cy="260" r="140" />
-          <circle cx="1120" cy="260" r="230" />
-          <circle cx="1120" cy="260" r="330" />
-          <circle cx="1120" cy="260" r="440" />
-          <circle className="dot" cx="1350" cy="260" r="7" />
-          <circle className="dot" cx="1120" cy="700" r="5" />
-          <circle cx="220" cy="720" r="120" />
-          <circle cx="220" cy="720" r="200" />
-        </g>
-        <g className="rb-bokeh">
-          <circle cx="180" cy="180" r="120" />
-          <circle cx="1260" cy="160" r="170" />
-          <circle cx="980" cy="720" r="210" />
-          <circle cx="420" cy="620" r="90" />
-          <circle cx="760" cy="120" r="60" />
-          <circle cx="1380" cy="620" r="80" />
-        </g>
-        <g className="rb-leaves">
-          <path d="M-40 900 C 120 640, 340 560, 520 600 C 360 700, 200 800, -40 900 Z" />
-          <path d="M1480 -20 C 1300 160, 1120 220, 940 200 C 1100 120, 1260 40, 1480 -20 Z" />
-          <path d="M1480 900 C 1320 760, 1180 720, 1000 760 C 1160 820, 1300 880, 1480 900 Z" />
-          <path d="M-40 80 C 120 160, 220 280, 240 420 C 140 320, 60 220, -40 80 Z" />
-          <path className="vein" d="M-20 890 C 160 720, 340 640, 500 605" />
-          <path className="vein" d="M1460 0 C 1300 130, 1120 200, 960 200" />
-        </g>
-        <g className="rb-facets more">
-          <path d="M480 -40 L760 -40 L640 180 Z" />
-          <path d="M1240 420 L1480 360 L1480 620 L1320 600 Z" />
-          <path d="M60 280 L260 200 L320 380 L120 430 Z" />
-          <path d="M700 520 L880 460 L960 640 L760 700 Z" />
-        </g>
-        <g className="rb-facets">
-          <path d="M-40 640 L260 420 L520 610 L300 900 L-40 900 Z" />
-          <path d="M1120 -40 L1480 -40 L1480 260 L1260 330 Z" />
-          <path d="M900 900 L1120 640 L1480 760 L1480 900 Z" />
-        </g>
-        <path className="rb rb-1" d="M-120 820 C 260 560, 520 820, 860 520 S 1360 120, 1600 160" stroke={`url(#rbA-${k})`} />
-        <path className="rb rb-2" d="M-100 120 C 300 260, 520 40, 900 260 S 1300 620, 1580 520" stroke={`url(#rbB-${k})`} />
-        <path className="rb rb-3" d="M-80 520 C 320 380, 700 720, 1080 420 S 1420 260, 1560 300" stroke={`url(#rbA-${k})`} />
-        <path className="rb-line l1" d="M-80 780 C 300 520, 560 780, 900 480 S 1380 90, 1600 120" stroke={`url(#rbC-${k})`} />
-        <path className="rb-line l2" d="M-80 160 C 320 300, 540 80, 920 300 S 1320 660, 1600 560" stroke={`url(#rbC-${k})`} />
-        <path className="rb-line l3" d="M-80 560 C 320 420, 700 760, 1080 460 S 1420 300, 1600 340" stroke={`url(#rbC-${k})`} />
-      </svg>
+    <div className={`scene scene-${scene} ${local ? 'local' : ''}`} aria-hidden="true">
+      <SceneBits scene={scene} />
     </div>
   );
 }
@@ -914,7 +1015,7 @@ function Thesis() {
   ];
   return (
     <section id="thesis" className="thesis-fixed">
-      <Ribbons className="backdrop local" k="th" />
+      <Scene scene="weave" local />
       <div className="feature-hero">
         <span className="bgx denim" />
         <div className="wrap">
@@ -1027,7 +1128,7 @@ function Project() {
   const maxR = 3;
   return (
     <section id="project" className="thesis-fixed steel-fixed">
-      <Ribbons className="backdrop local" k="pj" />
+      <Scene scene="circuit" local />
       <div className="feature-hero">
         <span className="bgx steel-bg" style={{ backgroundImage: `url("${CP.cover}")` }} />
         <div className="wrap">
@@ -1676,7 +1777,7 @@ export default function Site() {
   return (
     <>
       <Effects />
-      <Ribbons />
+      <Scene scene={theme} />
       <Nav theme={theme} toggle={toggle} opened={opened} />
       <main>
         <Home onOpen={setOpened} />
