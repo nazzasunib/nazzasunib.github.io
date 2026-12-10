@@ -125,6 +125,43 @@ function Ribbons({ className = 'backdrop', k = 'g' }) {
             <stop offset="1" style={{ stopColor: 'var(--ribbon-c)', stopOpacity: 0 }} />
           </linearGradient>
         </defs>
+        <pattern id={`rbGrid-${k}`} width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M44 0H0V44" fill="none" stroke="var(--ribbon-c)" strokeOpacity="0.12" strokeWidth="1" />
+          <circle cx="0" cy="0" r="1.6" fill="var(--ribbon-c)" fillOpacity="0.35" />
+        </pattern>
+        <rect className="rb-grid" x="0" y="0" width="1440" height="900" fill={`url(#rbGrid-${k})`} />
+        <g className="rb-orbits">
+          <circle cx="1120" cy="260" r="140" />
+          <circle cx="1120" cy="260" r="230" />
+          <circle cx="1120" cy="260" r="330" />
+          <circle cx="1120" cy="260" r="440" />
+          <circle className="dot" cx="1350" cy="260" r="7" />
+          <circle className="dot" cx="1120" cy="700" r="5" />
+          <circle cx="220" cy="720" r="120" />
+          <circle cx="220" cy="720" r="200" />
+        </g>
+        <g className="rb-bokeh">
+          <circle cx="180" cy="180" r="120" />
+          <circle cx="1260" cy="160" r="170" />
+          <circle cx="980" cy="720" r="210" />
+          <circle cx="420" cy="620" r="90" />
+          <circle cx="760" cy="120" r="60" />
+          <circle cx="1380" cy="620" r="80" />
+        </g>
+        <g className="rb-leaves">
+          <path d="M-40 900 C 120 640, 340 560, 520 600 C 360 700, 200 800, -40 900 Z" />
+          <path d="M1480 -20 C 1300 160, 1120 220, 940 200 C 1100 120, 1260 40, 1480 -20 Z" />
+          <path d="M1480 900 C 1320 760, 1180 720, 1000 760 C 1160 820, 1300 880, 1480 900 Z" />
+          <path d="M-40 80 C 120 160, 220 280, 240 420 C 140 320, 60 220, -40 80 Z" />
+          <path className="vein" d="M-20 890 C 160 720, 340 640, 500 605" />
+          <path className="vein" d="M1460 0 C 1300 130, 1120 200, 960 200" />
+        </g>
+        <g className="rb-facets more">
+          <path d="M480 -40 L760 -40 L640 180 Z" />
+          <path d="M1240 420 L1480 360 L1480 620 L1320 600 Z" />
+          <path d="M60 280 L260 200 L320 380 L120 430 Z" />
+          <path d="M700 520 L880 460 L960 640 L760 700 Z" />
+        </g>
         <g className="rb-facets">
           <path d="M-40 640 L260 420 L520 610 L300 900 L-40 900 Z" />
           <path d="M1120 -40 L1480 -40 L1480 260 L1260 330 Z" />

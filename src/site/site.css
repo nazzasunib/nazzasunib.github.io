@@ -1275,3 +1275,109 @@ body::before {
 .thesis-fixed :is(.story, .chart, .finds)::after { background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 55%); mix-blend-mode: screen; }
 
 @media (prefers-reduced-motion: reduce) { .backdrop svg, .backdrop .rb-line { animation: none; } }
+
+/* =========================================================
+   THEME DESIGNS: each colour has its own look, not just its own palette
+   ========================================================= */
+:root { --r-sm: 16px; --btn-r: 999px; }
+.yt-thumb { border-radius: var(--r-sm); }
+.btn { border-radius: var(--btn-r); }
+
+/* backdrop motifs: off by default, each theme turns on its own */
+.backdrop .rb-grid, .backdrop .rb-orbits, .backdrop .rb-bokeh, .backdrop .rb-leaves, .backdrop .rb-facets.more { display: none; }
+.backdrop .rb-orbits circle { fill: none; stroke: var(--ribbon-a); stroke-opacity: 0.35; stroke-width: 1.2; }
+.backdrop .rb-orbits circle:nth-child(2n) { stroke: var(--ribbon-b); stroke-dasharray: 4 10; }
+.backdrop .rb-orbits .dot { fill: var(--ribbon-c); stroke: none; }
+.backdrop .rb-orbits { transform-origin: 1120px 260px; animation: orbitSpin 80s linear infinite; }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+.backdrop .rb-bokeh circle { fill: var(--ribbon-a); opacity: 0.32; filter: blur(18px); }
+.backdrop .rb-bokeh circle:nth-child(2n) { fill: var(--ribbon-b); opacity: 0.28; }
+.backdrop .rb-leaves path { fill: color-mix(in srgb, var(--ribbon-a) 30%, transparent); stroke: color-mix(in srgb, var(--ribbon-b) 50%, transparent); stroke-width: 1; }
+.backdrop .rb-leaves .vein { fill: none; stroke: var(--ribbon-b); stroke-opacity: 0.6; }
+
+/* ---------- 1. Wine: velvet theatre (silk ribbons + soft bokeh, soft round cards) ---------- */
+[data-theme='plum'] .backdrop .rb-bokeh { display: block; }
+[data-theme='plum'] { --r: 22px; }
+
+/* ---------- 2. Navy: deep-sea tech (light streaks, grid, chamfered cards, cyan edges) ---------- */
+[data-theme='navy'] { --r: 6px; --r-sm: 6px; --btn-r: 6px; }
+[data-theme='navy'] .backdrop .rb-grid { display: block; opacity: 0.55; }
+[data-theme='navy'] .backdrop .rb-line { stroke-width: 4; }
+[data-theme='navy'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft, .swatch) {
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  border-color: rgba(120, 190, 255, 0.35);
+}
+[data-theme='navy'] :is(.story, .chart, .ccard, .soc, .jcol, .craft-grid .craft):hover { border-color: #6fc3ff; box-shadow: var(--glass-sh), 0 0 0 1px rgba(111, 195, 255, 0.4), 0 0 40px -10px rgba(79, 134, 255, 0.7); }
+[data-theme='navy'] .eyebrow::before { content: '// '; color: #6fc3ff; }
+[data-theme='navy'] .h-xl em, [data-theme='navy'] .h-lg em { background: linear-gradient(90deg, #8fd0ff, #e9c98e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme='navy'] .btn { letter-spacing: 0.3em; }
+
+/* ---------- 3. Charcoal purple: AI / neon (orbits, dot grid, gradient-edged cards) ---------- */
+[data-theme='charcoal'] { --r: 18px; }
+[data-theme='charcoal'] .backdrop .rb-orbits, [data-theme='charcoal'] .backdrop .rb-grid { display: block; }
+[data-theme='charcoal'] .backdrop .rb { opacity: 0.18; }
+[data-theme='charcoal'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft) {
+  border: 1px solid transparent;
+  background: var(--glass-bg) padding-box, linear-gradient(135deg, rgba(184, 156, 255, 0.9), rgba(111, 211, 255, 0.25) 45%, rgba(184, 156, 255, 0.15) 70%, rgba(111, 211, 255, 0.8)) border-box;
+}
+[data-theme='charcoal'] .h-xl em, [data-theme='charcoal'] .h-lg em { background: linear-gradient(90deg, #cdb8ff, #6fd3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme='charcoal'] .eyebrow { padding: 6px 14px; border: 1px solid rgba(205, 184, 255, 0.4); border-radius: 999px; background: rgba(205, 184, 255, 0.08); }
+[data-theme='charcoal'] .eyebrow::after { display: none; }
+
+/* ---------- 4. Royal plum: regal (bokeh, ornate double-ring cards, star marks) ---------- */
+[data-theme='royalplum'] { --r: 30px; --r-sm: 22px; }
+[data-theme='royalplum'] .backdrop .rb-bokeh { display: block; }
+[data-theme='royalplum'] .backdrop .rb-bokeh circle { opacity: 0.4; }
+[data-theme='royalplum'] :is(.story, .chart, .ccard, .soc, .jcol, .craft-grid .craft) { box-shadow: var(--glass-sh), inset 0 0 0 6px rgba(255, 255, 255, 0.03), inset 0 0 0 7px rgba(233, 198, 139, 0.22); }
+[data-theme='royalplum'] .eyebrow::before { content: '✦  '; color: var(--gold); }
+[data-theme='royalplum'] .h-xl, [data-theme='royalplum'] .h-lg { letter-spacing: 0.01em; }
+
+/* ---------- 5. Emerald: botanical (leaf shapes, leaf-cut cards) ---------- */
+[data-theme='emerald'] { --r: 34px 6px 34px 6px; --r-sm: 22px 4px 22px 4px; --btn-r: 22px 4px 22px 4px; }
+[data-theme='emerald'] .backdrop .rb-leaves { display: block; }
+[data-theme='emerald'] .backdrop .rb { opacity: 0.3; }
+[data-theme='emerald'] .eyebrow::before { content: '❦  '; color: var(--gold); }
+[data-theme='emerald'] :is(.story, .chart, .ccard, .soc, .jcol, .craft-grid .craft):hover { border-color: #3fe0a8; box-shadow: var(--glass-sh), 0 0 38px -12px rgba(63, 224, 168, 0.6); }
+
+/* ---------- 6. Silver mist: frosted minimal (big soft orbs, extra-round white cards) ---------- */
+[data-theme='silver'] { --r: 28px; --r-sm: 20px; }
+[data-theme='silver'] .backdrop .rb-bokeh { display: block; }
+[data-theme='silver'] .backdrop .rb-bokeh circle { opacity: 0.55; filter: blur(30px); }
+[data-theme='silver'] .backdrop .rb, [data-theme='silver'] .backdrop .rb-facets { display: none; }
+[data-theme='silver'] .h-xl, [data-theme='silver'] .h-lg { font-weight: 300; }
+[data-theme='silver'] .eyebrow { letter-spacing: 0.32em; }
+
+/* ---------- 7. Champagne taupe: editorial paper (silk ribbons, crisp cards, ruled eyebrows) ---------- */
+[data-theme='taupe'] { --r: 8px; --r-sm: 6px; --btn-r: 4px; }
+[data-theme='taupe'] :is(.story, .chart, .ccard, .soc, .jcol, .craft-grid .craft) {
+  background: var(--glass-bg), repeating-linear-gradient(0deg, rgba(110, 79, 36, 0.035) 0 1px, transparent 1px 28px);
+}
+[data-theme='taupe'] .eyebrow { border-bottom: 1px solid var(--gold-2); padding-bottom: 6px; }
+[data-theme='taupe'] .eyebrow::after { display: none; }
+[data-theme='taupe'] .h-xl em, [data-theme='taupe'] .h-lg em { font-style: italic; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--gold-2); }
+
+/* ---------- 8. Onyx: black & gold luxe (geometric facets, sharp gold-edged cards) ---------- */
+[data-theme='onyx'] { --r: 2px; --r-sm: 2px; --btn-r: 0; }
+[data-theme='onyx'] .backdrop .rb-facets.more { display: block; }
+[data-theme='onyx'] .backdrop .rb-facets path { fill: rgba(255, 255, 255, 0.05); stroke: rgba(230, 191, 104, 0.25); }
+[data-theme='onyx'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft, .swatch) { border-color: rgba(230, 191, 104, 0.45); }
+[data-theme='onyx'] .h-xl, [data-theme='onyx'] .h-lg { text-transform: uppercase; letter-spacing: 0.04em; font-size-adjust: none; }
+[data-theme='onyx'] .h-xl { font-size: clamp(2.4rem, 6vw, 5rem); }
+[data-theme='onyx'] .eyebrow::before { content: ''; display: inline-block; width: 40px; height: 1px; background: var(--gold-2); margin-right: 14px; vertical-align: middle; }
+[data-theme='onyx'] .btn { letter-spacing: 0.32em; }
+[data-theme='charcoal'] :is(.story, .ccard, .soc, .craft-grid .craft):hover { background: var(--glass-bg) padding-box, linear-gradient(135deg, #cdb8ff, #6fd3ff) border-box; }
+/* charcoal: keep the gradient on the edge only, not under the whole card */
+[data-theme='charcoal'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft),
+[data-theme='charcoal'] :is(.story, .ccard, .soc, .craft-grid .craft):hover {
+  background:
+    var(--glass-bg) padding-box,
+    linear-gradient(rgba(31, 25, 45, 0.62), rgba(31, 25, 45, 0.62)) padding-box,
+    linear-gradient(135deg, rgba(205, 184, 255, 0.95), rgba(111, 211, 255, 0.3) 45%, rgba(184, 156, 255, 0.2) 70%, rgba(111, 211, 255, 0.9)) border-box;
+}
+/* royal plum: a little crown of light on each card */
+[data-theme='royalplum'] :is(.story, .ccard, .jcol, .craft-grid .craft)::before {
+  content: '✦';
+  position: absolute; inset: 14px 18px auto auto; z-index: 3;
+  font-size: 0.7rem; color: var(--gold); opacity: 0.8;
+  background: none; animation: none;
+}
