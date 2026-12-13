@@ -1053,11 +1053,12 @@ const WORK = [
   { id: 'app-task-management', k: 'Work 03 · App', t: 'Task Management', logo: 'assets/Task Management.png', bg: '#ffffff' },
   { id: 'app-money-keeper', k: 'Work 04 · App', t: 'Money Keeper', logo: 'assets/MoneyKeeper.webp', bg: '#0a1433' },
   { id: 'app-mealmate', k: 'Work 05 · App', t: 'MealMate', logo: 'assets/MealMate.png', bg: '#ffffff' },
-  { k: 'Work 06 · Live site', t: 'KASH Coffee', url: 'https://noire-coffee-website.vercel.app/', img: 'assets/work/kash-coffee.jpg' },
-  { k: 'Work 07 · Live site', t: 'Pizza & Burger', url: 'https://slice-stack-showcase.vercel.app/', img: 'assets/work/pizza-burger.jpg' },
-  { k: 'Work 08 · Web & Android app', t: 'NidusFlow CRM', url: 'https://nidusflow-crm.vercel.app/', img: 'assets/work/nidusflow-crm.jpg' },
-  { k: 'Work 09 · Web app', t: 'Daily Work', url: 'https://daily-work-sandy.vercel.app/', img: 'assets/work/daily-work.jpg' },
-  { k: 'Work 10 · Web app', t: 'NidusLab Finance', url: 'https://niduslab-finance.vercel.app/', img: 'assets/work/niduslab-finance.jpg' },
+  { id: 'app-nutrimetric', k: 'Work 06 · App', t: 'NutriMetric', logo: 'assets/NutriMetric.webp', bg: '#ffffff' },
+  { k: 'Work 07 · Live site', t: 'KASH Coffee', url: 'https://noire-coffee-website.vercel.app/', img: 'assets/work/kash-coffee.jpg' },
+  { k: 'Work 08 · Live site', t: 'Pizza & Burger', url: 'https://slice-stack-showcase.vercel.app/', img: 'assets/work/pizza-burger.jpg' },
+  { k: 'Work 09 · Web & Android app', t: 'NidusFlow CRM', url: 'https://nidusflow-crm.vercel.app/', img: 'assets/work/nidusflow-crm.jpg' },
+  { k: 'Work 10 · Web app', t: 'Daily Work', url: 'https://daily-work-sandy.vercel.app/', img: 'assets/work/daily-work.jpg' },
+  { k: 'Work 11 · Web app', t: 'NidusLab Finance', url: 'https://niduslab-finance.vercel.app/', img: 'assets/work/niduslab-finance.jpg' },
 ];
 function Work() {
   return (

@@ -1628,3 +1628,10 @@ body { background-attachment: scroll; }
 :root { --glass-blur: blur(10px); }
 .btn, .soc, .yt-thumb, .swatch, .proj-photos figure { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 [data-theme='taupe'] :is(.story, .chart, .finds, .ccard, .jcol, .craft-grid .craft) { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+/* NutriMetric: navy from the apple logo, with a fresh leaf-green accent */
+.band-nutrimetric {
+  --band: radial-gradient(ellipse at 15% 75%, rgba(123, 216, 143, 0.22) 0, transparent 50%), linear-gradient(135deg, #0b1a4d, #12276b 55%, #081340);
+  --gold: #9be3a7; --gold-2: #6cc57d; --ink: #f1f6ff; --ink-2: rgba(241, 246, 255, 0.82); --ink-3: rgba(241, 246, 255, 0.6); --panel-br: rgba(155, 227, 167, 0.3);
+  --logo-bg: #ffffff;
+}

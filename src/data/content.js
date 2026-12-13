@@ -433,6 +433,31 @@ export const FEATURED_PROJECTS = [
     install:
       'Open the download page in Chrome on your phone and tap "Download NidusFlow". Chrome will warn you so tap "Download anyway". Open NidusFlow.apk and allow "Install unknown apps" the first time. Then tap Install.',
   },
+  {
+    id: 'nutrimetric',
+    repoName: 'nutrimetric',
+    name: 'NutriMetric',
+    tagline: 'Know what you eat. See where it takes you.',
+    logo: 'assets/NutriMetric.webp',
+    tags: ['Web', 'Nutrition', 'Meal planner', 'Bangla food search'],
+    about: [
+      "I built NutriMetric because most calorie apps don't know what a plate of rice and fish looks like in Bangladesh. Set up your profile once and it works out your own daily targets. Then you log what you actually ate and see right away how close you are. It has Bangladeshi and international foods, and you can search them in Bangla too.",
+      "Planned meals and eaten meals stay separate, so a plan never sneaks into your totals. It runs without paid APIs or AI. Just a solid food database and the real formulas.",
+    ],
+    features: [
+      { t: 'Your own targets', d: 'BMI, BMR and TDEE from your profile. Then calories, protein, carbs, fat, fiber and water for each day.' },
+      { t: 'Log real food', d: 'Pick a food and an amount. Pieces, cups, spoons or grams. Calories and nutrients show up instantly.' },
+      { t: 'Plan the whole day', d: 'Build tomorrow from breakfast to dinner and check it against your target. Mark it eaten when you eat it.' },
+      { t: 'What fits right now', d: "See foods that fit what's left for today. Filtered by your diet and allergies." },
+      { t: 'Water, weight and workouts', d: 'Quick-add water, track your weight and log exercise with honest calorie estimates.' },
+      { t: 'Reports that tell the truth', d: 'Daily, weekly and monthly charts from what you recorded. A day with no entries shows as no data, never zero.' },
+    ],
+    links: [
+      { label: 'Open web app', url: 'https://nutrimetric-five.vercel.app', kind: 'web' },
+      { label: 'Create a free account', url: 'https://nutrimetric-five.vercel.app/register', kind: 'web' },
+      { label: 'Try the calculator', url: 'https://nutrimetric-five.vercel.app/#calculator', kind: 'web' },
+    ],
+  },
 ];
 
 export const FALLBACK_PROJECTS = [
