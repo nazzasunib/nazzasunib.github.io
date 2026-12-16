@@ -104,6 +104,135 @@ function useReveal() {
 }
 
 /* ---------- gold dust, progress bar, cursor ring ---------- */
+/* ---------- Onyx only: AI agents build the page as you scroll ---------- */
+const AGENTS = [
+  { n: 'Layout agent', c: '#4da3ff' },
+  { n: 'Copy agent', c: '#ffd166' },
+  { n: 'Design agent', c: '#b48cff' },
+  { n: 'Code agent', c: '#3ddc97' },
+  { n: 'QA agent', c: '#ff7a6b' },
+];
+const AGENT_TARGETS =
+  '.hero h2, .hero .pad, .hero-pic, .hero-stats, [data-reveal], .app-card, .wcard, .jitem, .yt-card, .soc, .ccard, .craft, .chart, .story, .find';
+const SECTION_NAMES = {
+  home: 'Hero', about: 'About', journey: 'Journey', craft: 'Craft', engineer: 'The engineer', work: 'Work', thesis: 'Thesis',
+  project: 'Woven Circuits', apps: 'Apps', moments: 'Moments', channel: 'My Channel', contact: 'Contact',
+};
+const kindOf = (el) => {
+  if (el.matches('h1, h2, h3, .h-xl, .h-lg')) return 'heading';
+  if (el.matches('.eyebrow, .caps')) return 'label';
+  if (el.matches('.btn, .btns, button:not(.app-card)')) return 'button';
+  if (el.matches('img, .arch-wrap, .hero-pic, .wcard, .mcard, .yt-card')) return 'media';
+  if (el.matches('.app-card, .story, .ccard, .soc, .craft, .chart, .jitem, .find')) return 'card';
+  if (el.matches('ul, .feats, .ac-tags')) return 'list';
+  if (el.matches('p, .lead')) return 'text';
+  return 'block';
+};
+
+function AgentLayer() {
+  const layer = useRef(null);
+  const cursors = useRef([]);
+  const [hud, setHud] = useState({ section: 'Hero', built: 0 });
+  useEffect(() => {
+    const root = layer.current;
+    if (!root) return undefined;
+    const still = reduced();
+    let turn = 0;
+    let built = 0;
+    let live = 0;
+    const pos = AGENTS.map((_, i) => ({ x: 120 + i * 160, y: window.scrollY + 140 + (i % 2) * 90 }));
+    const place = (i, x, y, instant) => {
+      const c = cursors.current[i];
+      if (!c) return;
+      pos[i] = { x, y };
+      c.style.transition = instant ? 'none' : '';
+      c.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+    pos.forEach((p, i) => place(i, p.x, p.y, true));
+
+    const build = (el) => {
+      if (live > 7) return; /* never pile up: skip a box rather than slow down */
+      const r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 14) return;
+      const top = r.top + window.scrollY;
+      const left = r.left + window.scrollX;
+      const i = turn % AGENTS.length;
+      turn += 1;
+      const a = AGENTS[i];
+      const box = document.createElement('div');
+      box.className = 'ag-box';
+      box.style.cssText = `top:${top}px;left:${left}px;width:${r.width}px;height:${r.height}px;--ac:${a.c}`;
+      box.innerHTML = `<i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><b>${a.n.split(' ')[0]} · ${kindOf(el)}</b>`;
+      root.appendChild(box);
+      live += 1;
+      el.classList.add('ag-built');
+      /* the agent flies in from wherever it is; if it is far off screen it first hops to the edge */
+      const p = pos[i];
+      const vt = window.scrollY;
+      const vh = window.innerHeight;
+      if (p.y < vt - 120 || p.y > vt + vh + 120) place(i, p.x, p.y < vt ? vt - 40 : vt + vh + 40, true);
+      requestAnimationFrame(() => place(i, left + Math.min(r.width * 0.7, r.width - 20), top + Math.min(r.height * 0.6, r.height - 10)));
+      built += 1;
+      setHud((h) => ({ ...h, built }));
+      setTimeout(() => box.classList.add('done'), still ? 0 : 520);
+      setTimeout(() => {
+        box.remove();
+        live -= 1;
+      }, still ? 50 : 900);
+    };
+
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          build(e.target);
+        }),
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.15 }
+    );
+    const els = [...document.querySelectorAll(AGENT_TARGETS)].filter((el) => !el.closest('.app-ov, .story-ov, .sw-tray, .nav'));
+    els.forEach((el) => io.observe(el));
+
+    const sio = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setHud((h) => ({ ...h, section: SECTION_NAMES[e.target.id] || h.section }))),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    Object.keys(SECTION_NAMES).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sio.observe(el);
+    });
+    return () => {
+      io.disconnect();
+      sio.disconnect();
+      document.querySelectorAll('.ag-built').forEach((el) => el.classList.remove('ag-built'));
+    };
+  }, []);
+  return (
+    <>
+      <div className="ag-layer" ref={layer} aria-hidden="true">
+        {AGENTS.map((a, i) => (
+          <span className="ag-cursor" key={a.n} ref={(el) => (cursors.current[i] = el)} style={{ '--ac': a.c }}>
+            <svg viewBox="0 0 24 24">
+              <path d="M3 2l7 19 2.6-7.6L20 11z" />
+            </svg>
+            <em>{a.n}</em>
+          </span>
+        ))}
+      </div>
+      <div className="ag-hud" aria-hidden="true">
+        <span className="dot" />
+        <span>{AGENTS.length} agents online</span>
+        <span className="sep" />
+        <span>
+          Building <b>{hud.section}</b>
+        </span>
+        <span className="sep" />
+        <span className="n">{hud.built} parts</span>
+      </div>
+    </>
+  );
+}
+
 /* ---------- scenes: every colour theme gets its own animated backdrop ---------- */
 const rnd = (seed) => {
   let x = seed;
@@ -2038,6 +2167,7 @@ export default function Site() {
     <>
       <Effects />
       <Scene scene={theme} />
+      {theme === 'onyx' && <AgentLayer key="agents" />}
       <Nav theme={theme} toggle={toggle} opened={opened} />
       <main>
         <Home onOpen={setOpened} />
