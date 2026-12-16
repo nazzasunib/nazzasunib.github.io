@@ -31,6 +31,7 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
 let lenis = null;
 const go = (id) => (e) => {
   e?.preventDefault?.();
+  if (id.startsWith('app-')) window.dispatchEvent(new CustomEvent('nis:open-app', { detail: id.slice(4) }));
   /* Home closes the curtain again and plays the opening once more */
   if (id === 'home') {
     window.dispatchEvent(new Event('nis:curtain'));
@@ -1397,51 +1398,154 @@ function Project() {
 }
 
 /* ---------- apps ---------- */
+const APP_LOGO_BG = { 'money-keeper': '#0a1433', 'nidusflow-crm': '#0a1148' };
 function Apps() {
+  const [open, setOpen] = useState(-1);
+  /* "Explore" on a Work card scrolls here; a hash like #app-mealmate also opens that app */
+  useEffect(() => {
+    const fromHash = () => {
+      const id = window.location.hash.replace('#app-', '');
+      const i = FEATURED_PROJECTS.findIndex((p) => p.id === id);
+      if (i >= 0) setOpen(i);
+    };
+    const onOpenApp = (e) => {
+      const i = FEATURED_PROJECTS.findIndex((p) => p.id === e.detail);
+      if (i >= 0) setOpen(i);
+    };
+    window.addEventListener('nis:open-app', onOpenApp);
+    fromHash();
+    return () => window.removeEventListener('nis:open-app', onOpenApp);
+  }, []);
+  useEffect(() => {
+    if (open < 0) return undefined;
+    lenis?.stop();
+    return () => lenis?.start();
+  }, [open]);
   return (
-    <section id="apps">
-      <div className="wrap sec" style={{ paddingBottom: 50 }}>
+    <section id="apps" className="sec">
+      <div className="wrap">
         <span className="eyebrow caps" data-reveal>
           Built &amp; shipped
         </span>
         <h2 className="h-xl" data-reveal="2">
           Apps I <em>made</em>
         </h2>
-      </div>
-      {FEATURED_PROJECTS.map((p, i) => (
-        <div className={`app-band band-${p.id}`} id={`app-${p.id}`} key={p.id}>
-        <article className={`wrap app ${i % 2 ? 'flip' : ''}`}>
-            <div className="app-pic arch-wrap" data-reveal data-tilt>
-              <div className="arch">
-                <img src={encodeURI(p.logo)} alt={`${p.name} logo`} loading="lazy" />
-                <span className="glare" aria-hidden="true" />
-              </div>
-              <span className="arch-line" aria-hidden="true" />
-            </div>
-            <div data-reveal="2">
-              <span className="caps gold">App {String(i + 1).padStart(2, '0')} · {p.tags.slice(0, 2).join(' · ')}</span>
-              <h3>{p.name}</h3>
-              <p className="tag">{p.tagline}</p>
-              <p>{p.about[0]}</p>
-              <ul className="feats">
-                {p.features.slice(0, 6).map((f) => (
-                  <li key={f.t}>
-                    <b>{f.t}.</b> {f.d.replace(/:$/, '.')}
-                  </li>
+        <div className="app-grid">
+          {FEATURED_PROJECTS.map((p, i) => (
+            <button
+              type="button"
+              className="app-card"
+              style={{ '--logo-bg': APP_LOGO_BG[p.id] || '#fff' }}
+              id={`app-${p.id}`}
+              key={p.id}
+              onClick={() => setOpen(i)}
+              data-reveal={(i % 3) + 1}
+              data-tilt
+              aria-haspopup="dialog"
+            >
+              <span className="ac-top">
+                <span className="caps">App {String(i + 1).padStart(2, '0')}</span>
+                <span className="ac-logo">
+                  <img src={encodeURI(p.logo)} alt="" loading="lazy" />
+                </span>
+              </span>
+              <h4>{p.name}</h4>
+              <p>{p.tagline}</p>
+              <span className="ac-tags">
+                {p.tags.slice(0, 3).map((t) => (
+                  <i key={t}>{t}</i>
                 ))}
-              </ul>
-              <div className="btns">
-                {p.links.slice(0, 3).map((l, k) => (
-                  <a key={l.url} className={`btn ${k === 0 ? 'solid' : ''}`} href={l.url} target="_blank" rel="noopener noreferrer">
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </article>
+              </span>
+              <span className="ac-more caps">
+                View details <span className="arr">→</span>
+              </span>
+            </button>
+          ))}
         </div>
-      ))}
+      </div>
+      {open >= 0 && <AppSheet p={FEATURED_PROJECTS[open]} n={open} onClose={() => setOpen(-1)} />}
     </section>
+  );
+}
+
+/* the full write-up of one app, opened from its card */
+function AppSheet({ p, n, onClose }) {
+  const box = useRef(null);
+  useEffect(() => {
+    box.current?.scrollTo({ top: 0 });
+    box.current?.focus();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const k = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', k);
+    };
+  }, [p.id, onClose]);
+  return createPortal(
+    <div className="app-ov" onClick={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal="true" aria-label={p.name}>
+      <div className={`app-sheet app-band band-${p.id}`} ref={box} tabIndex={-1} data-lenis-prevent>
+        <button className="st-close" onClick={onClose} aria-label="Close">
+          ×
+        </button>
+        <article className="app">
+          <div className="app-pic arch-wrap">
+            <div className="arch">
+              <img src={encodeURI(p.logo)} alt={`${p.name} logo`} />
+            </div>
+            <span className="arch-line" aria-hidden="true" />
+          </div>
+          <div>
+            <span className="caps gold">
+              App {String(n + 1).padStart(2, '0')} · {p.tags.join(' · ')}
+            </span>
+            <h3>{p.name}</h3>
+            <p className="tag">{p.tagline}</p>
+            {p.about.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+            <ul className="feats">
+              {p.features.map((f) => (
+                <li key={f.t}>
+                  <b>{f.t}.</b> {f.d.replace(/:$/, '.')}
+                  {f.sub && (
+                    <ul className="feats-sub">
+                      {f.sub.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {p.roles && (
+              <p className="app-note">
+                <b>Roles:</b> {p.roles.map((r) => `${r.t} (${r.d.replace(/\.$/, '')})`).join(', ')}.
+              </p>
+            )}
+            {p.audience && (
+              <p className="app-note">
+                <b>Made for:</b> {p.audience}
+              </p>
+            )}
+            {p.install && (
+              <p className="app-note">
+                <b>Install:</b> {p.install}
+              </p>
+            )}
+            <div className="btns">
+              {p.links.map((l, k) => (
+                <a key={l.url} className={`btn ${k === 0 ? 'solid' : ''}`} href={l.url} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>,
+    document.body
   );
 }
 
