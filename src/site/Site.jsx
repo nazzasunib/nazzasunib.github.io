@@ -1712,7 +1712,14 @@ function Moments() {
   }, [open, items]);
 
   useEffect(() => {
-    const on = () => setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    /* travel exactly from the first card in the middle to the last card in the middle */
+    const on = () => {
+      const cs = track.current.querySelectorAll('.mcard');
+      if (!cs.length) return;
+      const first = cs[0];
+      const last = cs[cs.length - 1];
+      setDist(Math.max(0, last.offsetLeft + last.offsetWidth / 2 - (first.offsetLeft + first.offsetWidth / 2)));
+    };
     on();
     const ro = new ResizeObserver(on);
     ro.observe(track.current);
@@ -1747,8 +1754,9 @@ function Moments() {
     const loop = () => {
       const r = sec.current.getBoundingClientRect();
       if (r.bottom > 0 && r.top < window.innerHeight) {
-        const goal = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
-        const next = cur < 0 ? goal : cur + (goal - cur) * 0.12;
+        /* the carousel finishes at 82% of the pinned scroll, so the last card rests in the middle before the page moves on */
+        const goal = clamp(-r.top / Math.max(1, r.height - window.innerHeight) / 0.82);
+        const next = cur < 0 ? goal : cur + (goal - cur) * 0.18;
         if (Math.abs(next - cur) > 0.0002) {
           cur = next;
           const shift = cur * dist;
