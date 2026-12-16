@@ -1690,3 +1690,17 @@ body { background-attachment: scroll; }
 /* keep the logo in view at the top while the details scroll */
 .app-sheet .app { align-items: start; }
 @media (min-width: 861px) { .app-sheet .app-pic { position: sticky; top: 40px; } }
+
+/* =========================================================
+   MOMENTS: 3D cover-flow, like a carousel of posters
+   ========================================================= */
+.drift-track { --cw: clamp(240px, 26vw, 380px); gap: 1.4vw; align-items: center; padding-left: calc(50vw - var(--cw) / 2); padding-right: calc(50vw - var(--cw) / 2); transform-style: preserve-3d; }
+.mcard { width: var(--cw); transform-origin: center center; transition: none; will-change: transform; }
+.mcard .ph, .mcard:nth-child(even) .ph { aspect-ratio: 4 / 5; max-height: 54vh; border-radius: 22px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.75); position: relative; display: block; }
+/* a glassy shine sits on top of each poster, strongest on the card in focus */
+.mcard .ph::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 38%, transparent 70%, rgba(255, 255, 255, 0.1)); opacity: calc(0.4 + var(--focus, 0) * 0.6); }
+.mcard .ph::before { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 1; pointer-events: none; background: rgba(0, 0, 0, 0.45); opacity: calc(1 - var(--focus, 0)); }
+.mcard .caps, .mcard h4 { opacity: calc(0.25 + var(--focus, 0) * 0.75); text-align: center; }
+.mcard h4 { font-size: 1.3rem; }
+.mcard:hover img { transform: scale(1.04); }
+@media (max-width: 760px) { .drift-track { --cw: 64vw; gap: 3vw; } }

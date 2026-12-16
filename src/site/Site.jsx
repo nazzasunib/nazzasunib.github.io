@@ -1596,19 +1596,40 @@ function Moments() {
 
   useEffect(() => {
     let raf = 0;
-    let cur = 0;
+    let cur = -1;
+    /* cover-flow: the card in the middle faces you, the ones beside it turn away and shrink */
+    const cards = [...track.current.querySelectorAll('.mcard')];
+    const centers = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+    const cw = cards[0]?.offsetWidth || 300;
+    const still = reduced();
+    const flow = (shift) => {
+      const mid = window.innerWidth / 2;
+      cards.forEach((c, i) => {
+        const d = clamp((centers[i] - shift - mid) / (cw * 1.05), -2.2, 2.2);
+        const a = Math.min(Math.abs(d), 1.6);
+        const rot = still ? 0 : -d * 34;
+        const sc = 1 - Math.min(a, 1) * 0.2 - Math.max(0, a - 1) * 0.1;
+        const z = -a * 140;
+        c.style.transform = `perspective(1300px) translate3d(${(-Math.sign(d) * Math.min(a, 1.6) * cw * 0.2).toFixed(1)}px,0,${z}px) rotateY(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        c.style.zIndex = String(100 - Math.round(a * 20));
+        c.style.setProperty('--focus', (1 - Math.min(a, 1)).toFixed(3));
+      });
+    };
     const loop = () => {
       const r = sec.current.getBoundingClientRect();
       if (r.bottom > 0 && r.top < window.innerHeight) {
         const goal = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
-        const next = cur + (goal - cur) * 0.12;
+        const next = cur < 0 ? goal : cur + (goal - cur) * 0.12;
         if (Math.abs(next - cur) > 0.0002) {
           cur = next;
-          track.current.style.transform = `translate3d(${-cur * dist}px,0,0)`;
+          const shift = cur * dist;
+          track.current.style.transform = `translate3d(${-shift}px,0,0)`;
+          flow(shift);
         }
       }
       raf = requestAnimationFrame(loop);
     };
+    flow(0);
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, [dist]);
@@ -1636,7 +1657,7 @@ function Moments() {
         </div>
         <div className="drift-track" ref={track}>
           {items.map((m, i) => (
-            <button className="mcard" key={m.id} onClick={() => setOpen(i)} data-tilt>
+            <button className="mcard" key={m.id} onClick={() => setOpen(i)}>
               <span className="ph">
                 <img src={encodeURI(m.cover)} alt={m.name} loading="lazy" />
               </span>
