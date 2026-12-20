@@ -1189,6 +1189,7 @@ const WORK = [
   { k: 'Work 09 · Web & Android app', t: 'NidusFlow CRM', url: 'https://nidusflow-crm.vercel.app/', img: 'assets/work/nidusflow-crm.jpg' },
   { k: 'Work 10 · Web app', t: 'Daily Work', url: 'https://daily-work-sandy.vercel.app/', img: 'assets/work/daily-work.jpg' },
   { k: 'Work 11 · Web app', t: 'NidusLab Finance', url: 'https://niduslab-finance.vercel.app/', img: 'assets/work/niduslab-finance.jpg' },
+  { k: 'Work 12 · Live site', t: 'UNA Mart', url: 'https://unamart.online/', img: 'assets/work/una-mart.jpg' },
 ];
 function Work() {
   return (
