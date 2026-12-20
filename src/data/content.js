@@ -1255,7 +1255,7 @@ export const SOCIALS = [
     icon: 'cart',
     name: 'Shop at UNA Mart',
     handle: 'Explore products & shop online',
-    url: 'https://una-mart-frontend.vercel.app/',
+    url: 'https://unamart.online/',
     tone: '#ffb020',
   },
 ];
