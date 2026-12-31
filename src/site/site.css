@@ -1903,3 +1903,61 @@ html.scrolling .scene-linen * { animation-play-state: paused; }
 .jcol.aw > .caps.aw-kind::after { display: none; }
 /* cards carry their own perspective(); a flat track keeps them clickable (preserve-3d put the track plane in front of them) */
 .drift-track { transform-style: flat; }
+
+/* product website links in the Current work card */
+.jprod { display: flex; flex-direction: column; }
+.jprod p { flex: 1; }
+.jprod-link { align-self: flex-start; margin-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-2); padding-bottom: 2px; transition: gap 0.3s, color 0.3s; }
+.jprod-link:hover { gap: 10px; color: var(--ink); }
+
+/* =====================================================================
+   No darkness: lift the shading that sat over every theme
+   ===================================================================== */
+.sec-alt { background: none; }
+.scene-plum .vignette { display: none; }
+.scene-taupe .beam { background: linear-gradient(180deg, rgba(255, 248, 235, 0.55), transparent 40%); }
+.scene-taupe .room {
+  background: linear-gradient(90deg, #d9c6ab 0%, #e6d7c1 10%, #efe4d2 22%, #f5ecde 32%, #dcc9ae 40%, #f6eee1 50%, #f1e6d5 58%, #d8c3a6 66%, #ece0cd 76%, #f3e9da 86%, #ddcbb1 94%, #e6d8c4 100%);
+  opacity: 0.85;
+}
+[data-theme='taupe'], [data-theme='silver'] { --shadow: 0 30px 70px -40px rgba(90, 70, 50, 0.22); }
+.mcard .ph::before { background: rgba(0, 0, 0, 0.14); }
+[data-theme='silver'] .mcard .ph::before, [data-theme='taupe'] .mcard .ph::before, [data-theme='linen'] .mcard .ph::before { background: rgba(255, 255, 255, 0.22); }
+
+/* =====================================================================
+   Linen, take two: richer ink, clean warm cards, calmer background
+   ===================================================================== */
+[data-theme='linen'] {
+  --bg: #f3eee5;
+  --bg-2: #ebe3d6;
+  --bg-3: #faf6ef;
+  --ink: #1e1812;
+  --ink-2: rgba(30, 24, 18, 0.86);
+  --ink-3: rgba(30, 24, 18, 0.7);
+  --gold: #7a4a1c;
+  --gold-2: #a8743f;
+  --rose: #a4522f;
+  --panel-br: rgba(122, 74, 28, 0.2);
+  --shadow: 0 30px 70px -40px rgba(110, 80, 45, 0.25);
+}
+[data-theme='linen'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft, .swatch, .proj-photos figure) {
+  background: #fbf8f2;
+  border: 1px solid rgba(168, 116, 63, 0.26);
+  box-shadow: 0 1px 0 #fff inset, 0 18px 40px -30px rgba(110, 80, 45, 0.35);
+  outline: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+[data-theme='linen'] :is(.story, .chart, .finds, .ccard, .soc, .jcol, .craft-grid .craft)::after { display: none; }
+[data-theme='linen'] .jprod { background: #f5efe5; border-color: rgba(168, 116, 63, 0.22); }
+[data-theme='linen'] .jitem h4, [data-theme='linen'] .craft h4, [data-theme='linen'] .aw h4 { color: var(--ink); }
+[data-theme='linen'] .jitem .caps, [data-theme='linen'] .jcol > .caps, [data-theme='linen'] .jedu-label { color: var(--gold); }
+[data-theme='linen'] .jitem p, [data-theme='linen'] .craft p { color: var(--ink-3); }
+[data-theme='linen'] .jx-head:hover h4 { color: var(--gold); }
+[data-theme='linen'] .h-xl em, [data-theme='linen'] .h-lg em { color: var(--gold); }
+[data-theme='linen'] .scene-linen .sheer, .scene-linen .sheer { opacity: 0.45; }
+.scene-linen .weft { opacity: 0.4; }
+.scene-linen .thread { display: none; }
+.jprod-tag { align-self: flex-start; }
+/* dark themes: no near-black pooling at the edges */
+.scene-plum { background: radial-gradient(130% 100% at 50% 0%, #5a1437 0%, #43102a 60%, #3a0d25 100%); }
+.scene-onyx { background-color: #15130f; }

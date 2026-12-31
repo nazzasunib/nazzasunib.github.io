@@ -185,18 +185,21 @@ export const CURRENT_WORK = {
       brand: 'NidusLab',
       name: 'Websites & Software',
       tag: 'I handle the clients',
+      url: 'https://niduslab.com/',
       text: "Companies come to us for a website or custom software. I take the brief, put the proposal together and stay with them till delivery.",
     },
     {
       brand: 'NidusTime',
       name: 'HRM Software',
       tag: 'I handle the clients',
+      url: 'https://nidustime.com/',
       text: "HR, attendance and payroll in one place. I demo it to companies, help them get set up and look after them once they go live.",
     },
     {
       brand: 'NidusJob',
       name: 'AI job marketplace',
       tag: 'Partnerships & outreach',
+      url: 'https://nidusjob.com/',
       text: "I bring employers on board and run campus seminars and career fairs for students and fresh grads.",
     },
   ],
@@ -1081,24 +1084,6 @@ export const AWARDS = [
     text: 'For organizing the event and keeping the volunteers in sync on the day.',
   },
 ];
-export const AWARD_LISTS = [
-  {
-    label: 'Volunteer work',
-    items: [
-      { t: 'National Job Fest', s: 'BUFT Career Development Club · Volunteer' },
-      { t: 'Tarunno Utsab 2025', s: 'BUFT Debate Club · Organizer and volunteer' },
-      { t: 'Health camp & mental health seminar', s: 'BUFT Social Welfare Club with Shukhee · 9 April 2026' },
-    ],
-  },
-  {
-    label: 'On the field',
-    items: [
-      { t: 'Referee · KPL Football Tournament 2026', s: 'Season 3' },
-      { t: 'Referee · KPL Football Tournament 2025', s: 'Season 2' },
-    ],
-  },
-];
-
 export const ACHIEVEMENTS = [
   {
     id: 'buft-tarunno-utsab-2025',

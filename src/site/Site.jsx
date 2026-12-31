@@ -13,7 +13,6 @@ import {
   EXPERIENCE,
   CURRENT_WORK,
   AWARDS,
-  AWARD_LISTS,
   FEATURED_PROJECTS,
   PROFILE,
   SOCIALS,
@@ -368,7 +367,6 @@ function SceneBits({ scene }) {
           <CursorGlow />
           <div className="sheen" />
           <div className="grain" />
-          <div className="vignette" />
         </>
       );
     case 'navy': /* deep sea: aurora bands, light caustics, rising bubbles */
@@ -1099,6 +1097,11 @@ function Journey() {
                   <b>{pr.brand}</b> {pr.name}
                 </h4>
                 <p>{pr.text}</p>
+                {pr.url && (
+                  <a className="jprod-link" href={pr.url} target="_blank" rel="noopener noreferrer">
+                    {pr.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -1216,21 +1219,6 @@ function Awards() {
                   <p className="aw-text">{a.text}</p>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-        <div className="aw-lists" data-reveal="3">
-          {AWARD_LISTS.map((l) => (
-            <div className="jcol aw-list" key={l.label}>
-              <span className="caps">{l.label}</span>
-              <ul>
-                {l.items.map((it) => (
-                  <li key={it.t}>
-                    <b>{it.t}</b>
-                    <span>{it.s}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
