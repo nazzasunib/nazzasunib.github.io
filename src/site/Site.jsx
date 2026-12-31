@@ -11,6 +11,9 @@ import {
   EDUCATION,
   EVENTS,
   EXPERIENCE,
+  CURRENT_WORK,
+  AWARDS,
+  AWARD_LISTS,
   FEATURED_PROJECTS,
   PROFILE,
   SOCIALS,
@@ -67,6 +70,7 @@ const THEMES = [
   ['emerald', 'Emerald', '#0b3a2d'],
   ['silver', 'Silver Mist', '#dce2e2'],
   ['taupe', 'Champagne Taupe', '#cbb9a4'],
+  ['linen', 'Linen', '#f3eee5'],
   ['onyx', 'Onyx', '#121110'],
 ];
 function useThemeState() {
@@ -115,7 +119,7 @@ const AGENTS = [
 const AGENT_TARGETS =
   '.hero h2, .hero .pad, .hero-pic, .hero-stats, [data-reveal], .app-card, .wcard, .jitem, .yt-card, .soc, .ccard, .craft, .chart, .story, .find';
 const SECTION_NAMES = {
-  home: 'Hero', about: 'About', journey: 'Journey', craft: 'Craft', engineer: 'The engineer', work: 'Work', thesis: 'Thesis',
+  home: 'Hero', about: 'About', journey: 'Journey', awards: 'Awards', craft: 'Craft', engineer: 'The engineer', work: 'Work', thesis: 'Thesis',
   project: 'Woven Circuits', apps: 'Apps', moments: 'Moments', channel: 'My Channel', contact: 'Contact',
 };
 const kindOf = (el) => {
@@ -451,6 +455,16 @@ function SceneBits({ scene }) {
           <div className="lamp l1" />
           <div className="lamp l2" />
           <div className="sweep" />
+        </>
+      );
+    case 'linen': /* woven linen cloth with sunlight moving through a sheer curtain */
+      return (
+        <>
+          <div className="weft" />
+          <div className="sheer" />
+          <div className="sun s1" />
+          <div className="sun s2" />
+          <div className="thread" />
         </>
       );
     case 'onyx': /* black marble and turning gold geometry */
@@ -1049,9 +1063,10 @@ function About() {
 /* ---------- journey ---------- */
 function Journey() {
   const [openJ, setOpenJ] = useState(-1);
-  const edu = EDUCATION.map((e) => {
+  /* SSC → HSC → B.Sc., oldest first */
+  const edu = [...EDUCATION].reverse().map((e) => {
     const [place, when] = e.org.split(' · ');
-    return { when: when || '', title: e.title, sub: place };
+    return { short: e.short, when: when || '', title: e.title, sub: place, desc: e.desc };
   });
   return (
     <section className="sec sec-alt" id="journey">
@@ -1062,17 +1077,49 @@ function Journey() {
         <h2 className="h-xl" data-reveal="2">
           Journey &amp; <em>Roles</em>
         </h2>
-        <div className="journey-grid">
-          <div className="jcol" data-reveal>
-            <span className="caps">Education</span>
-            {edu.map((e) => (
-              <div className="jitem" key={e.title} data-tilt>
-                <span className="caps">{e.when}</span>
-                <h4>{e.title}</h4>
-                <p>{e.sub}</p>
+        <div className="jcol jnow" data-reveal>
+          <span className="caps">Current work</span>
+          <div className="jnow-head">
+            <div className="jnow-who">
+              <span className="jnow-live">
+                <i aria-hidden="true" /> Now
+              </span>
+              <h3>{CURRENT_WORK.org}</h3>
+              <p className="jnow-role">{CURRENT_WORK.role}</p>
+              <span className="jx-meta">{[CURRENT_WORK.when, CURRENT_WORK.place].join(' · ')}</span>
+            </div>
+            <p className="jnow-intro">{CURRENT_WORK.intro}</p>
+          </div>
+          <span className="jnow-sub caps">Products I work on</span>
+          <div className="jnow-prods">
+            {CURRENT_WORK.products.map((pr) => (
+              <div className="jprod" key={pr.brand + pr.name}>
+                <span className="jprod-tag">{pr.tag}</span>
+                <h4>
+                  <b>{pr.brand}</b> {pr.name}
+                </h4>
+                <p>{pr.text}</p>
               </div>
             ))}
           </div>
+        </div>
+        <div className="jedu" data-reveal>
+          <span className="jedu-label caps">Education</span>
+          <div className="craft-grid edu-grid">
+            {edu.map((e) => (
+              <div className="craft edu" key={e.title}>
+                <div className="edu-top">
+                  <span className="edu-short">{e.short}</span>
+                  <span className="caps">{e.when}</span>
+                </div>
+                <h4>{e.title}</h4>
+                <p className="edu-sub">{e.sub}</p>
+                <p>{e.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="journey-grid jwork">
           <div className="jcol" data-reveal="2">
             <span className="caps">Work &amp; Leadership</span>
             {EXPERIENCE.map((x, i) => {
@@ -1133,6 +1180,57 @@ function Craft() {
               <span className="caps">{String(i + 1).padStart(2, '0')}</span>
               <h4>{t}</h4>
               <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- awards & achievements ---------- */
+function Awards() {
+  return (
+    <section className="sec" id="awards">
+      <div className="wrap">
+        <span className="eyebrow caps" data-reveal>
+          Recognition
+        </span>
+        <h2 className="h-xl" data-reveal="2">
+          Awards &amp; <em>Achievements</em>
+        </h2>
+        <div className="aw-grid" data-reveal="3">
+          {AWARDS.map((a) => (
+            <div className={`jcol aw ${a.featured ? 'aw-feat' : ''}`} key={a.title}>
+              <span className="aw-year" aria-hidden="true">
+                {a.year}
+              </span>
+              <span className="caps aw-kind">
+                {a.kind} · {a.year}
+              </span>
+              <div className="aw-body">
+                {a.photo && <img className="aw-photo" src={a.photo} alt="Nazzas Unib" loading="lazy" />}
+                <div>
+                  <h4>{a.title}</h4>
+                  <p className="aw-org">{a.org}</p>
+                  <p className="aw-text">{a.text}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="aw-lists" data-reveal="3">
+          {AWARD_LISTS.map((l) => (
+            <div className="jcol aw-list" key={l.label}>
+              <span className="caps">{l.label}</span>
+              <ul>
+                {l.items.map((it) => (
+                  <li key={it.t}>
+                    <b>{it.t}</b>
+                    <span>{it.s}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -2183,6 +2281,7 @@ export default function Site() {
         <Home onOpen={setOpened} />
         <About />
         <Journey />
+        <Awards />
         <Craft />
         <Engineer />
         <Work />

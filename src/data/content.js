@@ -74,16 +74,19 @@ export const ABOUT_STATS = [
 
 export const EDUCATION = [
   {
+    short: 'B.Sc.',
     title: 'B.Sc. in Textile Engineering',
     org: "BGMEA University of Fashion & Technology · Since 2022 (Batch 222)",
     desc: "Final year courses in spinning, knitting, dyeing, apparel making and quality control.",
   },
   {
+    short: 'HSC',
     title: 'Higher Secondary Certificate (Science)',
     org: 'Bangla Bazar Fatema Khanam College · Passed 2021',
     desc: 'Built the scientific foundation that led into textile engineering.',
   },
   {
+    short: 'SSC',
     title: 'Secondary School Certificate (Science)',
     org: 'Joynagar Secondary School · Passed 2019',
     desc: 'Where the curiosity for how things are made first took shape.',
@@ -169,6 +172,36 @@ export const SKILLS = [
     note: 'Four club leadership roles across media, events and volunteer teams.',
   },
 ];
+/* Journey: the "Current work" card above Education / Work & Leadership */
+export const CURRENT_WORK = {
+  org: 'NidusLab',
+  role: 'Business Development Executive',
+  when: 'Since Jul 2026',
+  place: 'Dhaka, Bangladesh · On-site',
+  intro:
+    "I work on the business side at NidusLab. I find the right clients, show them what we build and stay with them after they sign.",
+  products: [
+    {
+      brand: 'NidusLab',
+      name: 'Websites & Software',
+      tag: 'I handle the clients',
+      text: "Companies come to us for a website or custom software. I take the brief, put the proposal together and stay with them till delivery.",
+    },
+    {
+      brand: 'NidusTime',
+      name: 'HRM Software',
+      tag: 'I handle the clients',
+      text: "HR, attendance and payroll in one place. I demo it to companies, help them get set up and look after them once they go live.",
+    },
+    {
+      brand: 'NidusJob',
+      name: 'AI job marketplace',
+      tag: 'Partnerships & outreach',
+      text: "I bring employers on board and run campus seminars and career fairs for students and fresh grads.",
+    },
+  ],
+};
+
 export const EXPERIENCE = [
   {
     title: 'Business Development Executive',
@@ -1019,6 +1052,50 @@ export const EVENTS = [
         },
       ],
     },
+  },
+];
+
+/* Awards & Achievements section (after Journey) */
+export const AWARDS = [
+  {
+    kind: 'Award',
+    year: '2026',
+    title: 'Excellence in Punctuality',
+    org: 'NidusLab',
+    text: 'For outstanding punctuality and consistency throughout the year. One of three people picked for it.',
+    photo: 'assets/achievements/punctuality/nazzas.jpg',
+    featured: true,
+  },
+  {
+    kind: 'Appreciation',
+    year: '2026',
+    title: 'Certificate of Appreciation',
+    org: 'Shukhee (Grameen HealthTech)',
+    text: 'For helping run the health camp and mental health seminar at BUFT.',
+  },
+  {
+    kind: 'Certificate',
+    year: '2025',
+    title: 'Tarunno Utsab 2025',
+    org: 'BUFT Debate Club',
+    text: 'For organizing the event and keeping the volunteers in sync on the day.',
+  },
+];
+export const AWARD_LISTS = [
+  {
+    label: 'Volunteer work',
+    items: [
+      { t: 'National Job Fest', s: 'BUFT Career Development Club · Volunteer' },
+      { t: 'Tarunno Utsab 2025', s: 'BUFT Debate Club · Organizer and volunteer' },
+      { t: 'Health camp & mental health seminar', s: 'BUFT Social Welfare Club with Shukhee · 9 April 2026' },
+    ],
+  },
+  {
+    label: 'On the field',
+    items: [
+      { t: 'Referee · KPL Football Tournament 2026', s: 'Season 3' },
+      { t: 'Referee · KPL Football Tournament 2025', s: 'Season 2' },
+    ],
   },
 ];
 
